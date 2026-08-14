@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inert Gas Generator – AVATEC AMS-2000</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.igg-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow: hidden;
+}
+.igg-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.igg-rail {
+  flex: 0 0 300px;
+  width: 300px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.igg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.igg-header h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.igg-header h2::before {
+  content: ""; width: 3px; height: 14px; background: #3fa7ff; border-radius: 2px;
+}
+.igg-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.ikpi {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ikpi .ik-label {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.ikpi .ik-val {
+  font-weight: 800;
+  font-family: 'Consolas', monospace;
+  font-size: 17px;
+  line-height: 1.1;
+}
+.ikpi .ik-val span {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-left: 2px;
+}
+.ikpi.green .ik-val { color: var(--green); }
+.ikpi.amber .ik-val { color: var(--amber); }
+.ikpi.blue .ik-val { color: var(--blue); }
+.ikpi.red .ik-val { color: var(--red); }
+.ikpi.dim .ik-val { color: var(--text-dim); }
+
+.igg-svg-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  overflow: hidden;
+  display: flex;
+}
+.igg-svg-wrap svg { width: 100%; height: 100%; display: block; }
+
+.igg-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: rgba(126,147,176,.06);
+  border: 1px solid rgba(126,147,176,.18);
+  border-radius: 5px;
+  flex: 0 0 auto;
+}
+.igg-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.3px;
+}
+.igg-legend-swatch {
+  width: 22px;
+  height: 5px;
+  border-radius: 2px;
+}
+
+.igg-param-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.ip-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.ip-card h3 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ip-card h3::before {
+  content: ""; width: 2px; height: 10px; background: var(--blue); border-radius: 1px;
+}
+.ip-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  font-size: 11px;
+  border-bottom: 1px dashed rgba(126,147,176,.12);
+}
+.ip-row:last-child { border-bottom: none; }
+.ip-row .ip-l { color: var(--text-dim); }
+.ip-row .ip-v {
+  font-weight: 700;
+  font-family: 'Consolas', monospace;
+  font-size: 11px;
+}
+.ip-row .ip-v.ok { color: var(--green); }
+.ip-row .ip-v.warn { color: var(--amber); }
+.ip-row .ip-v.bad { color: var(--red); }
+.ip-row .ip-v.dim { color: var(--text-dim); }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC AMS-2000</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System v2.0</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Inert Gas Generator System</h1>
+      <span class="sub">Flue Gas Scrubbing Plant — Blower, Scrubber, Deck Seal &amp; PV Valves — Cargo Tank Inerting</span>
+    </div>
+
+    <div class="igg-wrap">
+     <div class="igg-main">
+      <div class="igg-header">
+        <h2>IGG Plant Overview — Inert Gas Generator</h2>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="pill pill-green" style="font-size:10px;">PLANT: RUNNING</span>
+          <span class="pill pill-blue" style="font-size:10px;">MODE: AUTO INERTING</span>
+          <span class="pill pill-grey" style="font-size:10px;">O2: 3.2%</span>
+        </div>
+      </div>
+
+      <div class="igg-svg-wrap">
+        <svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#3fa7ff"/>
+            </marker>
+            <marker id="arrY" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#f5b301"/>
+            </marker>
+            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#2ecc71"/>
+            </marker>
+            <marker id="arrHot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#e74c3c"/>
+            </marker>
+            <linearGradient id="seaGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#1a6e4a" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#2ecc71" stop-opacity=".5"/>
+            </linearGradient>
+          </defs>
+
+          <text x="600" y="24" text-anchor="middle" fill="#7e93b0" font-size="12" font-family="Consolas, monospace">INERT GAS GENERATOR PLANT — MIMIC DIAGRAM 1200×620</text>
+
+          <g transform="translate(40, 50)">
+            <rect x="0" y="0" width="100" height="70" rx="5" fill="#121d2e" stroke="#e74c3c" stroke-width="1.6"/>
+            <text x="50" y="22" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">BOILER-A</text>
+            <text x="50" y="38" text-anchor="middle" fill="#e74c3c" font-size="9" font-family="Consolas, monospace">FLUE GAS</text>
+            <text x="50" y="52" text-anchor="middle" fill="#f5b301" font-size="9" font-family="Consolas, monospace">220 °C</text>
+            <circle cx="18" cy="60" r="4" fill="#e74c3c"><animate attributeName="opacity" values=".4;1;.4" dur="1.2s" repeatCount="indefinite"/></circle>
+            <circle cx="36" cy="60" r="4" fill="#e74c3c"><animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></circle>
+            <circle cx="54" cy="60" r="4" fill="#e74c3c"><animate attributeName="opacity" values=".4;1;.4" dur="1.2s" repeatCount="indefinite"/></circle>
+          </g>
+
+          <g transform="translate(40, 140)">
+            <rect x="0" y="0" width="100" height="70" rx="5" fill="#121d2e" stroke="#e74c3c" stroke-width="1.6"/>
+            <text x="50" y="22" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">BOILER-B</text>
+            <text x="50" y="38" text-anchor="middle" fill="#e74c3c" font-size="9" font-family="Consolas, monospace">FLUE GAS</text>
+            <text x="50" y="52" text-anchor="middle" fill="#f5b301" font-size="9" font-family="Consolas, monospace">220 °C</text>
+            <circle cx="18" cy="60" r="4" fill="#e74c3c"><animate attributeName="opacity" values=".4;1;.4" dur="1.4s" repeatCount="indefinite"/></circle>
+            <circle cx="36" cy="60" r="4" fill="#e74c3c"><animate attributeName="opacity" values="1;.4;1" dur="1.4s" repeatCount="indefinite"/></circle>
+            <circle cx="54" cy="60" r="4" fill="#e74c3c"><animate attributeName="opacity" values=".4;1;.4" dur="1.4s" repeatCount="indefinite"/></circle>
+          </g>
+
+          <path d="M 140 85 L 220 85 L 220 175 L 140 175" class="igg-line-hot" marker-end="url(#arrHot)"/>
+          <path d="M 220 130 L 310 130" class="igg-line-hot" stroke-width="6" marker-end="url(#arrHot)"/>
+          <text x="235" y="118" fill="#e74c3c" font-size="9" font-family="Consolas, monospace">UPTAKES 220°C</text>
+
+          <g transform="translate(340, 40)">
+            <rect x="0" y="0" width="140" height="360" rx="14" class="igg-tower"/>
+            <text x="70" y="24" text-anchor="middle" class="igg-header-title">SCRUBBER</text>
+            <text x="70" y="40" text-anchor="middle" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">COOLING COLUMN</text>
+
+            <rect x="12" y="300" width="116" height="50" class="igg-tower-sump"/>
+            <line x1="12" y1="312" x2="128" y2="312" stroke="#fff" stroke-width="1" opacity=".5"/>
+            <text x="70" y="332" text-anchor="middle" fill="#fff" font-size="9" font-family="Consolas, monospace" font-weight="700">SUMP 62%</text>
+
+            <rect x="12" y="240" width="116" height="8" fill="#1a6e4a" stroke="#2ecc71" stroke-width="1"/>
+            <text x="70" y="262" text-anchor="middle" fill="#2ecc71" font-size="8" font-family="Consolas, monospace">PACKING / TRAYS</text>
+            <rect x="12" y="200" width="116" height="8" fill="#1a6e4a" stroke="#2ecc71" stroke-width="1"/>
+
+            <g stroke="#3fa7ff" stroke-width="1.5" fill="none" opacity=".85">
+              <path d="M 40 170 Q 50 180 40 190 Q 30 200 40 210 Q 50 220 40 230"/>
+              <path d="M 70 165 Q 80 178 70 190 Q 60 202 70 214 Q 80 226 70 235"/>
+              <path d="M 100 170 Q 110 182 100 194 Q 90 206 100 218 Q 110 230 100 240"/>
+            </g>
+            <text x="28" y="158" fill="#3fa7ff" font-size="8" font-family="Consolas, monospace">SEA</text>
+            <text x="60" y="158" fill="#3fa7ff" font-size="8" font-family="Consolas, monospace">NaOH</text>
+            <text x="92" y="158" fill="#3fa7ff" font-size="8" font-family="Consolas, monospace">NOZZLES</text>
+
+            <rect x="12" y="60" width="116" height="38" class="igg-tower-demister" rx="3"/>
+            <text x="70" y="84" text-anchor="middle" fill="#121d2e" font-size="10" font-weight="800" font-family="Consolas, monospace">▓▓ DEMISTER ▓▓</text>
+
+            <path d="M -10 130 L 0 130" class="igg-line-hot" stroke-width="6"/>
+            <text x="-4" y="122" fill="#f5b301" font-size="8" font-family="Consolas, monospace">70°C IN</text>
+
+            <path d="M 140 95 L 180 95" class="igg-line-gas" marker-end="url(#arrY)"/>
+            <text x="144" y="88" fill="#f5b301" font-size="8" font-family="Consolas, monospace">65°C OUT</text>
+
+            <path d="M 70 360 L 70 395 L 20 395" class="igg-line-sea" marker-end="url(#arrG)"/>
+            <text x="10" y="410" fill="#2ecc71" font-size="8" font-family="Consolas, monospace">DRAIN OVERBOARD</text>
+          </g>
+
+          <g transform="translate(560, 60)">
+            <rect x="0" y="0" width="150" height="120" rx="8" fill="#121d2e" stroke="#5b7ba3" stroke-width="1.4"/>
+            <text x="75" y="20" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">BLOWER UNIT</text>
+            <text x="75" y="34" text-anchor="middle" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">CENTRIFUGAL + VSD</text>
+
+            <g transform="translate(40, 50)">
+              <circle cx="30" cy="30" r="26" class="igg-blower"/>
+              <g class="igg-blower-fan" style="transform-origin: 30px 30px;">
+                <path d="M 30 8 L 34 30 L 30 52" stroke-width="2.2"/>
+                <path d="M 8 30 L 30 26 L 52 30" stroke-width="2.2"/>
+                <path d="M 14 14 L 30 30 L 46 46" stroke-width="1.6"/>
+                <path d="M 46 14 L 30 30 L 14 46" stroke-width="1.6"/>
+              </g>
+              <circle cx="30" cy="30" r="5" fill="#121d2e" stroke="#2ecc71" stroke-width="1.4"/>
+            </g>
+
+            <rect x="92" y="58" width="46" height="42" rx="4" class="igg-blower-vsd"/>
+            <text x="115" y="74" text-anchor="middle" fill="#3fa7ff" font-size="8" font-family="Consolas, monospace" font-weight="800">VSD</text>
+            <text x="115" y="86" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">● RUN 82%</text>
+            <text x="115" y="96" text-anchor="middle" fill="#7e93b0" font-size="7" font-family="Consolas, monospace">480V</text>
+
+            <path d="M -30 90 L 0 90" class="igg-line-gas" stroke-width="4"/>
+            <text x="-28" y="82" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">IN</text>
+            <path d="M 150 90 L 190 90" class="igg-line-inert" marker-end="url(#arrR)"/>
+            <text x="154" y="82" fill="#3fa7ff" font-size="8" font-family="Consolas, monospace">200mmwg</text>
+
+            <text x="75" y="114" text-anchor="middle" fill="#2ecc71" font-size="9" font-family="Consolas, monospace" font-weight="700">● BLOWER RUNNING</text>
+          </g>
+
+          <path d="M 750 150 L 830 150 L 830 230" class="igg-line-inert" marker-end="url(#arrR)"/>
+
+          <g transform="translate(830, 200)">
+            <rect x="0" y="0" width="180" height="130" rx="7" fill="#121d2e" stroke="#2ecc71" stroke-width="1.5"/>
+            <text x="90" y="20" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">DECK SEAL LOOP</text>
+            <text x="90" y="34" text-anchor="middle" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">P-TRAP WATER SEAL</text>
+
+            <path d="M -10 30 L 20 30 L 20 90 Q 20 110 40 110 L 140 110 Q 160 110 160 90 L 160 30 L 190 30" fill="none" stroke="#2ecc71" stroke-width="3.5"/>
+            <rect x="20" y="62" width="140" height="48" fill="url(#seaGrad)" opacity=".55"/>
+            <line x1="20" y1="68" x2="160" y2="68" stroke="#fff" stroke-width="1" opacity=".55"/>
+            <text x="90" y="94" text-anchor="middle" fill="#fff" font-size="9" font-family="Consolas, monospace" font-weight="800">500 mm</text>
+
+            <g transform="translate(30, 135)">
+              <rect x="0" y="0" width="48" height="32" rx="3" fill="#2a5578" stroke="#3fa7ff" stroke-width="1.3"/>
+              <text x="24" y="14" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">SEAL PMP1</text>
+              <text x="24" y="25" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">● RUN</text>
+              <circle cx="24" cy="27" r="7" fill="none" stroke="#2ecc71" stroke-width="1.2" stroke-dasharray="3,2">
+                <animateTransform attributeName="transform" type="rotate" from="0 24 27" to="360 24 27" dur="1.3s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+
+            <g transform="translate(102, 135)">
+              <rect x="0" y="0" width="48" height="32" rx="3" fill="#17253a" stroke="#5b7ba3" stroke-width="1.2"/>
+              <text x="24" y="14" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">SEAL PMP2</text>
+              <text x="24" y="25" text-anchor="middle" fill="#7e93b0" font-size="7" font-family="Consolas, monospace">◌ STBY</text>
+            </g>
+
+            <path d="M 54 167 L 54 200 L 820 200 L 820 30" class="igg-line-sea" stroke-width="2.5" opacity=".7"/>
+          </g>
+
+          <g transform="translate(1050, 55)">
+            <rect x="0" y="0" width="120" height="420" rx="7" fill="#0f1a2a" stroke="#24354e"/>
+            <text x="60" y="20" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">CARGO DECK</text>
+            <text x="60" y="34" text-anchor="middle" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">PV VALVES ROW</text>
+
+            <g transform="translate(14, 55)">
+              <rect x="0" y="0" width="92" height="58" rx="4" fill="#17253a" stroke="#f5b301" stroke-width="1.4"/>
+              <text x="46" y="15" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">PV-1 BREAKER</text>
+              <text x="46" y="28" text-anchor="middle" fill="#f5b301" font-size="8" font-family="Consolas, monospace">HIGH VELOCITY</text>
+              <polygon points="22,40 30,52 14,52" fill="#e74c3c"/>
+              <polygon points="70,40 78,52 62,52" fill="#2ecc71"/>
+              <text x="46" y="50" text-anchor="middle" fill="#fff" font-size="8" font-family="Consolas, monospace" font-weight="700">4.5 bar</text>
+            </g>
+
+            <g transform="translate(14, 130)">
+              <rect x="0" y="0" width="92" height="58" rx="4" fill="#17253a" stroke="#5b7ba3" stroke-width="1.3"/>
+              <text x="46" y="15" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">PV-2 BREATHER</text>
+              <text x="46" y="28" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">VAC / PRESS</text>
+              <polygon points="22,40 30,52 14,52" fill="#e74c3c"/>
+              <polygon points="70,40 78,52 62,52" fill="#2ecc71"/>
+              <text x="46" y="50" text-anchor="middle" fill="#fff" font-size="8" font-family="Consolas, monospace" font-weight="700">+25 / -7 mbar</text>
+            </g>
+
+            <g transform="translate(14, 205)">
+              <rect x="0" y="0" width="92" height="58" rx="4" fill="#17253a" stroke="#f5b301" stroke-width="1.4"/>
+              <text x="46" y="15" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">PV-3 BREAKER</text>
+              <text x="46" y="28" text-anchor="middle" fill="#f5b301" font-size="8" font-family="Consolas, monospace">HIGH VELOCITY</text>
+              <polygon points="22,40 30,52 14,52" fill="#e74c3c"/>
+              <polygon points="70,40 78,52 62,52" fill="#2ecc71"/>
+              <text x="46" y="50" text-anchor="middle" fill="#fff" font-size="8" font-family="Consolas, monospace" font-weight="700">4.5 bar</text>
+            </g>
+
+            <g transform="translate(14, 280)">
+              <rect x="0" y="0" width="92" height="58" rx="4" fill="#17253a" stroke="#5b7ba3" stroke-width="1.3"/>
+              <text x="46" y="15" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">PV-4 BREATHER</text>
+              <text x="46" y="28" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">VAC / PRESS</text>
+              <polygon points="22,40 30,52 14,52" fill="#e74c3c"/>
+              <polygon points="70,40 78,52 62,52" fill="#2ecc71"/>
+              <text x="46" y="50" text-anchor="middle" fill="#fff" font-size="8" font-family="Consolas, monospace" font-weight="700">+25 / -7 mbar</text>
+            </g>
+
+            <g transform="translate(38, 355)">
+              <rect x="0" y="0" width="44" height="44" rx="22" fill="#121d2e" stroke="#e74c3c" stroke-width="2"/>
+              <text x="22" y="20" text-anchor="middle" fill="#e74c3c" font-size="7" font-weight="800">PV</text>
+              <text x="22" y="31" text-anchor="middle" fill="#fff" font-size="7" font-family="Consolas, monospace">BRKR</text>
+            </g>
+          </g>
+
+          <g transform="translate(180, 400)">
+            <rect x="0" y="0" width="870" height="50" rx="6" fill="#121d2e" stroke="#3fa7ff" stroke-width="1.8"/>
+            <text x="435" y="20" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">INERT GAS MAIN DISTRIBUTION HEADER</text>
+            <text x="435" y="36" text-anchor="middle" fill="#3fa7ff" font-size="10" font-family="Consolas, monospace" font-weight="700">2.5 bar — O2 3.2% — FLOW 8200 Nm³/h</text>
+
+            <path d="M -10 25 L 0 25" class="igg-line-inert" stroke-width="5"/>
+          </g>
+
+          <path d="M 1010 330 L 1010 400 L 1050 425" class="igg-line-inert" marker-end="url(#arrR)" stroke-width="3.5"/>
+          <path d="M 1080 330 L 1080 400 L 1070 425" class="igg-line-inert" marker-end="url(#arrR)" stroke-width="3.5"/>
+
+          <g transform="translate(270, 460)">
+            <line x1="0" y1="-35" x2="0" y2="0" class="igg-line-inert" stroke-width="3.5"/>
+            <rect x="-22" y="0" width="44" height="64" rx="4" fill="#121d2e" stroke="#3fa7ff" stroke-width="1.3"/>
+            <text x="0" y="18" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">IG-01</text>
+            <text x="0" y="32" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">Cargo TK 1</text>
+            <text x="0" y="48" text-anchor="middle" fill="#2ecc71" font-size="9" font-family="Consolas, monospace" font-weight="700">● VALVE OPEN</text>
+            <rect x="-14" y="-46" width="28" height="16" rx="3" class="igg-valve igg-valve-open"/>
+            <line x1="-6" y1="-38" x2="6" y2="-38" stroke="#2ecc71" stroke-width="2"/>
+          </g>
+
+          <g transform="translate(600, 460)">
+            <line x1="0" y1="-35" x2="0" y2="0" class="igg-line-inert" stroke-width="3.5"/>
+            <rect x="-22" y="0" width="44" height="64" rx="4" fill="#121d2e" stroke="#3fa7ff" stroke-width="1.3"/>
+            <text x="0" y="18" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">IG-02</text>
+            <text x="0" y="32" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">Cargo TK 2</text>
+            <text x="0" y="48" text-anchor="middle" fill="#2ecc71" font-size="9" font-family="Consolas, monospace" font-weight="700">● VALVE OPEN</text>
+            <rect x="-14" y="-46" width="28" height="16" rx="3" class="igg-valve igg-valve-open"/>
+            <line x1="-6" y1="-38" x2="6" y2="-38" stroke="#2ecc71" stroke-width="2"/>
+          </g>
+
+          <g transform="translate(880, 460)">
+            <line x1="0" y1="-35" x2="0" y2="0" class="igg-line-inert" stroke-width="3.5"/>
+            <rect x="-22" y="0" width="44" height="64" rx="4" fill="#121d2e" stroke="#3fa7ff" stroke-width="1.3"/>
+            <text x="0" y="18" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">IG-03</text>
+            <text x="0" y="32" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">Cargo TK 3</text>
+            <text x="0" y="48" text-anchor="middle" fill="#2ecc71" font-size="9" font-family="Consolas, monospace" font-weight="700">● VALVE OPEN</text>
+            <rect x="-14" y="-46" width="28" height="16" rx="3" class="igg-valve igg-valve-open"/>
+            <line x1="-6" y1="-38" x2="6" y2="-38" stroke="#2ecc71" stroke-width="2"/>
+          </g>
+
+          <g transform="translate(1010, 452)">
+            <rect x="-18" y="0" width="36" height="72" rx="4" fill="#121d2e" stroke="#e74c3c" stroke-width="1.8"/>
+            <text x="0" y="18" text-anchor="middle" fill="#fff" font-size="8" font-weight="800">MASTER</text>
+            <text x="0" y="30" text-anchor="middle" fill="#fff" font-size="8" font-weight="800">VALVE</text>
+            <text x="0" y="44" text-anchor="middle" fill="#2ecc71" font-size="8" font-family="Consolas, monospace" font-weight="700">● OPEN</text>
+            <text x="0" y="56" text-anchor="middle" fill="#f5b301" font-size="7" font-family="Consolas, monospace">FAIL-SAFE</text>
+            <line x1="0" y1="-8" x2="0" y2="0" class="igg-line-inert" stroke-width="3.5"/>
+            <path d="M 0 72 L 0 88 L -10 88" class="igg-line-inert" stroke-width="3" marker-end="url(#arrR)"/>
+            <text x="-40" y="94" fill="#3fa7ff" font-size="8" font-family="Consolas, monospace">TO CARGO</text>
+          </g>
+
+          <g transform="translate(40, 548)">
+            <text x="0" y="0" fill="#7e93b0" font-size="10" font-family="Consolas, monospace" font-weight="700">COLOR LEGEND:</text>
+            <g transform="translate(90, -8)">
+              <rect x="0" y="0" width="30" height="6" rx="2" fill="#e74c3c"/>
+              <text x="38" y="6" fill="#7e93b0" font-size="9">RED — Hot Flue</text>
+            </g>
+            <g transform="translate(210, -8)">
+              <rect x="0" y="0" width="30" height="6" rx="2" fill="#f5b301"/>
+              <text x="38" y="6" fill="#7e93b0" font-size="9">YELLOW — Fuel/Gas</text>
+            </g>
+            <g transform="translate(350, -8)">
+              <rect x="0" y="0" width="30" height="6" rx="2" fill="#2ecc71"/>
+              <text x="38" y="6" fill="#7e93b0" font-size="9">GREEN — Sea Water</text>
+            </g>
+            <g transform="translate(500, -8)">
+              <rect x="0" y="0" width="30" height="6" rx="2" fill="#3fa7ff"/>
+              <text x="38" y="6" fill="#7e93b0" font-size="9">BLUE — Inert Gas</text>
+            </g>
+            <g transform="translate(640, -8)">
+              <rect x="0" y="0" width="30" height="6" rx="2" fill="#3a3a3a" stroke-dasharray="4,3"/>
+              <text x="38" y="6" fill="#7e93b0" font-size="9">BLACK — Drains</text>
+            </g>
+            <text x="820" y="0" fill="#2ecc71" font-size="9" font-family="Consolas, monospace">● PLANT NORMAL — All systems GO</text>
+          </g>
+
+        </svg>
+      </div>
+     </div>
+
+     <div class="igg-rail">
+      <div class="igg-kpi-row">
+        <div class="ikpi green">
+          <div class="ik-label">Blower Status</div>
+          <div class="ik-val">RUNNING<span></span></div>
+        </div>
+        <div class="ikpi blue">
+          <div class="ik-label">Supply O2</div>
+          <div class="ik-val">3.2<span> %</span></div>
+        </div>
+        <div class="ikpi amber">
+          <div class="ik-label">HC Content</div>
+          <div class="ik-val">2.1<span> %</span></div>
+        </div>
+        <div class="ikpi green">
+          <div class="ik-label">Header Pressure</div>
+          <div class="ik-val">2.50<span> bar</span></div>
+        </div>
+        <div class="ikpi green">
+          <div class="ik-label">Blower dP</div>
+          <div class="ik-val">200<span> mmwg</span></div>
+        </div>
+        <div class="ikpi blue">
+          <div class="ik-label">Scrub Outlet T</div>
+          <div class="ik-val">65<span> °C</span></div>
+        </div>
+        <div class="ikpi green">
+          <div class="ik-label">Deck Seal Lvl</div>
+          <div class="ik-val">72<span> %</span></div>
+        </div>
+        <div class="ikpi green">
+          <div class="ik-label">PV Valve Press</div>
+          <div class="ik-val">2.55<span> bar</span></div>
+        </div>
+      </div>
+
+      <div class="igg-legend" style="flex-direction: column; gap: 6px;">
+        <div class="igg-legend-item"><div class="igg-legend-swatch" style="background:#e74c3c"></div>HOT FLUE GAS LINE (Boiler Uptakes 220°C)</div>
+        <div class="igg-legend-item"><div class="igg-legend-swatch" style="background:#f5b301"></div>FUEL / UNTREATED GAS (Pre-scrub)</div>
+        <div class="igg-legend-item"><div class="igg-legend-swatch" style="background:#2ecc71"></div>SEA WATER / CAUSTIC SODA LOOP</div>
+        <div class="igg-legend-item"><div class="igg-legend-swatch" style="background:#3fa7ff"></div>INERT GAS (Treated, O2 &lt; 5%)</div>
+        <div class="igg-legend-item"><div class="igg-legend-swatch" style="background:#3a3a3a; border:1px dashed #555"></div>DRAINS / OVERBOARD</div>
+      </div>
+
+      <div class="igg-param-grid">
+        <div class="ip-card">
+          <h3>PANEL A — Composition</h3>
+          <div class="ip-row"><span class="ip-l">IGG.O2 — Oxygen Content</span><span class="ip-v ok">3.2 %</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.HC% — HydroCarbon</span><span class="ip-v warn">2.1 %</span></div>
+          <div class="ip-row"><span class="ip-l">O2 Alarm Limit HIGH</span><span class="ip-v dim">H=5.0%  HH=8.0%</span></div>
+          <div class="ip-row"><span class="ip-l">HC Alarm Limit HIGH</span><span class="ip-v dim">H=3.0%  HH=5.0%</span></div>
+          <div class="ip-row"><span class="ip-l">Gas Quality Status</span><span class="ip-v ok">✓ WITHIN LIMITS</span></div>
+        </div>
+
+        <div class="ip-card">
+          <h3>PANEL B — Temperatures</h3>
+          <div class="ip-row"><span class="ip-l">Uptakes / Flue Gas In</span><span class="ip-v bad">220 °C</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.TEMP_SCRUB_IN</span><span class="ip-v warn">70 °C</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.TEMP_OUT (Scrubber Outlet)</span><span class="ip-v ok">65 °C</span></div>
+          <div class="ip-row"><span class="ip-l">Scrubber ΔT Cooling</span><span class="ip-v ok">−5 °C</span></div>
+          <div class="ip-row"><span class="ip-l">TEMP_OUT Limits</span><span class="ip-v dim">LL=20  L=30  H=95  HH=120</span></div>
+        </div>
+
+        <div class="ip-card">
+          <h3>PANEL C — Pressures</h3>
+          <div class="ip-row"><span class="ip-l">Blower Inlet dP</span><span class="ip-v ok">200 mmwg</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.PRESS — Header</span><span class="ip-v ok">2.5 bar</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.PV_VALVE_PRESS</span><span class="ip-v ok">2.55 bar</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.SCRUBBER_PDIFF</span><span class="ip-v ok">0.12 bar</span></div>
+          <div class="ip-row"><span class="ip-l">PV Valve Limits</span><span class="ip-v dim">L=1.5  H=3.8  HH=4.5 bar</span></div>
+        </div>
+
+        <div class="ip-card" style="border-color: rgba(46,204,113,.35);">
+          <h3>PANEL D — Status</h3>
+          <div class="ip-row"><span class="ip-l">IGG.BLOWER.RUN</span><span class="ip-v ok">● RUNNING</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.SEA_SUPPLY_VALVE</span><span class="ip-v ok">● OPEN</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.DEMIST.HIGH_LVL</span><span class="ip-v ok">NORMAL</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.N2_SUPPLY_VALVE</span><span class="ip-v dim">◌ CLOSED (STBY)</span></div>
+          <div class="ip-row"><span class="ip-l">IGG.FAULT / IGG.BLOWER_FAULT</span><span class="ip-v ok">✓ NO FAULT</span></div>
+        </div>
+      </div>
+     </div>
+
+    </div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+AMS.onState((msg) => {
+  AMS.renderAlarmsSidebar(msg);
+});
+</script>
+</body>
+</html>

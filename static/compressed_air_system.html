@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compressed Air System – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cas-wrap {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+}
+.cas-section-title {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--blue);
+  font-weight: 700; padding: 4px 2px; border-bottom: 1px dashed rgba(63,167,255,.25);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cas-section-title .cst-right { font-size: 9px; color: var(--text-dim); font-family: 'Consolas', monospace; letter-spacing: 0; text-transform: none; }
+.bottles-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bottle-card {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative;
+}
+.bottle-card.bc-high { border-color: rgba(231,76,60,.35); }
+.bottle-card.bc-warn { border-color: rgba(245,179,1,.35); }
+.bottle-card::before {
+  content: ''; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 5px var(--green);
+}
+.bottle-card.bc-high::before { background: var(--red); box-shadow: 0 0 5px var(--red); animation: pulse 1s infinite; }
+.bottle-card.bc-warn::before { background: var(--amber); box-shadow: 0 0 5px var(--amber); }
+.bottle-shape {
+  position: relative; width: 70px; height: 160px;
+}
+.bottle-shape .bbody {
+  position: absolute; left: 10px; right: 10px; top: 28px; bottom: 8px;
+  background: linear-gradient(180deg, #1a2f4f 0%, #0f1e33 100%);
+  border: 2px solid var(--border); border-radius: 4px; overflow: hidden;
+}
+.bottle-shape .bneck {
+  position: absolute; left: 24px; right: 24px; top: 0; height: 32px;
+  background: #152338; border: 2px solid var(--border); border-bottom: none;
+  border-radius: 4px 4px 0 0;
+}
+.bottle-shape .bneck::after {
+  content: ''; position: absolute; left: 50%; top: -6px; transform: translateX(-50%);
+  width: 18px; height: 10px; background: #2a3d55; border: 2px solid var(--border); border-radius: 2px;
+}
+.bottle-shape .bfill {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(63,167,255,.25), rgba(63,167,255,.55));
+  transition: height .6s;
+}
+.bottle-shape .bfill.high { background: linear-gradient(180deg, rgba(231,76,60,.25), rgba(231,76,60,.55)); }
+.bottle-shape .bfill.warn { background: linear-gradient(180deg, rgba(245,179,1,.25), rgba(245,179,1,.55)); }
+.bottle-shape .bpct {
+  position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%);
+  text-align: center; font-weight: 800; font-size: 14px; color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,.9); font-family: 'Consolas', monospace;
+}
+.bottle-shape .bmarks { position: absolute; right: -2px; top: 28px; bottom: 8px; display: flex; flex-direction: column; justify-content: space-between; font-size: 7px; color: var(--text-dim); padding: 2px 0; font-family: 'Consolas', monospace; }
+.bottle-card .bc-label { font-size: 12px; font-weight: 800; letter-spacing: .4px; text-align: center; }
+.bottle-card .bc-rating { font-size: 9px; padding: 2px 8px; border-radius: 3px; background: rgba(46,204,113,.1); color: var(--green); border: 1px solid rgba(46,204,113,.3); font-family: 'Consolas', monospace; font-weight: 700; }
+.bottle-card .bc-params { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; margin-top: 2px; }
+.bottle-card .bc-param {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 3px; padding: 4px 6px;
+  text-align: center;
+}
+.bottle-card .bc-param .bpl { font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .3px; }
+.bottle-card .bc-param .bpv { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; }
+.bottle-card .bc-param .bpv.ok { color: var(--green); }
+.bottle-card .bc-param .bpv.warn { color: var(--amber); }
+.bottle-card .bc-param .bpv.alarm { color: var(--red); }
+.bottle-card .bc-tag { font-size: 8px; color: var(--text-dim); font-family: 'Consolas', monospace; }
+
+.compressors-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.comp-card {
+  background: linear-gradient(180deg, #16253a 0%, #101b2c 100%); border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px 8px; display: flex; flex-direction: column; gap: 6px;
+}
+.comp-card .cc-head { display: flex; justify-content: space-between; align-items: center; }
+.comp-card .cc-head .cc-name { font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.comp-card .cc-head .cc-led {
+  width: 9px; height: 9px; border-radius: 50%;
+}
+.cc-led.run { background: var(--green); box-shadow: 0 0 5px var(--green); }
+.cc-led.auto { background: var(--blue); box-shadow: 0 0 4px var(--blue); }
+.cc-led.idle { background: var(--text-dim); }
+.cc-led.fault { background: var(--red); box-shadow: 0 0 5px var(--red); animation: pulse 1s infinite; }
+.comp-card .cc-modes { display: flex; gap: 3px; }
+.comp-card .cc-modes span {
+  flex: 1; text-align: center; font-size: 8.5px; padding: 2px 0; border-radius: 2px;
+  font-weight: 700; letter-spacing: .3px; border: 1px solid var(--border);
+}
+.comp-card .cc-modes span.on {
+  background: rgba(63,167,255,.15); color: var(--blue); border-color: rgba(63,167,255,.35);
+}
+.comp-card .cc-modes span.run {
+  background: rgba(46,204,113,.15); color: var(--green); border-color: rgba(46,204,113,.35);
+}
+.comp-card .cc-modes span.fault {
+  background: rgba(231,76,60,.18); color: var(--red); border-color: rgba(231,76,60,.45);
+}
+.comp-card .cc-params { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.comp-card .cc-p {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 2px; padding: 3px 4px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.comp-card .cc-p .l { font-size: 8px; color: var(--text-dim); }
+.comp-card .cc-p .v { font-family: 'Consolas', monospace; font-size: 10px; font-weight: 700; }
+.comp-card .cc-tag { font-size: 7.5px; color: var(--text-dim); font-family: 'Consolas', monospace; text-align: center; border-top: 1px dashed var(--border); padding-top: 4px; }
+
+.sub-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px; }
+.sub-unit {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 10px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.sub-unit .su-head { display: flex; justify-content: space-between; align-items: center; }
+.sub-unit .su-head .su-name { font-size: 11px; font-weight: 800; }
+.sub-unit .su-head .su-led { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 4px var(--green); }
+.sub-unit .su-head .su-led.off { background: var(--text-dim); box-shadow: none; }
+.sub-unit .su-diag {
+  font-family: 'Consolas', monospace; font-size: 9px; color: var(--text);
+  background: #050a14; border: 1px solid var(--border); border-radius: 3px; padding: 5px 7px; line-height: 1.4;
+}
+.sub-unit .su-diag .ok { color: var(--green); }
+.sub-unit .su-diag .dim { color: var(--text-dim); }
+.sub-unit .su-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.sub-unit .su-gp {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 2px; padding: 3px 5px;
+  font-size: 9px; display: flex; justify-content: space-between; font-family: 'Consolas', monospace;
+}
+.sub-unit .su-gp b { color: var(--text); }
+
+.qcv-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.qcv {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; padding: 6px 4px;
+  text-align: center; position: relative;
+}
+.qcv .qv-icon {
+  width: 22px; height: 22px; margin: 0 auto 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+.qcv .qv-icon svg { width: 22px; height: 22px; }
+.qcv .qv-name { font-size: 9px; font-weight: 700; letter-spacing: .2px; }
+.qcv .qv-state { font-size: 8px; margin-top: 2px; padding: 1px 4px; border-radius: 2px; display: inline-block; font-family: 'Consolas', monospace; font-weight: 700; }
+.qcv .qv-state.open { background: rgba(46,204,113,.15); color: var(--green); }
+.qcv .qv-state.closed { background: rgba(126,147,176,.12); color: var(--text-dim); }
+.qcv .qv-state.tripped { background: rgba(231,76,60,.18); color: var(--red); }
+.qcv::before {
+  content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--green);
+}
+.qcv.tripped::before { background: var(--red); animation: pulse 1s infinite; }
+
+.line-legend {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.line-legend .ll-head {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-dim);
+  font-weight: 700; padding-bottom: 4px; border-bottom: 1px dashed var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.line-legend .ll-rows { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.ll-item { display: flex; align-items: center; gap: 7px; }
+.ll-line { width: 34px; height: 4px; border-radius: 2px; position: relative; }
+.ll-line::before, .ll-line::after {
+  content: ''; position: absolute; top: 50%; width: 0; height: 0; transform: translateY(-50%);
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.ll-line::after { right: 0; }
+.ll-line.l30 { background: #3fa7ff; }
+.ll-line.l30::before { border-right: 5px solid #3fa7ff; left: -1px; }
+.ll-line.l30::after { border-left: 5px solid #3fa7ff; }
+.ll-line.l8 { background: #2ecc71; }
+.ll-line.l8::before { border-right: 5px solid #2ecc71; left: -1px; }
+.ll-line.l8::after { border-left: 5px solid #2ecc71; }
+.ll-line.l40 { background: #e74c3c; }
+.ll-line.l40::before { border-right: 5px solid #e74c3c; left: -1px; }
+.ll-line.l40::after { border-left: 5px solid #e74c3c; }
+.ll-line.l10 { background: #f5b301; }
+.ll-line.l10::before { border-right: 5px solid #f5b301; left: -1px; }
+.ll-line.l10::after { border-left: 5px solid #f5b301; }
+.ll-line.l20 { background: #b07fff; }
+.ll-line.l20::before { border-right: 5px solid #b07fff; left: -1px; }
+.ll-line.l20::after { border-left: 5px solid #b07fff; }
+.ll-info { display: flex; flex-direction: column; line-height: 1.1; }
+.ll-info .ll-p { font-size: 11px; font-weight: 800; font-family: 'Consolas', monospace; }
+.ll-info .ll-p.p30 { color: #3fa7ff; }
+.ll-info .ll-p.p8 { color: #2ecc71; }
+.ll-info .ll-p.p40 { color: #e74c3c; }
+.ll-info .ll-p.p10 { color: #f5b301; }
+.ll-info .ll-p.p20 { color: #b07fff; }
+.ll-info .ll-n { font-size: 9px; color: var(--text-dim); }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Compressed Air System</h1>
+      <span class="sub">Start air bottles · compressors · instrument air · whistle · quick-closing valves · line legend 30/8/40/10/20 bar</span>
+    </div>
+
+    <div class="cas-wrap">
+
+      <div class="cas-section-title">
+        <span>▣ Start Air Cylinders — AE Start / ME Start No.1 / No.2  (40 bar rated)</span>
+        <span class="cst-right">Capacity: 3×500 L · Working: 30–38 bar · Ref: CAS-002</span>
+      </div>
+      <div class="bottles-row">
+
+        <div class="bottle-card">
+          <div class="bottle-shape">
+            <div class="bneck"></div>
+            <div class="bbody">
+              <div class="bfill" style="height:82%"></div>
+              <span class="bpct">82%</span>
+              <div class="bmarks"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+            </div>
+          </div>
+          <div class="bc-label">AE START BOTTLE</div>
+          <div class="bc-rating">40 bar RATED</div>
+          <div class="bc-params">
+            <div class="bc-param"><div class="bpl">Pressure</div><div class="bpv ok">32.8 bar</div></div>
+            <div class="bc-param"><div class="bpl">Temperature</div><div class="bpv ok">26.4 °C</div></div>
+          </div>
+          <div class="bc-tag">AB-AE-01 · DV-508-1 (iso)</div>
+        </div>
+
+        <div class="bottle-card bc-warn">
+          <div class="bottle-shape">
+            <div class="bneck"></div>
+            <div class="bbody">
+              <div class="bfill warn" style="height:48%"></div>
+              <span class="bpct">48%</span>
+              <div class="bmarks"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+            </div>
+          </div>
+          <div class="bc-label">ME START No.1 BOTTLE</div>
+          <div class="bc-rating">40 bar RATED</div>
+          <div class="bc-params">
+            <div class="bc-param"><div class="bpl">Pressure</div><div class="bpv warn">19.2 bar</div></div>
+            <div class="bc-param"><div class="bpl">Temperature</div><div class="bpv ok">28.8 °C</div></div>
+          </div>
+          <div class="bc-tag">AB-ME-01 · DV-509-1 / DV-509-2</div>
+        </div>
+
+        <div class="bottle-card bc-high">
+          <div class="bottle-shape">
+            <div class="bneck"></div>
+            <div class="bbody">
+              <div class="bfill high" style="height:97%"></div>
+              <span class="bpct">97%</span>
+              <div class="bmarks"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+            </div>
+          </div>
+          <div class="bc-label">ME START No.2 BOTTLE</div>
+          <div class="bc-rating">40 bar RATED</div>
+          <div class="bc-params">
+            <div class="bc-param"><div class="bpl">Pressure</div><div class="bpv alarm">38.9 bar</div></div>
+            <div class="bc-param"><div class="bpl">Temperature</div><div class="bpv warn">52.1 °C</div></div>
+          </div>
+          <div class="bc-tag">AB-ME-02 · Safety SV-40 lifting</div>
+        </div>
+
+      </div>
+
+      <div class="cas-section-title">
+        <span>▣ Air Compressors × 4 — EMERGENCY / AUTO / Start#1 / FOLLOWER  modes</span>
+        <span class="cst-right">CAP: 4× 420 m³/h · Stages: 2-stage · Ref: CAS-004</span>
+      </div>
+      <div class="compressors-row">
+
+        <div class="comp-card">
+          <div class="cc-head">
+            <span class="cc-name">COMP-1 · MAIN #1</span>
+            <span class="cc-led run"></span>
+          </div>
+          <div class="cc-modes">
+            <span class="on">AUTO</span>
+            <span>EMERG</span>
+            <span class="run">START1</span>
+            <span>FOLLW</span>
+          </div>
+          <div class="cc-params">
+            <div class="cc-p"><span class="l">DISCH P</span><span class="v" style="color:var(--green)">38.6 bar</span></div>
+            <div class="cc-p"><span class="l">SUCT P</span><span class="v">1.01 bar</span></div>
+            <div class="cc-p"><span class="l">STG1 T</span><span class="v" style="color:var(--green)">128 °C</span></div>
+            <div class="cc-p"><span class="l">STG2 T</span><span class="v" style="color:var(--green)">142 °C</span></div>
+            <div class="cc-p"><span class="l">LO P</span><span class="v" style="color:var(--green)">4.1 bar</span></div>
+            <div class="cc-p"><span class="l">CW T</span><span class="v">36.4 °C</span></div>
+            <div class="cc-p"><span class="l">RUN HR</span><span class="v">8472.4 h</span></div>
+            <div class="cc-p"><span class="l">LOAD</span><span class="v" style="color:var(--green)">74 %</span></div>
+          </div>
+          <div class="cc-tag">AC-001 · Star-Delta · 75 kW · Motor #3</div>
+        </div>
+
+        <div class="comp-card">
+          <div class="cc-head">
+            <span class="cc-name">COMP-2 · MAIN #2</span>
+            <span class="cc-led auto"></span>
+          </div>
+          <div class="cc-modes">
+            <span class="on">AUTO</span>
+            <span>EMERG</span>
+            <span>START1</span>
+            <span class="on">FOLLW</span>
+          </div>
+          <div class="cc-params">
+            <div class="cc-p"><span class="l">DISCH P</span><span class="v" style="color:var(--blue)">30.2 bar</span></div>
+            <div class="cc-p"><span class="l">SUCT P</span><span class="v">1.01 bar</span></div>
+            <div class="cc-p"><span class="l">STG1 T</span><span class="v" style="color:var(--text-dim)">024 °C</span></div>
+            <div class="cc-p"><span class="l">STG2 T</span><span class="v" style="color:var(--text-dim)">026 °C</span></div>
+            <div class="cc-p"><span class="l">LO P</span><span class="v" style="color:var(--text-dim)">0.4 bar</span></div>
+            <div class="cc-p"><span class="l">CW T</span><span class="v">28.6 °C</span></div>
+            <div class="cc-p"><span class="l">RUN HR</span><span class="v">6218.1 h</span></div>
+            <div class="cc-p"><span class="l">LOAD</span><span class="v" style="color:var(--blue)">STBY</span></div>
+          </div>
+          <div class="cc-tag">AC-002 · Follower enabled · 75 kW · Motor #4</div>
+        </div>
+
+        <div class="comp-card">
+          <div class="cc-head">
+            <span class="cc-name">COMP-3 · EMERG. #3</span>
+            <span class="cc-led idle"></span>
+          </div>
+          <div class="cc-modes">
+            <span>AUTO</span>
+            <span class="on">EMERG</span>
+            <span>START1</span>
+            <span>FOLLW</span>
+          </div>
+          <div class="cc-params">
+            <div class="cc-p"><span class="l">DISCH P</span><span class="v" style="color:var(--text-dim)">00.8 bar</span></div>
+            <div class="cc-p"><span class="l">SUCT P</span><span class="v">1.00 bar</span></div>
+            <div class="cc-p"><span class="l">STG1 T</span><span class="v" style="color:var(--text-dim)">022 °C</span></div>
+            <div class="cc-p"><span class="l">STG2 T</span><span class="v" style="color:var(--text-dim)">022 °C</span></div>
+            <div class="cc-p"><span class="l">LO P</span><span class="v" style="color:var(--text-dim)">0.2 bar</span></div>
+            <div class="cc-p"><span class="l">CW T</span><span class="v">24.2 °C</span></div>
+            <div class="cc-p"><span class="l">RUN HR</span><span class="v">1084.7 h</span></div>
+            <div class="cc-p"><span class="l">LOAD</span><span class="v" style="color:var(--text-dim)">IDLE</span></div>
+          </div>
+          <div class="cc-tag">AC-003 · Emergency diesel · 55 kW · Standalone</div>
+        </div>
+
+        <div class="comp-card">
+          <div class="cc-head">
+            <span class="cc-name">COMP-4 · N2 #4</span>
+            <span class="cc-led fault"></span>
+          </div>
+          <div class="cc-modes">
+            <span class="on">AUTO</span>
+            <span>EMERG</span>
+            <span>START1</span>
+            <span class="fault">FOLLW</span>
+          </div>
+          <div class="cc-params">
+            <div class="cc-p"><span class="l">DISCH P</span><span class="v" style="color:var(--red)">18.4 bar</span></div>
+            <div class="cc-p"><span class="l">SUCT P</span><span class="v" style="color:var(--red)">0.88 bar</span></div>
+            <div class="cc-p"><span class="l">STG1 T</span><span class="v" style="color:var(--red)">186 °C</span></div>
+            <div class="cc-p"><span class="l">STG2 T</span><span class="v" style="color:var(--red)">204 °C</span></div>
+            <div class="cc-p"><span class="l">LO P</span><span class="v" style="color:var(--red)">1.2 bar</span></div>
+            <div class="cc-p"><span class="l">CW T</span><span class="v" style="color:var(--amber)">58.8 °C</span></div>
+            <div class="cc-p"><span class="l">RUN HR</span><span class="v">312.9 h</span></div>
+            <div class="cc-p"><span class="l">LOAD</span><span class="v" style="color:var(--red)">TRIP</span></div>
+          </div>
+          <div class="cc-tag">AC-004 · TEMP TRIP · E-STOP · ACK REQ</div>
+        </div>
+
+      </div>
+
+      <div class="cas-section-title">
+        <span>▣ Instrument Air Dryer · Dryer Manifold ND50 · Ship's Whistle</span>
+        <span class="cst-right">Dew point target ≤ −40 °C · Flow: 120 m³/h · Ref: CAS-006</span>
+      </div>
+      <div class="sub-row">
+
+        <div class="sub-unit">
+          <div class="su-head">
+            <span class="su-name">◎ Instrument Air Dryer (Twin Tower)</span>
+            <span class="su-led"></span>
+          </div>
+          <div class="su-diag">
+<span class="ok">TOWER-A</span>: <span class="dim">DRYING · 42%</span><br/>
+<span class="ok">TOWER-B</span>: <span class="dim">REGEN · 08m 14s</span><br/>
+<span class="ok">HEATER</span>: ON · <span class="ok">138 °C</span><br/>
+<span class="ok">4-WAY VLV</span>: POS-A · <span class="ok">LIMIT OK</span>
+          </div>
+          <div class="su-grid">
+            <div class="su-gp"><span>DP OUTLET</span><b>−48.2 °C</b></div>
+            <div class="su-gp"><span>P INLET</span><b>08.4 bar</b></div>
+            <div class="su-gp"><span>P OUTLET</span><b>07.9 bar</b></div>
+            <div class="su-gp"><span>FLOW</span><b>68.2 m³/h</b></div>
+          </div>
+        </div>
+
+        <div class="sub-unit">
+          <div class="su-head">
+            <span class="su-name">◎ Dryer Manifold ND50</span>
+            <span class="su-led"></span>
+          </div>
+          <div class="su-diag" style="font-size:8.5px;">
+<span class="ok">MNFLD-A</span> ONLINE<br/>
+<span class="dim">ISO VLV-A1</span> OPEN<br/>
+<span class="dim">ISO VLV-A2</span> OPEN<br/>
+<span class="dim">DRN TRAP</span> CYCLING OK
+          </div>
+          <div class="su-grid">
+            <div class="su-gp"><span>MANIFOLD P</span><b>07.8 bar</b></div>
+            <div class="su-gp"><span>TEMP</span><b>24.8 °C</b></div>
+            <div class="su-gp"><span>BR-1 (GOS)</span><b>OPEN</b></div>
+            <div class="su-gp"><span>BR-2 (ENG)</span><b>OPEN</b></div>
+          </div>
+        </div>
+
+        <div class="sub-unit">
+          <div class="su-head">
+            <span class="su-name">◎ Ship's Whistle / Air Horn</span>
+            <span class="su-led off"></span>
+          </div>
+          <div class="su-diag" style="font-size:8.5px;">
+<span class="dim">LAST BLAST</span>: 07:42:18 LT<br/>
+<span class="dim">DURATION</span>: 1.4 s · SHORT<br/>
+<span class="dim">SOURCE</span>: BRDGE-NAV panel<br/>
+<span class="ok">RESERVoir</span>: READY · 12.8 bar
+          </div>
+          <div class="su-grid">
+            <div class="su-gp"><span>WHISTLE P</span><b>12.4 bar</b></div>
+            <div class="su-gp"><span>RESV P</span><b>12.8 bar</b></div>
+            <div class="su-gp"><span>SOL VLV</span><b>CLOSED</b></div>
+            <div class="su-gp"><span>TEST BTN</span><b>ARMED</b></div>
+          </div>
+        </div>
+
+        <div class="sub-unit">
+          <div class="su-head">
+            <span class="su-name">◎ Control Air Ring Main</span>
+            <span class="su-led"></span>
+          </div>
+          <div class="su-diag" style="font-size:8.5px;">
+<span class="ok">CTRL-AIR-A</span> FWD LOOP<br/>
+<span class="ok">CTRL-AIR-B</span> AFT LOOP<br/>
+<span class="ok">R-01 RCV</span>: 7.9 bar<br/>
+<span class="ok">R-02 RCV</span>: 8.1 bar
+          </div>
+          <div class="su-grid">
+            <div class="su-gp"><span>RM-FWD P</span><b>07.6 bar</b></div>
+            <div class="su-gp"><span>RM-AFT P</span><b>07.8 bar</b></div>
+            <div class="su-gp"><span>RM-BOW P</span><b>07.5 bar</b></div>
+            <div class="su-gp"><span>RM-STEER P</span><b>07.7 bar</b></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="cas-section-title">
+        <span>▣ Quick Closing Valves (Air Operated) — Fuel / Oil tanks remote shut-off</span>
+        <span class="cst-right">5-valve group · Actuator supply: 10 bar · Ref: CAS-008</span>
+      </div>
+      <div class="qcv-row">
+
+        <div class="qcv">
+          <div class="qv-icon">
+            <svg viewBox="0 0 48 48"><path d="M8 20h32v8H8z" fill="#1a2942" stroke="#2ecc71" stroke-width="2"/><path d="M16 12v8h16v-8" fill="none" stroke="#2ecc71" stroke-width="2"/><circle cx="24" cy="10" r="3" fill="#2ecc71"/></svg>
+          </div>
+          <div class="qv-name">QCV-1 · HFO ST</div>
+          <div class="qv-state open">OPEN</div>
+        </div>
+
+        <div class="qcv">
+          <div class="qv-icon">
+            <svg viewBox="0 0 48 48"><path d="M8 20h32v8H8z" fill="#1a2942" stroke="#2ecc71" stroke-width="2"/><path d="M16 12v8h16v-8" fill="none" stroke="#2ecc71" stroke-width="2"/><circle cx="24" cy="10" r="3" fill="#2ecc71"/></svg>
+          </div>
+          <div class="qv-name">QCV-2 · DO ST</div>
+          <div class="qv-state open">OPEN</div>
+        </div>
+
+        <div class="qcv tripped">
+          <div class="qv-icon">
+            <svg viewBox="0 0 48 48"><path d="M8 20h32v8H8z" fill="#1a0808" stroke="#e74c3c" stroke-width="2"/><path d="M16 12v8h16v-8" fill="none" stroke="#e74c3c" stroke-width="2"/><circle cx="24" cy="10" r="3" fill="#e74c3c"/><line x1="12" y1="8" x2="36" y2="40" stroke="#e74c3c" stroke-width="2"/></svg>
+          </div>
+          <div class="qv-name">QCV-3 · LO ST</div>
+          <div class="qv-state tripped">TRIPPED</div>
+        </div>
+
+        <div class="qcv">
+          <div class="qv-icon">
+            <svg viewBox="0 0 48 48"><path d="M8 20h32v8H8z" fill="#0c1420" stroke="#7e93b0" stroke-width="2"/><path d="M16 12v8h16v-8" fill="none" stroke="#7e93b0" stroke-width="2"/><circle cx="24" cy="10" r="3" fill="#7e93b0"/></svg>
+          </div>
+          <div class="qv-name">QCV-4 · HFO SET</div>
+          <div class="qv-state closed">CLOSED</div>
+        </div>
+
+        <div class="qcv">
+          <div class="qv-icon">
+            <svg viewBox="0 0 48 48"><path d="M8 20h32v8H8z" fill="#1a2942" stroke="#2ecc71" stroke-width="2"/><path d="M16 12v8h16v-8" fill="none" stroke="#2ecc71" stroke-width="2"/><circle cx="24" cy="10" r="3" fill="#2ecc71"/></svg>
+          </div>
+          <div class="qv-name">QCV-5 · MDO DAY</div>
+          <div class="qv-state open">OPEN</div>
+        </div>
+
+      </div>
+
+      <div class="cas-section-title">
+        <span>▣ Line Legend — Compressed Air System pressure rating colours</span>
+        <span class="cst-right">DIN 2403 colour code · Nominal pressures · Ref: CAS-099</span>
+      </div>
+      <div class="line-legend">
+        <div class="ll-head">
+          <span>LINE COLOUR CODE</span>
+          <span style="font-family:'Consolas',monospace; font-size:9px;">Control Air · Starting Air · Instrument · Whistle · QCV Actuation</span>
+        </div>
+        <div class="ll-rows">
+          <div class="ll-item">
+            <div class="ll-line l30"></div>
+            <div class="ll-info">
+              <span class="ll-p p30">30 bar</span>
+              <span class="ll-n">CTRL AIR RING</span>
+            </div>
+          </div>
+          <div class="ll-item">
+            <div class="ll-line l8"></div>
+            <div class="ll-info">
+              <span class="ll-p p8">8 bar</span>
+              <span class="ll-n">INSTRUMENT AIR</span>
+            </div>
+          </div>
+          <div class="ll-item">
+            <div class="ll-line l40"></div>
+            <div class="ll-info">
+              <span class="ll-p p40">40 bar</span>
+              <span class="ll-n">START AIR BOTTLES</span>
+            </div>
+          </div>
+          <div class="ll-item">
+            <div class="ll-line l10"></div>
+            <div class="ll-info">
+              <span class="ll-p p10">10 bar</span>
+              <span class="ll-n">WHISTLE / HORN</span>
+            </div>
+          </div>
+          <div class="ll-item">
+            <div class="ll-line l20"></div>
+            <div class="ll-info">
+              <span class="ll-p p20">20 bar</span>
+              <span class="ll-n">QCV ACTUATION</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+AMS.onState(() => {});
+</script>
+</body>
+</html>

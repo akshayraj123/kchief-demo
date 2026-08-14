@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigation – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Navigation page extra styles */
+  .nav-instruments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+    flex: 0 0 auto;
+  }
+  .nav-instrument {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nav-instrument .ni-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+  }
+  .nav-instrument .ni-value {
+    font-size: 20px;
+    font-weight: 800;
+    font-family: 'Consolas', monospace;
+    color: var(--green);
+    line-height: 1.1;
+  }
+  .nav-instrument .ni-value.warn { color: var(--amber); }
+  .nav-instrument .ni-value.crit { color: var(--red); }
+  .nav-instrument .ni-sub {
+    font-size: 10px;
+    color: var(--text-dim);
+    font-family: 'Consolas', monospace;
+  }
+  .nav-instrument.status-ok { border-left: 3px solid var(--green); }
+  .nav-instrument.status-warn { border-left: 3px solid var(--amber); }
+  .nav-instrument.status-crit { border-left: 3px solid var(--red); }
+
+  /* GPS card special: wider */
+  .nav-instrument.gps-card {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+  .gps-coord { display:flex; flex-direction:column; gap:3px; }
+  .gps-coord .ni-value { font-size:16px; }
+
+  .nav-section-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .8px; color: var(--text-dim);
+    margin: 8px 0 6px; display: flex; align-items: center; gap: 8px; flex: 0 0 auto;
+  }
+  .nav-section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  /* Status pill for VDR / RADAR */
+  .status-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+  .status-pill.ok    { background: rgba(46,204,113,.15); color:var(--green); border:1px solid var(--green); }
+  .status-pill.warn  { background: rgba(245,179,1,.15);  color:var(--amber); border:1px solid var(--amber); }
+  .status-pill.crit  { background: rgba(231,76,60,.15);  color:var(--red);   border:1px solid var(--red); animation:pulse 1s infinite; }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Navigation</h1>
+      <span class="sub">BNWAS, GPS, Speed Log, Echo Sounder, VDR, RADAR &amp; Gyro Compass</span>
+    </div>
+
+    <!-- ── Bridge Instruments ── -->
+    <div class="nav-section-title">Bridge Instruments</div>
+    <div class="nav-instruments-grid">
+
+      <!-- GPS with lat/lon + UTC -->
+      <div class="nav-instrument gps-card status-ok" id="gpsCard">
+        <div>
+          <div class="ni-label">GPS Position</div>
+          <div class="ni-sub" id="gpsUtc">UTC --:--:-- Z</div>
+        </div>
+        <div class="gps-coord">
+          <div class="ni-label">Latitude</div>
+          <div class="ni-value" id="gpsLat" style="font-size:14px;">-- ° --' --" N</div>
+        </div>
+        <div class="gps-coord">
+          <div class="ni-label">Longitude</div>
+          <div class="ni-value" id="gpsLon" style="font-size:14px;">-- ° --' --" E</div>
+        </div>
+      </div>
+
+      <!-- Speed Log -->
+      <div class="nav-instrument status-ok" id="speedLogCard">
+        <div class="ni-label">Speed Log (STW)</div>
+        <div class="ni-value" id="speedLogVal">-- kn</div>
+        <div class="ni-sub">Speed Through Water</div>
+      </div>
+
+      <!-- Gyro Compass -->
+      <div class="nav-instrument status-ok" id="gyroCard">
+        <div class="ni-label">Gyro Compass Heading</div>
+        <div class="ni-value" id="gyroVal">---°</div>
+        <div class="ni-sub">True Heading (T)</div>
+      </div>
+
+      <!-- Echo Sounder -->
+      <div class="nav-instrument status-ok" id="echoCard">
+        <div class="ni-label">Echo Sounder Depth</div>
+        <div class="ni-value" id="echoVal">-- m</div>
+        <div class="ni-sub">Depth Below Keel</div>
+      </div>
+
+      <!-- VDR Status -->
+      <div class="nav-instrument status-ok" id="vdrCard">
+        <div class="ni-label">VDR Status</div>
+        <div class="ni-value" id="vdrStatus" style="font-size:13px;">
+          <span class="status-pill ok">RECORDING</span>
+        </div>
+        <div class="ni-sub" id="vdrSub">Voyage Data Recorder — Active</div>
+      </div>
+
+      <!-- RADAR Alarm -->
+      <div class="nav-instrument status-ok" id="radarCard">
+        <div class="ni-label">RADAR Alarm</div>
+        <div class="ni-value" id="radarStatus" style="font-size:13px;">
+          <span class="status-pill ok">CLEAR</span>
+        </div>
+        <div class="ni-sub" id="radarSub">No active RADAR alerts</div>
+      </div>
+
+    </div>
+
+    <!-- ── BNWAS Panel ── -->
+    <div class="nav-section-title">BNWAS — Bridge Navigational Watch Alarm System</div>
+    <div class="bnwas-panel">
+      <div class="bnwas-timer">
+        <div style="color:var(--text-dim); font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">Watch Timer Remaining</div>
+        <div class="val ok" id="bnwasVal">-- s</div>
+        <div id="bnwasTrend" style="margin-top:14px;"></div>
+      </div>
+      <div class="bnwas-stage-list">
+        <div class="stage-card" id="stage1Card">
+          <div class="st-name">STAGE 1 &mdash; Bridge Audible/Visual Warning</div>
+          <div class="st-desc">Officer of the Watch has not reset the timer &mdash; local bridge alarm sounds.</div>
+        </div>
+        <div class="stage-card" id="stage2Card">
+          <div class="st-name">STAGE 2 &mdash; Backup Officer / Master Call</div>
+          <div class="st-desc">Stage 1 not acknowledged in time &mdash; alarm escalates to backup officer &amp; master's cabin.</div>
+        </div>
+        <div class="stage-card" id="bamCard">
+          <div class="st-name">Bridge Navigational Alert (BAM)</div>
+          <div class="st-desc">Any unacknowledged navigational alarm/alert currently being managed by BAM.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Raw I/O ── -->
+    <div class="nav-section-title" style="margin-top:10px;">Navigation I/O Points</div>
+    <div id="navGrid" class="module-grid"></div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+// ── Simulated nav instrument values (demo – replace with real tags when available) ──
+const navSim = {
+  gps: { lat: 1.2639, lon: 103.8198 },  // demo: Singapore Strait
+  speedLog: 12.4,
+  gyro: 247,
+  echo: 38.2,
+  vdrOk: true,
+  radarAlarm: false,
+};
+
+let _tick = 0;
+function updateInstruments() {
+  _tick++;
+  const now = new Date();
+  const utc = now.toUTCString().replace(/.*(..:..:.. GMT)/, '$1').replace('GMT','Z');
+
+  // GPS: gentle drift for demo
+  navSim.gps.lat += (Math.random() - 0.5) * 0.0001;
+  navSim.gps.lon += (Math.random() - 0.5) * 0.0001;
+
+  function toDMS(deg, isLon) {
+    const dir = isLon ? (deg >= 0 ? 'E' : 'W') : (deg >= 0 ? 'N' : 'S');
+    const d = Math.abs(deg);
+    const D = Math.floor(d);
+    const M = Math.floor((d - D) * 60);
+    const S = ((d - D - M / 60) * 3600).toFixed(1);
+    return `${D}° ${M}' ${S}" ${dir}`;
+  }
+
+  document.getElementById('gpsUtc').textContent = `UTC ${now.getUTCHours().toString().padStart(2,'0')}:${now.getUTCMinutes().toString().padStart(2,'0')}:${now.getUTCSeconds().toString().padStart(2,'0')} Z`;
+  document.getElementById('gpsLat').textContent = toDMS(navSim.gps.lat, false);
+  document.getElementById('gpsLon').textContent = toDMS(navSim.gps.lon, true);
+
+  // Speed log
+  navSim.speedLog += (Math.random() - 0.5) * 0.1;
+  navSim.speedLog = Math.max(0, Math.min(20, navSim.speedLog));
+  document.getElementById('speedLogVal').textContent = navSim.speedLog.toFixed(1) + ' kn';
+
+  // Gyro heading
+  navSim.gyro = (navSim.gyro + (Math.random() - 0.5) * 0.5 + 360) % 360;
+  document.getElementById('gyroVal').textContent = navSim.gyro.toFixed(1) + '°';
+
+  // Echo sounder
+  navSim.echo += (Math.random() - 0.5) * 0.4;
+  navSim.echo = Math.max(5, Math.min(200, navSim.echo));
+  const echoEl = document.getElementById('echoVal');
+  echoEl.textContent = navSim.echo.toFixed(1) + ' m';
+  const echoCard = document.getElementById('echoCard');
+  if (navSim.echo < 10) {
+    echoEl.className = 'ni-value crit';
+    echoCard.className = 'nav-instrument status-crit';
+  } else if (navSim.echo < 20) {
+    echoEl.className = 'ni-value warn';
+    echoCard.className = 'nav-instrument status-warn';
+  } else {
+    echoEl.className = 'ni-value';
+    echoCard.className = 'nav-instrument status-ok';
+  }
+
+  // VDR status (toggle every 90 ticks for demo)
+  if (_tick % 90 === 0) navSim.vdrOk = !navSim.vdrOk;
+  const vdrStatusEl = document.getElementById('vdrStatus');
+  const vdrSubEl = document.getElementById('vdrSub');
+  const vdrCard = document.getElementById('vdrCard');
+  if (navSim.vdrOk) {
+    vdrStatusEl.innerHTML = `<span class="status-pill ok">RECORDING</span>`;
+    vdrSubEl.textContent = 'Voyage Data Recorder — Active';
+    vdrCard.className = 'nav-instrument status-ok';
+  } else {
+    vdrStatusEl.innerHTML = `<span class="status-pill crit">FAULT</span>`;
+    vdrSubEl.textContent = 'VDR — Check data integrity';
+    vdrCard.className = 'nav-instrument status-crit';
+  }
+
+  // RADAR alarm (toggle every 120 ticks for demo)
+  if (_tick % 120 === 0) navSim.radarAlarm = !navSim.radarAlarm;
+  const radarStatusEl = document.getElementById('radarStatus');
+  const radarSubEl = document.getElementById('radarSub');
+  const radarCard = document.getElementById('radarCard');
+  if (navSim.radarAlarm) {
+    radarStatusEl.innerHTML = `<span class="status-pill crit">ALARM</span>`;
+    radarSubEl.textContent = 'CPA / TCPA threshold breached';
+    radarCard.className = 'nav-instrument status-crit';
+  } else {
+    radarStatusEl.innerHTML = `<span class="status-pill ok">CLEAR</span>`;
+    radarSubEl.textContent = 'No active RADAR alerts';
+    radarCard.className = 'nav-instrument status-ok';
+  }
+}
+
+setInterval(updateInstruments, 1000);
+updateInstruments();
+
+// ── BNWAS & I/O grid ──
+const trend = [];
+
+function render(msg) {
+  const timer = msg.pointsByTag["BNWAS.TIMER"];
+  const valEl = document.getElementById("bnwasVal");
+  if (timer) {
+    trend.push(timer.value);
+    if (trend.length > 40) trend.shift();
+    valEl.textContent = `${timer.value} s`;
+    const cls = AMS.alarmClassFor("BNWAS.TIMER", msg.alarmsByTag);
+    valEl.className = "val " + (cls === "alarm-ll" ? "crit" : cls === "alarm-l" ? "warn" : "ok");
+    document.getElementById("bnwasTrend").innerHTML = AMS.lineChart(trend, { color: "#3fa7ff", height: 50 });
+  }
+
+  const s1  = msg.alarmsByTag["BNWAS.STAGE1"];
+  const s2  = msg.alarmsByTag["BNWAS.STAGE2"];
+  const bam = msg.alarmsByTag["NAV.BRIDGE.ALERT"];
+  document.getElementById("stage1Card").className = "stage-card" + (s1  ? " active" : "");
+  document.getElementById("stage2Card").className = "stage-card" + (s2  ? " active" : "");
+  document.getElementById("bamCard").className    = "stage-card" + (bam ? " active" : "");
+
+  const grid = document.getElementById("navGrid");
+  grid.innerHTML = "";
+  const navMods = msg.io.modules.filter(m => m.group === "navigation");
+  for (const mod of navMods) {
+    const card = document.createElement("div");
+    card.className = "module-card";
+    card.innerHTML = `<div class="module-card-head"><span class="mch-left">${AMS.icon("nav")}<span>${mod.name}</span></span><span class="mtype">${mod.type}</span></div>`;
+    for (const p of mod.points) {
+      if (!p.tag) continue;
+      const cls = AMS.alarmClassFor(p.tag, msg.alarmsByTag);
+      const row = document.createElement("div");
+      row.className = "point-row";
+      const gauge = p.type === "AI" ? AMS.gaugeBar({ ...p, _cls: cls }) : "";
+      row.innerHTML = `<div style="flex:1"><div class="point-tag">${p.tag}</div><div class="point-desc">${p.desc || ""}</div>${gauge}</div><div class="point-value ${cls}">${AMS.fmtValue(p)}</div>`;
+      card.appendChild(row);
+    }
+    grid.appendChild(card);
+  }
+}
+
+AMS.init();
+AMS.onState(render);
+
+</script>
+</body>
+</html>

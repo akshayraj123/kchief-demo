@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central Control System – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ccs-wrap {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+}
+.ccs-title { display:flex; justify-content:space-between; align-items:center; margin-bottom: 2px; }
+.ccs-title h2 { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-dim); }
+.ccs-title .ccs-ref { font-family: 'Consolas', monospace; font-size: 10px; color: var(--text-dim); padding: 2px 8px; background: var(--panel-2); border-radius: 3px; border: 1px solid var(--border); }
+.ccs-row { display: flex; flex-direction: column; gap: 6px; }
+.ccs-row-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--blue); padding-left: 2px; }
+.bap-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.bap-term {
+  background: var(--panel-2); border: 2px solid var(--border); border-radius: 4px;
+  padding: 6px 4px; text-align: center; position: relative;
+}
+.bap-term .bt-id { font-size: 10px; font-weight: 800; color: var(--green); font-family: 'Consolas', monospace; letter-spacing: .4px; }
+.bap-term .bt-type { font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .3px; margin-top: 1px; }
+.bap-term .bt-io { font-size: 8px; color: var(--text); margin-top: 3px; font-family: 'Consolas', monospace; }
+.bap-term .bt-led {
+  position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 4px var(--green);
+}
+.bap-term.offline .bt-led { background: var(--text-dim); box-shadow: none; }
+.bap-term.offline { opacity: .55; }
+.bap-term.alarm .bt-led { background: var(--red); box-shadow: 0 0 4px var(--red); animation: pulse 1s infinite; }
+.bap-term.alarm { border-color: rgba(231,76,60,.4); }
+
+.gos-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gos-cab {
+  background: linear-gradient(180deg, #1a2942 0%, #131f33 100%); border: 2px solid rgba(63,167,255,.3);
+  border-radius: 5px; padding: 8px; display: flex; flex-direction: column; gap: 4px;
+}
+.gos-cab .gc-head { display: flex; justify-content: space-between; align-items: center; }
+.gos-cab .gc-id { font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--blue); }
+.gos-cab .gc-loc { font-size: 8px; padding: 1px 5px; border-radius: 3px; background: rgba(63,167,255,.12); color: var(--blue); }
+.gos-cab .gc-screen {
+  background: #050a14; border: 1px solid var(--border); border-radius: 3px; padding: 4px;
+  font-family: 'Consolas', monospace; font-size: 9px; color: var(--green); line-height: 1.3;
+  min-height: 44px;
+}
+.gos-cab .gc-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.gos-cab .gc-keys span {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 2px;
+  text-align: center; font-size: 7px; padding: 2px 0; color: var(--text-dim);
+}
+.gos-cab .gc-status { display: flex; justify-content: space-between; align-items: center; font-size: 8px; }
+.gos-cab .gc-status .dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; margin-right: 3px; }
+.gos-cab .gc-status .dot.ok { background: var(--green); }
+.gos-cab .gc-status .dot.err { background: var(--red); animation: pulse 1s infinite; }
+
+.out-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.out-cab {
+  background: linear-gradient(180deg, #132238 0%, #0d1828 100%);
+  border: 2px solid rgba(63,167,255,.45);
+  border-radius: 5px; padding: 8px 6px; display: flex; flex-direction: column; gap: 5px;
+  box-shadow: inset 0 1px 0 rgba(63,167,255,.1);
+}
+.out-cab .oc-head { text-align: center; padding-bottom: 4px; border-bottom: 1px dashed rgba(63,167,255,.25); }
+.out-cab .oc-id { font-size: 10px; font-weight: 800; letter-spacing: .6px; color: var(--blue); text-transform: uppercase; }
+.out-cab .oc-name { font-size: 8px; color: var(--text-dim); margin-top: 1px; }
+.out-cab .oc-modules { display: flex; flex-direction: column; gap: 3px; }
+.out-cab .oc-mod {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 2px;
+  padding: 3px 4px; font-size: 8px; display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Consolas', monospace;
+}
+.out-cab .oc-mod .mled { width: 5px; height: 5px; border-radius: 50%; }
+.out-cab .oc-mod .mled.ok { background: var(--green); }
+.out-cab .oc-mod .mled.err { background: var(--red); }
+.out-cab .oc-mod .mled.wrn { background: var(--amber); }
+.out-cab .oc-info { display: flex; justify-content: space-between; font-size: 7.5px; color: var(--text-dim); padding-top: 3px; border-top: 1px dashed rgba(63,167,255,.25); }
+
+.pcs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pcs-cab {
+  background: linear-gradient(180deg, #182a3f 0%, #122033 100%); border: 2px solid var(--border);
+  border-radius: 5px; padding: 10px;
+}
+.pcs-cab .pch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.pcs-cab .pch .pname { font-size: 11px; font-weight: 800; letter-spacing: .6px; color: var(--text); }
+.pcs-cab .pch .ptag { font-size: 9px; padding: 2px 7px; border-radius: 3px; background: rgba(46,204,113,.12); color: var(--green); border: 1px solid rgba(46,204,113,.3); }
+.pcs-cab .pst-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.pcs-cab .pst {
+  font-size: 9px; padding: 3px 5px; background: var(--panel-2); border-radius: 2px;
+  display: flex; justify-content: space-between; font-family: 'Consolas', monospace;
+}
+.pcs-cab .pst b { color: var(--green); }
+.pcs-cab.egs .pch .ptag { background: rgba(63,167,255,.12); color: var(--blue); border-color: rgba(63,167,255,.3); }
+
+.printer-box {
+  background: var(--panel-2); border: 2px solid var(--border); border-radius: 5px;
+  padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.printer-box .pb-left { display: flex; align-items: center; gap: 8px; }
+.printer-box .pb-icon {
+  width: 40px; height: 32px; background: var(--panel); border: 1px solid var(--border); border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+}
+.printer-box .pb-icon svg { width: 24px; height: 24px; fill: var(--text-dim); }
+.printer-box .pb-info { display: flex; flex-direction: column; }
+.printer-box .pb-info .pb-name { font-size: 11px; font-weight: 700; }
+.printer-box .pb-info .pb-meta { font-size: 9px; color: var(--text-dim); font-family: 'Consolas', monospace; }
+.printer-box .pb-right { display: flex; gap: 5px; align-items: center; }
+.printer-box .pb-pill { font-size: 9px; padding: 2px 7px; border-radius: 3px; font-weight: 700; }
+.pb-green { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid rgba(46,204,113,.4); }
+.pb-amber { background: rgba(245,179,1,.15); color: var(--amber); border: 1px solid rgba(245,179,1,.4); }
+
+.ups-block {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px; padding: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ups-head {
+  display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+.ups-head .uh-title { font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.ups-head .uh-volt { font-family: 'Consolas', monospace; font-size: 11px; font-weight: 700; }
+.ups-head .uh-volt .v230 { color: var(--green); }
+.ups-head .uh-volt .v24 { color: var(--blue); }
+.ups-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; }
+.ups-fuse {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 3px;
+  padding: 4px 2px; text-align: center; position: relative;
+}
+.ups-fuse .fid { font-size: 9px; font-weight: 800; font-family: 'Consolas', monospace; color: var(--blue); }
+.ups-fuse .flab { font-size: 7px; color: var(--text-dim); margin-top: 1px; }
+.ups-fuse .fstate {
+  position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--green);
+}
+.ups-fuse.tripped .fstate { background: var(--red); }
+.ups-fuse.tripped { border-color: rgba(231,76,60,.4); background: rgba(231,76,60,.06); }
+.ups-fuse.tripped .fid { color: var(--red); }
+
+.msb-lines { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px; }
+.msb-row { display: flex; align-items: center; gap: 8px; font-size: 10px; }
+.msb-row .lbl { font-weight: 800; letter-spacing: .6px; padding: 3px 8px; border-radius: 3px; min-width: 62px; text-align: center; }
+.msb-row .lbl.msb { background: rgba(46,204,113,.12); color: var(--green); border: 1px solid rgba(46,204,113,.3); }
+.msb-row .lbl.esb { background: rgba(63,167,255,.12); color: var(--blue); border: 1px solid rgba(63,167,255,.3); }
+.msb-row .bar {
+  flex: 1; height: 3px; background: linear-gradient(90deg, rgba(46,204,113,.3), rgba(46,204,113,.05));
+  position: relative; border-radius: 2px;
+}
+.msb-row .bar::before, .msb-row .bar::after {
+  content: ''; position: absolute; width: 7px; height: 7px; border-radius: 50%; top: 50%; transform: translateY(-50%);
+}
+.msb-row .bar::before { left: 0; background: var(--green); box-shadow: 0 0 4px var(--green); }
+.msb-row .bar::after { right: 0; background: var(--green); box-shadow: 0 0 4px var(--green); }
+.msb-row.esb .bar { background: linear-gradient(90deg, rgba(63,167,255,.3), rgba(63,167,255,.05)); }
+.msb-row.esb .bar::before, .msb-row.esb .bar::after { background: var(--blue); box-shadow: 0 0 4px var(--blue); }
+.msb-row .meta { font-family: 'Consolas', monospace; font-size: 9px; color: var(--text-dim); min-width: 130px; text-align: right; }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Central Control System — Configuration 001</h1>
+      <span class="sub">CCS cabinet layout: BAP terminals · ECR/CCR GOS stations · Outstations · PCS/EGS · Printer · UPS 230/24V DC · MSB/ESB</span>
+    </div>
+
+    <div class="ccs-wrap">
+
+      <div class="ccs-title">
+        <h2>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ 7 × BAP Terminal Units (Alarm Processing) ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</h2>
+        <span class="ccs-ref">Dwg CCS-001 · Sheet 3 / BAP Bus</span>
+      </div>
+      <div class="ccs-row">
+        <span class="ccs-row-label">BAP-1 · · · BAP-7  &nbsp;|&nbsp;  dual RS-485 ring · 24V DC · panel mount</span>
+        <div class="bap-row">
+          <div class="bap-term"><div class="bt-led"></div><div class="bt-id">BAP-1</div><div class="bt-type">AI 16ch · 4–20mA</div><div class="bt-io">AI1..AI16</div></div>
+          <div class="bap-term"><div class="bt-led"></div><div class="bt-id">BAP-2</div><div class="bt-type">AI 16ch · Pt100</div><div class="bt-io">RTD1..RTD16</div></div>
+          <div class="bap-term"><div class="bt-led"></div><div class="bt-id">BAP-3</div><div class="bt-type">DI 32ch · 24V</div><div class="bt-io">DI01..DI32</div></div>
+          <div class="bap-term alarm"><div class="bt-led"></div><div class="bt-id">BAP-4</div><div class="bt-type">DI 32ch · 24V</div><div class="bt-io">DI33..DI64</div></div>
+          <div class="bap-term"><div class="bt-led"></div><div class="bt-id">BAP-5</div><div class="bt-type">DO/AO 16+8</div><div class="bt-io">R1..R16 AO1..8</div></div>
+          <div class="bap-term"><div class="bt-led"></div><div class="bt-id">BAP-6</div><div class="bt-type">AI/DI 8+16 mix</div><div class="bt-io">AI17..24 DI65+</div></div>
+          <div class="bap-term offline"><div class="bt-led"></div><div class="bt-id">BAP-7</div><div class="bt-type">Relay Ext. 24</div><div class="bt-io">EXT-R1..24</div></div>
+        </div>
+      </div>
+
+      <div class="ccs-title">
+        <h2>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ 4 × ECR / CCR GOS Operator Stations ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</h2>
+        <span class="ccs-ref">Dwg CCS-001 · Sheet 5 / GOS Ring</span>
+      </div>
+      <div class="ccs-row">
+        <span class="ccs-row-label">Glass Operator Stations · Ethernet ring · redundant PSUs</span>
+        <div class="gos-row">
+          <div class="gos-cab">
+            <div class="gc-head"><span class="gc-id">GOS-1</span><span class="gc-loc">ECR</span></div>
+            <div class="gc-screen">&gt; AMS-CC v4.2.1<br/>&gt; ONLINE · 14,208 pts<br/>&gt; alarms: 0 crit<br/>&gt; page: ENGINE_MIMIC</div>
+            <div class="gc-keys"><span>F1</span><span>F2</span><span>F3</span><span>F4</span><span>F5</span></div>
+            <div class="gc-status"><span><span class="dot ok"></span>LAN-A OK</span><span><span class="dot ok"></span>LAN-B OK</span><span><span class="dot ok"></span>PSU OK</span></div>
+          </div>
+          <div class="gos-cab">
+            <div class="gc-head"><span class="gc-id">GOS-2</span><span class="gc-loc">ECR</span></div>
+            <div class="gc-screen">&gt; AMS-CC v4.2.1<br/>&gt; ONLINE · 14,208 pts<br/>&gt; alarms: 0 crit<br/>&gt; page: ACTIVE_ALARMS</div>
+            <div class="gc-keys"><span>F1</span><span>F2</span><span>F3</span><span>F4</span><span>F5</span></div>
+            <div class="gc-status"><span><span class="dot ok"></span>LAN-A OK</span><span><span class="dot ok"></span>LAN-B OK</span><span><span class="dot ok"></span>PSU OK</span></div>
+          </div>
+          <div class="gos-cab">
+            <div class="gc-head"><span class="gc-id">GOS-3</span><span class="gc-loc">CCR</span></div>
+            <div class="gc-screen">&gt; AMS-CC v4.2.1<br/>&gt; ONLINE · 14,208 pts<br/>&gt; alarms: 0 crit<br/>&gt; page: CARGO_MIMIC</div>
+            <div class="gc-keys"><span>F1</span><span>F2</span><span>F3</span><span>F4</span><span>F5</span></div>
+            <div class="gc-status"><span><span class="dot err"></span>LAN-A ERR</span><span><span class="dot ok"></span>LAN-B OK</span><span><span class="dot ok"></span>PSU OK</span></div>
+          </div>
+          <div class="gos-cab">
+            <div class="gc-head"><span class="gc-id">GOS-4</span><span class="gc-loc">W/H</span></div>
+            <div class="gc-screen">&gt; AMS-CC v4.2.1<br/>&gt; SCREEN SAVER<br/>&gt; last: 2 min ago<br/>&gt; Wake: BNWAS event</div>
+            <div class="gc-keys"><span>F1</span><span>F2</span><span>F3</span><span>F4</span><span>F5</span></div>
+            <div class="gc-status"><span><span class="dot ok"></span>LAN-A OK</span><span><span class="dot ok"></span>LAN-B OK</span><span><span class="dot ok"></span>PSU OK</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccs-title">
+        <h2>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ 5 × Outstation Cabinets (Remote I/O) ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</h2>
+        <span class="ccs-ref">Dwg CCS-001 · Sheet 7 / Remote Bus</span>
+      </div>
+      <div class="ccs-row">
+        <span class="ccs-row-label">Blue remote outstations · IP54 · fibre + copper drop</span>
+        <div class="out-row">
+          <div class="out-cab">
+            <div class="oc-head"><div class="oc-id">OST-1</div><div class="oc-name">Engine Room Fwd</div></div>
+            <div class="oc-modules">
+              <div class="oc-mod"><span>AI-8U</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>RTD-8</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DI-16</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DO-08</span><span class="mled ok"></span></div>
+            </div>
+            <div class="oc-info"><span>AI: 8</span><span>DI: 16</span><span>DO: 8</span></div>
+          </div>
+          <div class="out-cab">
+            <div class="oc-head"><div class="oc-id">OST-2</div><div class="oc-name">Engine Room Aft</div></div>
+            <div class="oc-modules">
+              <div class="oc-mod"><span>AI-16</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>RTD-8</span><span class="mled wrn"></span></div>
+              <div class="oc-mod"><span>DI-16</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>AO-04</span><span class="mled ok"></span></div>
+            </div>
+            <div class="oc-info"><span>AI: 24</span><span>DI: 16</span><span>AO: 4</span></div>
+          </div>
+          <div class="out-cab">
+            <div class="oc-head"><div class="oc-id">OST-3</div><div class="oc-name">Cargo Control Room</div></div>
+            <div class="oc-modules">
+              <div class="oc-mod"><span>AI-16</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>RTD-16</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DI-32</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DO-16</span><span class="mled ok"></span></div>
+            </div>
+            <div class="oc-info"><span>AI: 32</span><span>DI: 32</span><span>DO: 16</span></div>
+          </div>
+          <div class="out-cab">
+            <div class="oc-head"><div class="oc-id">OST-4</div><div class="oc-name">Bow Thruster Rm</div></div>
+            <div class="oc-modules">
+              <div class="oc-mod"><span>AI-08</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>RTD-08</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DI-16</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DO-08</span><span class="mled ok"></span></div>
+            </div>
+            <div class="oc-info"><span>AI: 16</span><span>DI: 16</span><span>DO: 8</span></div>
+          </div>
+          <div class="out-cab">
+            <div class="oc-head"><div class="oc-id">OST-5</div><div class="oc-name">Accommodation</div></div>
+            <div class="oc-modules">
+              <div class="oc-mod"><span>AI-04</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DI-24</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>FIRE-2LP</span><span class="mled ok"></span></div>
+              <div class="oc-mod"><span>DO-08</span><span class="mled ok"></span></div>
+            </div>
+            <div class="oc-info"><span>AI: 4</span><span>DI: 24</span><span>DO: 8</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccs-title">
+        <h2>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ PCS / EGS Cabinets + Alarm Printer ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</h2>
+        <span class="ccs-ref">Dwg CCS-001 · Sheet 9 / Servers &amp; Print</span>
+      </div>
+      <div class="ccs-row">
+        <div class="pcs-row">
+          <div class="pcs-cab">
+            <div class="pch"><span class="pname">▣ PCS · Process Control Server</span><span class="ptag">PRIMARY · ACTIVE</span></div>
+            <div class="pst-row">
+              <div class="pst"><span>CPU</span><b>28%</b></div>
+              <div class="pst"><span>MEM</span><b>62%</b></div>
+              <div class="pst"><span>DISK</span><b>41%</b></div>
+              <div class="pst"><span>NET-A</span><b>UP</b></div>
+              <div class="pst"><span>NET-B</span><b>UP</b></div>
+              <div class="pst"><span>DB SYNC</span><b>OK</b></div>
+              <div class="pst"><span>UPTIME</span><b>42d 14h</b></div>
+              <div class="pst"><span>POINTS</span><b>14208</b></div>
+            </div>
+          </div>
+          <div class="pcs-cab egs">
+            <div class="pch"><span class="pname">▣ EGS · Event/Alarm Gateway Server</span><span class="ptag">REDUNDANT · STBY</span></div>
+            <div class="pst-row">
+              <div class="pst"><span>CPU</span><b>12%</b></div>
+              <div class="pst"><span>MEM</span><b>38%</b></div>
+              <div class="pst"><span>DISK</span><b>33%</b></div>
+              <div class="pst"><span>NET-A</span><b>UP</b></div>
+              <div class="pst"><span>NET-B</span><b>UP</b></div>
+              <div class="pst"><span>HOT-STBY</span><b>READY</b></div>
+              <div class="pst"><span>UPTIME</span><b>42d 14h</b></div>
+              <div class="pst"><span>MODBUS</span><b>38 ch</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="printer-box" style="margin-top: 4px;">
+          <div class="pb-left">
+            <div class="pb-icon">
+              <svg viewBox="0 0 48 48"><path d="M12 8h18l10 10v20H12z"/><path d="M18 8v8h18" fill="#0c1420"/><rect x="16" y="28" width="18" height="10" rx="1" fill="#1a2942"/><rect x="20" y="14" width="14" height="3" rx="1" fill="#1a2942"/></svg>
+            </div>
+            <div class="pb-info">
+              <span class="pb-name">ALM-PRN · Alarm &amp; Event Printer</span>
+              <span class="pb-meta">Epson LQ-690 · Serial RS-232 @ 9600 · Paper: 8.5″ fanfold</span>
+            </div>
+          </div>
+          <div class="pb-right">
+            <span class="pb-pill pb-green">READY</span>
+            <span class="pb-pill pb-amber">PAPER: 74%</span>
+            <span class="pb-pill pb-green">● ONLINE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccs-title">
+        <h2>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ 7 × UPS · 230V AC / 24V DC · Fuses F1–F18 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</h2>
+        <span class="ccs-ref">Dwg CCS-001 · Sheet 11 / Power Distribution</span>
+      </div>
+      <div class="ccs-row">
+        <div class="ups-block">
+          <div class="ups-head">
+            <div class="uh-title">UPS Distribution Panel · Redundant A+B feed</div>
+            <div class="uh-volt">UPS-A: <span class="v230">230.4 V AC</span> &nbsp; UPS-B: <span class="v230">229.8 V AC</span> &nbsp; DC-BUS: <span class="v24">27.6 V DC</span></div>
+          </div>
+          <div class="ups-grid">
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F1</div><div class="flab">BAP 1+2</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F2</div><div class="flab">BAP 3+4</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F3</div><div class="flab">BAP 5+6</div></div>
+            <div class="ups-fuse tripped"><div class="fstate"></div><div class="fid">F4</div><div class="flab">BAP 7 EXT</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F5</div><div class="flab">GOS-1 ECR</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F6</div><div class="flab">GOS-2 ECR</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F7</div><div class="flab">GOS-3 CCR</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F8</div><div class="flab">GOS-4 W/H</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F9</div><div class="flab">PCS SERV</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F10</div><div class="flab">EGS SERV</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F11</div><div class="flab">OST 1+2</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F12</div><div class="flab">OST 3+4</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F13</div><div class="flab">OST-5 ACC</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F14</div><div class="flab">PRINTER</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F15</div><div class="flab">SW-A ETH</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F16</div><div class="flab">SW-B ETH</div></div>
+            <div class="ups-fuse tripped"><div class="fstate"></div><div class="fid">F17</div><div class="flab">24V PS #1</div></div>
+            <div class="ups-fuse"><div class="fstate"></div><div class="fid">F18</div><div class="flab">24V PS #2</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccs-title">
+        <h2>⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ MSB / ESB Switchboard Label Lines ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯</h2>
+        <span class="ccs-ref">Dwg CCS-001 · Sheet 13 / Interface Cables</span>
+      </div>
+      <div class="ccs-row">
+        <div class="msb-lines">
+          <div class="msb-row"><span class="lbl msb">MSB-A</span><div class="bar"></div><span class="meta">CBL-MSB-A · 24×DI · 8×AI · 4×DO &nbsp;|&nbsp; 440V · 60Hz · bus tie CLOSED</span></div>
+          <div class="msb-row"><span class="lbl msb">MSB-B</span><div class="bar"></div><span class="meta">CBL-MSB-B · 24×DI · 8×AI · 4×DO &nbsp;|&nbsp; 440V · 60Hz · DG1 ON BUS</span></div>
+          <div class="msb-row esb"><span class="lbl esb">ESB-1</span><div class="bar"></div><span class="meta">CBL-ESB-1 · 16×DI · 6×AI · 2×DO &nbsp;|&nbsp; 220V · Emergency bus · FEEDER OK</span></div>
+          <div class="msb-row esb"><span class="lbl esb">ESB-2</span><div class="bar"></div><span class="meta">CBL-ESB-2 · 16×DI · 6×AI · 2×DO &nbsp;|&nbsp; 220V · Harbor tie · DISCONNECTED</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+AMS.onState(() => {});
+</script>
+</body>
+</html>

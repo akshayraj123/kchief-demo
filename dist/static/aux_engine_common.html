@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aux Engine Common — AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.common-wrap {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.sec-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.sec-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+.sec-head h2 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-dim); margin: 0; display: flex; align-items: center; gap: 8px;
+}
+.sec-head h2::before {
+  content: ""; width: 3px; height: 13px; background: #3fa7ff; border-radius: 2px;
+}
+.sec-head h2.green::before { background: var(--green); }
+.sec-head h2.amber::before { background: var(--amber); }
+.sec-head h2.red::before { background: var(--red); }
+.sec-head h2.blue::before { background: var(--blue); }
+
+.dg-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.dg-col {
+  background: var(--panel-2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.dg-col.dg1 { border-color: rgba(46,204,113,.5); }
+.dg-col.dg2 { border-color: rgba(63,167,255,.5); }
+.dg-col.dg3 { border-color: rgba(231,76,60,.5); }
+.dg-col-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+}
+.dg-col-badge {
+  font-weight: 800; font-size: 13px; letter-spacing: 1px;
+  font-family: 'Consolas', monospace;
+}
+.dg-col.dg1 .dg-col-badge { color: var(--green); }
+.dg-col.dg2 .dg-col-badge { color: var(--blue); }
+.dg-col.dg3 .dg-col-badge { color: var(--red); }
+.dg-col-state {
+  font-size: 9px; padding: 2px 7px; border-radius: 3px;
+  font-weight: 700; letter-spacing: .5px;
+}
+.dg-col.dg1 .dg-col-state { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid rgba(46,204,113,.4); }
+.dg-col.dg2 .dg-col-state { background: rgba(63,167,255,.15); color: var(--blue); border: 1px solid rgba(63,167,255,.4); }
+.dg-col.dg3 .dg-col-state { background: rgba(231,76,60,.15); color: var(--red); border: 1px solid rgba(231,76,60,.4); }
+.dg-kpi-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
+}
+.dg-kpi {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 7px;
+}
+.dg-kpi .dk-l {
+  font-size: 8px; letter-spacing: .7px; text-transform: uppercase;
+  color: var(--text-dim);
+}
+.dg-kpi .dk-v {
+  font-family: 'Consolas', monospace; font-weight: 800; font-size: 15px; line-height: 1.1;
+  margin-top: 1px;
+}
+.dg-kpi .dk-u {
+  font-size: 9px; color: var(--text-dim); font-weight: 600; margin-left: 2px;
+}
+.dg-col.dg1 .dg-kpi .dk-v { color: var(--green); }
+.dg-col.dg2 .dg-kpi .dk-v { color: var(--blue); }
+.dg-col.dg3 .dg-kpi .dk-v { color: var(--red); }
+
+.msb-panel {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px;
+}
+.msb-sync {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.msb-title {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-dim); font-weight: 800;
+}
+.sync-circle {
+  width: 180px; height: 180px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #1e2b40, #0a1220);
+  border: 2px solid var(--border);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.sync-face {
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 1px solid rgba(63,167,255,.3);
+  position: relative;
+}
+.sync-tick {
+  position: absolute; left: 50%; top: 50%;
+  width: 2px; height: 8px; background: var(--text-dim);
+  transform-origin: 50% 80px;
+}
+.sync-hand {
+  position: absolute; left: 50%; top: 50%;
+  width: 4px; height: 70px;
+  background: linear-gradient(180deg, var(--green), transparent);
+  transform: translate(-50%, -100%) rotate(20deg);
+  transform-origin: 50% 100%;
+  border-radius: 2px;
+  animation: syncSpin 4s linear infinite;
+}
+@keyframes syncSpin { to { transform: translate(-50%, -100%) rotate(380deg); } }
+.sync-center {
+  position: absolute; left: 50%; top: 50%;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--green); transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(46,204,113,.6);
+}
+.sync-info {
+  display: flex; gap: 20px; font-family: 'Consolas', monospace; font-size: 11px;
+}
+.sync-info div { display: flex; flex-direction: column; align-items: center; }
+.sync-info .si-l { color: var(--text-dim); font-size: 9px; text-transform: uppercase; letter-spacing: .5px; }
+.sync-info .si-v { font-weight: 800; color: var(--green); font-size: 14px; }
+
+.msb-breakers {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.brk-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+}
+.brk-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px;
+  text-align: center;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.brk-card.closed { border-color: rgba(46,204,113,.4); background: rgba(46,204,113,.05); }
+.brk-card.open { border-color: rgba(231,76,60,.4); background: rgba(231,76,60,.05); }
+.brk-name {
+  font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .4px;
+  font-weight: 700;
+}
+.brk-state {
+  font-family: 'Consolas', monospace; font-size: 11px; font-weight: 800;
+}
+.brk-card.closed .brk-state { color: var(--green); }
+.brk-card.open .brk-state { color: var(--red); }
+.brk-kw {
+  font-family: 'Consolas', monospace; font-size: 10px; color: var(--text-dim);
+}
+.msb-bus-bar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 10px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Consolas', monospace; font-size: 11px;
+}
+.msb-bus-bar .mb-name { color: var(--text-dim); font-weight: 800; letter-spacing: .5px; }
+.msb-bus-bar .mb-val { color: var(--green); font-weight: 800; }
+
+.alarm-lamps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 7px;
+}
+.lamp {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 9px;
+  display: flex; align-items: center; gap: 8px;
+}
+.lamp-lens {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #2a3d55;
+  border: 1.5px solid var(--border);
+  flex: 0 0 auto;
+}
+.lamp.on .lamp-lens {
+  box-shadow: 0 0 8px currentColor;
+}
+.lamp.green { border-color: rgba(46,204,113,.3); }
+.lamp.green.on .lamp-lens { background: var(--green); border-color: var(--green); }
+.lamp.amber { border-color: rgba(245,179,1,.3); }
+.lamp.amber.on .lamp-lens { background: var(--amber); border-color: var(--amber); animation: pulse 1.2s infinite; }
+.lamp.red { border-color: rgba(231,76,60,.3); }
+.lamp.red.on .lamp-lens { background: var(--red); border-color: var(--red); animation: pulse .8s infinite; }
+.lamp-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .3px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.lamp-label .ll-code {
+  color: var(--text-dim); font-size: 8px; font-weight: 600;
+  font-family: 'Consolas', monospace; letter-spacing: .4px;
+}
+
+.sys-panel {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+}
+.sys-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.sys-card-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 5px; border-bottom: 1px dashed var(--border);
+}
+.sys-card-title {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--text); font-weight: 800;
+}
+.sys-card-val {
+  font-family: 'Consolas', monospace; font-size: 12px; font-weight: 800;
+  color: var(--green);
+}
+.sys-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 3px 6px; background: var(--panel); border-radius: 4px;
+  font-size: 10.5px;
+}
+.sys-row .sr-l { color: var(--text-dim); text-transform: uppercase; letter-spacing: .3px; font-size: 9.5px; }
+.sys-row .sr-v { font-family: 'Consolas', monospace; font-weight: 700; font-size: 10.5px; }
+.sys-row .sr-v.ok { color: var(--green); }
+.sys-row .sr-v.warn { color: var(--amber); }
+.sys-row .sr-v.bad { color: var(--red); }
+
+.compressor-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+}
+.comp-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px;
+  text-align: center;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.comp-card.run { border-color: rgba(46,204,113,.4); }
+.comp-card.stby { border-color: rgba(63,167,255,.4); }
+.comp-card.off { border-color: rgba(126,147,176,.3); opacity: .6; }
+.comp-name {
+  font-size: 8.5px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .4px; color: var(--text-dim);
+}
+.comp-state {
+  font-size: 9px; font-weight: 800; padding: 1px 3px; border-radius: 2px;
+}
+.comp-card.run .comp-state { background: rgba(46,204,113,.15); color: var(--green); }
+.comp-card.stby .comp-state { background: rgba(63,167,255,.15); color: var(--blue); }
+.comp-card.off .comp-state { background: rgba(126,147,176,.15); color: var(--text-dim); }
+.comp-kpi {
+  font-family: 'Consolas', monospace; font-size: 9px; color: var(--text);
+}
+
+.pms-panel {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px;
+}
+.pms-ring {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px;
+}
+.ring-svg {
+  width: 180px; height: 180px;
+}
+.ring-track { stroke: #24354e; fill: none; stroke-width: 14; }
+.ring-fill { fill: none; stroke-width: 14; stroke-linecap: round; }
+.ring-fill.green { stroke: var(--green); }
+.ring-fill.amber { stroke: var(--amber); }
+.ring-fill.red { stroke: var(--red); }
+.ring-center-text {
+  text-anchor: middle; dominant-baseline: central;
+  font-family: 'Consolas', monospace;
+}
+.ring-val { font-size: 32px; font-weight: 900; fill: var(--text); }
+.ring-unit { font-size: 11px; font-weight: 700; fill: var(--text-dim); }
+
+.pms-stages {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.stage-row {
+  display: grid; grid-template-columns: 50px 1fr auto auto; align-items: center;
+  gap: 8px; padding: 6px 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+.stage-row.active { border-left: 4px solid var(--green); background: rgba(46,204,113,.05); }
+.stage-row.pending { border-left: 4px solid var(--amber); }
+.stage-num {
+  font-family: 'Consolas', monospace; font-weight: 900; font-size: 18px;
+  color: var(--text-dim);
+}
+.stage-row.active .stage-num { color: var(--green); }
+.stage-row.pending .stage-num { color: var(--amber); }
+.stage-name {
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px;
+}
+.stage-threshold {
+  font-family: 'Consolas', monospace; font-size: 10px; color: var(--text-dim);
+}
+.stage-state {
+  font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 3px;
+}
+.stage-state.done { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid rgba(46,204,113,.4); }
+.stage-state.armed { background: rgba(63,167,255,.15); color: var(--blue); border: 1px solid rgba(63,167,255,.4); }
+.stage-state.ready { background: rgba(126,147,176,.15); color: var(--text-dim); border: 1px solid var(--border); }
+</style>
+</head>
+<body class="compact full main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Auxiliary Engine Plant — Common Systems Overview</h1>
+      <span class="sub">3 DG comparison · MSB 440V · Common alarms · Fuel / Start Air / LO / CW headers · PMS load shed</span>
+    </div>
+
+    <div class="common-wrap">
+
+      <!-- SECTION A: 3-DG COMPARISON STRIP -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2 class="green">A) 3-DG Comparison Strip — DG1 · DG2 · DG3</h2>
+          <span class="pill pill-grey" style="font-size:10px;">TOTAL: 1877 kW ON BUS</span>
+        </div>
+        <div class="dg-strip">
+
+          <div class="dg-col dg1">
+            <div class="dg-col-head">
+              <span class="dg-col-badge">DG1 · AE1</span>
+              <span class="dg-col-state">● RUNNING</span>
+            </div>
+            <div class="dg-kpi-grid">
+              <div class="dg-kpi"><div class="dk-l">Power Output</div><div class="dk-v">886<span class="dk-u">kW</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Frequency</div><div class="dk-v">60.0<span class="dk-u">Hz</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Voltage L-L</div><div class="dk-v">440<span class="dk-u">V</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">LO Pressure</div><div class="dk-v">4.32<span class="dk-u">bar</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">LO Temp</div><div class="dk-v">58.4<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">CW Temp Out</div><div class="dk-v">72.8<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Fuel Oil Temp</div><div class="dk-v">128.5<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Load Factor</div><div class="dk-v">73.8<span class="dk-u">%</span></div></div>
+            </div>
+          </div>
+
+          <div class="dg-col dg2">
+            <div class="dg-col-head">
+              <span class="dg-col-badge">DG2 · AE2</span>
+              <span class="dg-col-state">● STBY RUNNING</span>
+            </div>
+            <div class="dg-kpi-grid">
+              <div class="dg-kpi"><div class="dk-l">Power Output</div><div class="dk-v">880<span class="dk-u">kW</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Frequency</div><div class="dk-v">60.0<span class="dk-u">Hz</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Voltage L-L</div><div class="dk-v">438<span class="dk-u">V</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">LO Pressure</div><div class="dk-v">4.8<span class="dk-u">bar</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">LO Temp</div><div class="dk-v">85.9<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">CW Temp Out</div><div class="dk-v">82.4<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Fuel Oil Temp</div><div class="dk-v">22.4<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Load Factor</div><div class="dk-v">88.0<span class="dk-u">%</span></div></div>
+            </div>
+          </div>
+
+          <div class="dg-col dg3">
+            <div class="dg-col-head">
+              <span class="dg-col-badge">DG3 · AE3</span>
+              <span class="dg-col-state">● NOT READY</span>
+            </div>
+            <div class="dg-kpi-grid">
+              <div class="dg-kpi"><div class="dk-l">Power Output</div><div class="dk-v">111<span class="dk-u">kW</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Frequency</div><div class="dk-v">58.1<span class="dk-u">Hz</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Voltage L-L</div><div class="dk-v">442<span class="dk-u">V</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">LO Pressure</div><div class="dk-v">2.1<span class="dk-u">bar</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">LO Temp</div><div class="dk-v">71.0<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">CW Temp Out</div><div class="dk-v">71.4<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Fuel Oil Temp</div><div class="dk-v">138.8<span class="dk-u">°C</span></div></div>
+              <div class="dg-kpi"><div class="dk-l">Load Factor</div><div class="dk-v">11.1<span class="dk-u">%</span></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECTION B: MSB 440V SYNCHSCOPE PANEL -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2>B) Shared MSB 440V — Synchscope &amp; Breaker Panel</h2>
+          <span class="pill pill-green" style="font-size:10px;">BUS TIE CLOSED</span>
+        </div>
+        <div class="msb-panel">
+          <div class="msb-sync">
+            <div class="msb-title">◆ SYNCHROSCOPE — INCOMING vs BUS</div>
+            <div class="sync-circle">
+              <div class="sync-face">
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(0deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(30deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(60deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(90deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(120deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(150deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(180deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(210deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(240deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(270deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(300deg);"></div>
+                <div class="sync-tick" style="transform: translate(-50%, -80px) rotate(330deg);"></div>
+                <div class="sync-hand"></div>
+                <div class="sync-center"></div>
+              </div>
+            </div>
+            <div class="sync-info">
+              <div><span class="si-l">Δ Frequency</span><span class="si-v">+0.02 Hz</span></div>
+              <div><span class="si-l">Δ Voltage</span><span class="si-v">+2 V</span></div>
+              <div><span class="si-l">δ Angle</span><span class="si-v">2.4°</span></div>
+            </div>
+          </div>
+          <div class="msb-breakers">
+            <div class="msb-bus-bar">
+              <span class="mb-name">◼ MSB BUS-A 440V 60Hz</span>
+              <span class="mb-val">439 V · 60.01 Hz · 1268 kW</span>
+            </div>
+            <div class="brk-grid">
+              <div class="brk-card closed">
+                <div class="brk-name">ACB DG1</div>
+                <div class="brk-state">CLOSED</div>
+                <div class="brk-kw">886 kW</div>
+              </div>
+              <div class="brk-card closed">
+                <div class="brk-name">ACB DG2</div>
+                <div class="brk-state">CLOSED</div>
+                <div class="brk-kw">880 kW</div>
+              </div>
+              <div class="brk-card open">
+                <div class="brk-name">ACB DG3</div>
+                <div class="brk-state">OPEN</div>
+                <div class="brk-kw">— kW</div>
+              </div>
+              <div class="brk-card closed">
+                <div class="brk-name">BUS TIE AB</div>
+                <div class="brk-state">CLOSED</div>
+                <div class="brk-kw">382 kW</div>
+              </div>
+            </div>
+            <div class="msb-bus-bar">
+              <span class="mb-name">◼ MSB BUS-B 440V 60Hz</span>
+              <span class="mb-val" style="color: var(--blue);">441 V · 60.00 Hz · 1492 kW</span>
+            </div>
+            <div class="brk-grid">
+              <div class="brk-card closed">
+                <div class="brk-name">FEEDER #1</div>
+                <div class="brk-state">CLOSED</div>
+                <div class="brk-kw">412 kW</div>
+              </div>
+              <div class="brk-card closed">
+                <div class="brk-name">FEEDER #2</div>
+                <div class="brk-state">CLOSED</div>
+                <div class="brk-kw">388 kW</div>
+              </div>
+              <div class="brk-card closed">
+                <div class="brk-name">FEEDER #3</div>
+                <div class="brk-state">CLOSED</div>
+                <div class="brk-kw">294 kW</div>
+              </div>
+              <div class="brk-card closed">
+                <div class="brk-name">FEEDER #4</div>
+                <div class="brk-state">CLOSED</div>
+                <div class="brk-kw">398 kW</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: COMMON ALARMS -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2 class="red">C) Common Alarms — Trip Summary Lamps</h2>
+          <span class="pill pill-amber" style="font-size:10px;">2 ALARMS ACTIVE</span>
+        </div>
+        <div class="alarm-lamps">
+          <div class="lamp red on">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Differential Current
+              <span class="ll-code">87 · 3P</span>
+            </div>
+          </div>
+          <div class="lamp amber on">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Reverse Power
+              <span class="ll-code">32 · 8%</span>
+            </div>
+          </div>
+          <div class="lamp green">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Under Voltage
+              <span class="ll-code">27 · 80%</span>
+            </div>
+          </div>
+          <div class="lamp green">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Over Voltage
+              <span class="ll-code">59 · 115%</span>
+            </div>
+          </div>
+          <div class="lamp amber">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Under Frequency
+              <span class="ll-code">81U · 57 Hz</span>
+            </div>
+          </div>
+          <div class="lamp amber">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Over Frequency
+              <span class="ll-code">81O · 63 Hz</span>
+            </div>
+          </div>
+          <div class="lamp green">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Over Current 1
+              <span class="ll-code">51 · 125%</span>
+            </div>
+          </div>
+          <div class="lamp green">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Over Current 2
+              <span class="ll-code">50/51 · 150%</span>
+            </div>
+          </div>
+          <div class="lamp green">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Synch Check Permissive
+              <span class="ll-code">25 · OK</span>
+            </div>
+          </div>
+          <div class="lamp red">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">DG1 Shutdown Trip
+              <span class="ll-code">SD-DG1 · OFF</span>
+            </div>
+          </div>
+          <div class="lamp red">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">DG2 Shutdown Trip
+              <span class="ll-code">SD-DG2 · OFF</span>
+            </div>
+          </div>
+          <div class="lamp red on">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">DG3 Shutdown Trip
+              <span class="ll-code">SD-DG3 · LATCHED</span>
+            </div>
+          </div>
+          <div class="lamp amber">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">DG1 Common Alarm
+              <span class="ll-code">CA-DG1 · NORM</span>
+            </div>
+          </div>
+          <div class="lamp amber">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">DG2 Common Alarm
+              <span class="ll-code">CA-DG2 · NORM</span>
+            </div>
+          </div>
+          <div class="lamp amber on">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">DG3 Common Alarm
+              <span class="ll-code">CA-DG3 · ACTIVE</span>
+            </div>
+          </div>
+          <div class="lamp green">
+            <div class="lamp-lens"></div>
+            <div class="lamp-label">Bus Tie 86 Lockout
+              <span class="ll-code">LOCKOUT · CLR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTIONS D+E: FUEL + START AIR -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2 class="amber">D) Fuel Common HFO/MDO Supply Header</h2>
+          <span class="pill pill-grey" style="font-size:10px;">HFO SERVICE TK 94% · MDO TK 82%</span>
+        </div>
+        <div class="sys-panel">
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ HFO Supply Header</span>
+              <span class="sys-card-val">9.0 bar</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Header Pressure</span><span class="sr-v ok">9.0 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Header Temperature</span><span class="sr-v ok">138.2 °C</span></div>
+            <div class="sys-row"><span class="sr-l">Viscosity</span><span class="sr-v ok">14.2 cSt</span></div>
+            <div class="sys-row"><span class="sr-l">Circ Pump #1</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">Circ Pump #2</span><span class="sr-v">◌ STBY</span></div>
+            <div class="sys-row"><span class="sr-l">Booster Pump</span><span class="sr-v ok">● RUN</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ MDO Supply Header</span>
+              <span class="sys-card-val" style="color:var(--blue);">8.6 bar</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Header Pressure</span><span class="sr-v ok">8.6 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Header Temperature</span><span class="sr-v ok">26.4 °C</span></div>
+            <div class="sys-row"><span class="sr-l">MDO Circ Pump</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">HFO/MDO 3-Way Valve</span><span class="sr-v ok">AUTO</span></div>
+            <div class="sys-row"><span class="sr-l">Changeover Status</span><span class="sr-v ok">READY</span></div>
+            <div class="sys-row"><span class="sr-l">Flush Valve</span><span class="sr-v">CLOSED</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Duplex HFO Filter</span>
+              <span class="sys-card-val" style="color:var(--amber);">ΔP 0.84 bar</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Filter Side A</span><span class="sr-v ok">● IN SERVICE</span></div>
+            <div class="sys-row"><span class="sr-l">Filter Side B</span><span class="sr-v">◌ STANDBY</span></div>
+            <div class="sys-row"><span class="sr-l">Differential Pressure</span><span class="sr-v warn">0.84 bar</span></div>
+            <div class="sys-row"><span class="sr-l">DP Alarm Threshold</span><span class="sr-v">1.2 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Last Cleaned</span><span class="sr-v">318 hrs ago</span></div>
+            <div class="sys-row"><span class="sr-l">Element Condition</span><span class="sr-v warn">72% DIRTY</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Fuel Settling / Service</span>
+              <span class="sys-card-val" style="color:var(--green);">NOMINAL</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Settling Tank Level</span><span class="sr-v ok">86 %</span></div>
+            <div class="sys-row"><span class="sr-l">Settling Tank Temp</span><span class="sr-v ok">62.4 °C</span></div>
+            <div class="sys-row"><span class="sr-l">Service Tank Level</span><span class="sr-v ok">94 %</span></div>
+            <div class="sys-row"><span class="sr-l">Service Tank Temp</span><span class="sr-v ok">138.2 °C</span></div>
+            <div class="sys-row"><span class="sr-l">Purifier #1</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">Purifier #2</span><span class="sr-v">◌ STBY</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION E: START AIR -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2>E) Start Air Common — 40 bar / 30 bar Manifolds</h2>
+          <span class="pill pill-amber" style="font-size:10px;">DG3 S/A LOW</span>
+        </div>
+        <div class="sys-panel">
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Main Start Air Receiver</span>
+              <span class="sys-card-val">40.2 bar</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Receiver Pressure</span><span class="sr-v ok">40.2 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Min. Start Pressure</span><span class="sr-v">28 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Safety Valve Setting</span><span class="sr-v">43 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Drain Valve Auto</span><span class="sr-v ok">PERIODIC</span></div>
+            <div class="sys-row"><span class="sr-l">Air Dryer</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">DP Dew Point</span><span class="sr-v ok">+3 °C</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Secondary 30 bar Manifold</span>
+              <span class="sys-card-val" style="color:var(--blue);">30.4 bar</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Dist. Manifold Press</span><span class="sr-v ok">30.4 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Reducer 40→30 bar</span><span class="sr-v ok">NORMAL</span></div>
+            <div class="sys-row"><span class="sr-l">DG1 Start Air Valve</span><span class="sr-v ok">READY</span></div>
+            <div class="sys-row"><span class="sr-l">DG2 Start Air Valve</span><span class="sr-v ok">READY</span></div>
+            <div class="sys-row"><span class="sr-l">DG3 Start Air Valve</span><span class="sr-v bad">BLOCKED</span></div>
+            <div class="sys-row"><span class="sr-l">DG3 Local Pressure</span><span class="sr-v bad">18.4 bar</span></div>
+          </div>
+          <div class="sys-card" style="grid-column: span 2;">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Air Compressors × 4</span>
+              <span class="sys-card-val">2 RUN · 1 STBY · 1 OFF</span>
+            </div>
+            <div class="compressor-grid">
+              <div class="comp-card run">
+                <div class="comp-name">COMP-1 · MAIN</div>
+                <div class="comp-state">● RUN</div>
+                <div class="comp-kpi">Load 82%</div>
+                <div class="comp-kpi">45.6 bar · 3820 rpm</div>
+              </div>
+              <div class="comp-card run">
+                <div class="comp-name">COMP-2 · MAIN</div>
+                <div class="comp-state">● RUN</div>
+                <div class="comp-kpi">Load 74%</div>
+                <div class="comp-kpi">44.8 bar · 3780 rpm</div>
+              </div>
+              <div class="comp-card stby">
+                <div class="comp-name">COMP-3 · STANDBY</div>
+                <div class="comp-state">◌ STBY AUTO</div>
+                <div class="comp-kpi">Start @ 35 bar</div>
+                <div class="comp-kpi">0 bar · 0 rpm</div>
+              </div>
+              <div class="comp-card off">
+                <div class="comp-name">COMP-4 · EMERG</div>
+                <div class="comp-state">◎ OFF MANUAL</div>
+                <div class="comp-kpi">Isolation</div>
+                <div class="comp-kpi">Maintenance Due</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION F: LO SUPPLY -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2>F) LO Supply Common — 4 bar Header</h2>
+          <span class="pill pill-grey" style="font-size:10px;">TOTAL 3 CIRCUITS</span>
+        </div>
+        <div class="sys-panel">
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ LO Common Supply</span>
+              <span class="sys-card-val">4.1 bar</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Supply Header Pressure</span><span class="sr-v ok">4.1 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Supply Temperature</span><span class="sr-v ok">52.4 °C</span></div>
+            <div class="sys-row"><span class="sr-l">Pre-Lube Pump</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">Main LO Pump #1</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">Main LO Pump #2</span><span class="sr-v">◌ STBY</span></div>
+            <div class="sys-row"><span class="sr-l">Emergency LO Pump</span><span class="sr-v ok">READY</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Duplex LO Filter</span>
+              <span class="sys-card-val" style="color:var(--red);">ΔP HI</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Filter Bank Left</span><span class="sr-v ok">● IN USE</span></div>
+            <div class="sys-row"><span class="sr-l">Filter Bank Right</span><span class="sr-v">◌ RESERVE</span></div>
+            <div class="sys-row"><span class="sr-l">Differential Pressure</span><span class="sr-v bad">1.42 bar</span></div>
+            <div class="sys-row"><span class="sr-l">DP Alarm Threshold</span><span class="sr-v warn">1.0 bar</span></div>
+            <div class="sys-row"><span class="sr-l">DP Trip Threshold</span><span class="sr-v bad">1.8 bar</span></div>
+            <div class="sys-row"><span class="sr-l">Changeover Valve</span><span class="sr-v warn">LOCKED L</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ LO Cooler HT Circuit</span>
+              <span class="sys-card-val" style="color:var(--blue);">52.4 → 44.2 °C</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Cooler Inlet Temp</span><span class="sr-v ok">52.4 °C</span></div>
+            <div class="sys-row"><span class="sr-l">Cooler Outlet Temp</span><span class="sr-v ok">44.2 °C</span></div>
+            <div class="sys-row"><span class="sr-l">3-Way TCV Position</span><span class="sr-v ok">62 %</span></div>
+            <div class="sys-row"><span class="sr-l">CW Flow through LO Cooler</span><span class="sr-v ok">182 l/min</span></div>
+            <div class="sys-row"><span class="sr-l">Cooler DP</span><span class="sr-v ok">0.32 bar</span></div>
+            <div class="sys-row"><span class="sr-l">LO Heater</span><span class="sr-v">OFF</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ LO Purifier / Separator</span>
+              <span class="sys-card-val" style="color:var(--green);">AUTO</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Purifier #1</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">Purifier #2</span><span class="sr-v">◌ STBY</span></div>
+            <div class="sys-row"><span class="sr-l">Purifier Bowl Temp</span><span class="sr-v ok">92.4 °C</span></div>
+            <div class="sys-row"><span class="sr-l">Purifier Feed Rate</span><span class="sr-v ok">1450 l/h</span></div>
+            <div class="sys-row"><span class="sr-l">Sludge Interval</span><span class="sr-v ok">38 min</span></div>
+            <div class="sys-row"><span class="sr-l">Water Drain</span><span class="sr-v ok">AUTO</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION G: CW COMMON -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2 class="blue">G) CW Common — HT/LT 85°C/60°C Manifolds</h2>
+          <span class="pill pill-green" style="font-size:10px;">SEAWATER 24°C</span>
+        </div>
+        <div class="sys-panel">
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ High Temp (HT) Circuit</span>
+              <span class="sys-card-val" style="color:var(--amber);">84.2 °C</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">HT Supply Manifold</span><span class="sr-v ok">84.2 °C</span></div>
+            <div class="sys-row"><span class="sr-l">HT Return Manifold</span><span class="sr-v warn">89.8 °C</span></div>
+            <div class="sys-row"><span class="sr-l">HT Circuit Pressure</span><span class="sr-v ok">3.6 bar</span></div>
+            <div class="sys-row"><span class="sr-l">HT Expansion Tank</span><span class="sr-v ok">78 %</span></div>
+            <div class="sys-row"><span class="sr-l">HT Pump #1</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">HT Pump #2</span><span class="sr-v">◌ STBY</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Low Temp (LT) Circuit</span>
+              <span class="sys-card-val">59.6 °C</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">LT Supply Manifold</span><span class="sr-v ok">59.6 °C</span></div>
+            <div class="sys-row"><span class="sr-l">LT Return Manifold</span><span class="sr-v ok">66.2 °C</span></div>
+            <div class="sys-row"><span class="sr-l">LT Circuit Pressure</span><span class="sr-v ok">3.8 bar</span></div>
+            <div class="sys-row"><span class="sr-l">LT Expansion Tank</span><span class="sr-v ok">82 %</span></div>
+            <div class="sys-row"><span class="sr-l">LT Pump #1</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">LT Pump #2</span><span class="sr-v">◌ STBY</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Central CW Cooler / SW</span>
+              <span class="sys-card-val" style="color:var(--blue);">SW 24.1 °C</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">Seawater Inlet Temp</span><span class="sr-v ok">24.1 °C</span></div>
+            <div class="sys-row"><span class="sr-l">Seawater Discharge</span><span class="sr-v ok">38.6 °C</span></div>
+            <div class="sys-row"><span class="sr-l">SW Pump #1</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">SW Pump #2</span><span class="sr-v ok">● RUN</span></div>
+            <div class="sys-row"><span class="sr-l">Sea Chest Strainers</span><span class="sr-v ok">CLEAN</span></div>
+            <div class="sys-row"><span class="sr-l">Anti-fouling System</span><span class="sr-v ok">ACTIVE</span></div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-card-head">
+              <span class="sys-card-title">◼ Plate Heat Exchangers</span>
+              <span class="sys-card-val">3 PHE's ONLINE</span>
+            </div>
+            <div class="sys-row"><span class="sr-l">HT→SW PHE-1</span><span class="sr-v ok">ONLINE · 2.1 MW</span></div>
+            <div class="sys-row"><span class="sr-l">HT→SW PHE-2</span><span class="sr-v ok">ONLINE · 1.9 MW</span></div>
+            <div class="sys-row"><span class="sr-l">LT→SW PHE-3</span><span class="sr-v ok">ONLINE · 1.4 MW</span></div>
+            <div class="sys-row"><span class="sr-l">LT→SW PHE-4</span><span class="sr-v">STANDBY</span></div>
+            <div class="sys-row"><span class="sr-l">HT PHE ΔT</span><span class="sr-v ok">14.1 K</span></div>
+            <div class="sys-row"><span class="sr-l">LT PHE ΔT</span><span class="sr-v ok">9.8 K</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION H: PMS LOAD SHED -->
+      <div class="sec-panel">
+        <div class="sec-head">
+          <h2 class="green">H) PMS Load Shed Common — 3 DG Total Load % Ring</h2>
+          <span class="pill pill-green" style="font-size:10px;">PMS AUTO MODE</span>
+        </div>
+        <div class="pms-panel">
+          <div class="pms-ring">
+            <div class="msb-title">◆ 3 DG TOTAL LOAD RING</div>
+            <svg class="ring-svg" viewBox="0 0 200 200">
+              <circle class="ring-track" cx="100" cy="100" r="78"/>
+              <circle class="ring-fill amber" cx="100" cy="100" r="78"
+                stroke-dasharray="360" stroke-dashoffset="90"
+                transform="rotate(-90 100 100)"
+                style="filter: drop-shadow(0 0 4px rgba(245,179,1,.5));"/>
+              <text class="ring-center-text ring-val" x="100" y="92">75.1</text>
+              <text class="ring-center-text ring-unit" x="100" y="114">% TOTAL LOAD</text>
+              <text x="30" y="128" fill="var(--green)" font-family="Consolas" font-size="10">DG1 73.8%</text>
+              <text x="30" y="142" fill="var(--blue)" font-family="Consolas" font-size="10">DG2 88.0%</text>
+              <text x="30" y="156" fill="var(--text-dim)" font-family="Consolas" font-size="10">DG3 OFF BUS</text>
+            </svg>
+            <div class="msb-title" style="color: var(--green);">▲ SPARE: 24.9% · 821 kW Headroom</div>
+          </div>
+          <div class="pms-stages">
+            <div class="stage-row active">
+              <span class="stage-num">P1</span>
+              <span class="stage-name">Non-Essential AC &amp; Galley</span>
+              <span class="stage-threshold">85% · 2120 kW</span>
+              <span class="stage-state armed">ARMED</span>
+            </div>
+            <div class="stage-row active">
+              <span class="stage-num">P2</span>
+              <span class="stage-name">HVAC Compressors × 2</span>
+              <span class="stage-threshold">90% · 2246 kW</span>
+              <span class="stage-state armed">ARMED</span>
+            </div>
+            <div class="stage-row pending">
+              <span class="stage-num">P3</span>
+              <span class="stage-name">Ventilation Fans · Deck Lights</span>
+              <span class="stage-threshold">95% · 2370 kW</span>
+              <span class="stage-state ready">READY</span>
+            </div>
+            <div class="stage-row pending">
+              <span class="stage-num">P4</span>
+              <span class="stage-name">Machinery Aux · Non-Crit Pumps</span>
+              <span class="stage-threshold">98% · 2445 kW</span>
+              <span class="stage-state ready">READY</span>
+            </div>
+            <div class="sys-row" style="margin-top:4px;">
+              <span class="sr-l">PMS Control Mode</span><span class="sr-v ok">● AUTO</span>
+            </div>
+            <div class="sys-row">
+              <span class="sr-l">Blackout Pre-Start</span><span class="sr-v ok">ENABLED</span>
+            </div>
+            <div class="sys-row">
+              <span class="sr-l">Auto Start Sequence</span><span class="sr-v ok">DG1→DG2→DG3</span>
+            </div>
+            <div class="sys-row">
+              <span class="sr-l">Load Share: Droop %</span><span class="sr-v ok">4 %</span>
+            </div>
+            <div class="sys-row">
+              <span class="sr-l">Var/PF Control</span><span class="sr-v ok">AUTO · 0.85</span>
+            </div>
+            <div class="sys-row">
+              <span class="sr-l">Last Load Shed Event</span><span class="sr-v">None · 42 days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+AMS.onState((msg) => {
+  AMS.renderAlarmsSidebar(msg);
+});
+</script>
+</body>
+</html>

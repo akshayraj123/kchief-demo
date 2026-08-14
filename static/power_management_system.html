@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Management – AVATEC KChief</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.pms-wrap { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.gen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.gen-panel {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.gen-panel.online { border-color: var(--green); box-shadow: inset 0 0 30px rgba(46,204,113,.06); }
+.gen-panel.standby { border-color: var(--amber); }
+.gen-panel.offline { border-color: var(--text-dim); opacity: .8; }
+.gen-panel h3 {
+  margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .8px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.gen-name { color: var(--text); font-weight: 800; }
+.gen-state { font-size: 9px; padding: 2px 7px; border-radius: 3px; font-weight: 700; letter-spacing: .6px; }
+.state-online { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid var(--green); }
+.state-sync { background: rgba(63,167,255,.15); color: var(--blue); border: 1px solid var(--blue); animation: pulse 1.4s infinite; }
+.state-standby { background: rgba(245,179,1,.18); color: var(--amber); border: 1px solid var(--amber); }
+.state-off { background: rgba(126,147,176,.12); color: var(--text-dim); border: 1px solid var(--border); }
+.gen-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-dim); }
+.gen-meta b { color: var(--text); }
+.load-ring-row { display: flex; align-items: center; justify-content: space-around; gap: 8px; }
+.ring {
+  width: 86px; height: 86px; flex-shrink: 0;
+  border-radius: 50%; background: var(--panel-2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  border: 6px solid var(--border);
+}
+.ring::before {
+  content: ""; position: absolute; inset: -6px;
+  border-radius: 50%; border: 6px solid transparent;
+  border-top-color: var(--green); border-right-color: var(--green);
+  transform: rotate(var(--ring-rot, 45deg));
+}
+.ring.warn::before { border-top-color: var(--amber); border-right-color: var(--amber); }
+.ring.alarm::before { border-top-color: var(--red); border-right-color: var(--red); }
+.ring-inner { text-align: center; }
+.ring-pct { font-size: 22px; font-weight: 800; font-family: Consolas, monospace; color: var(--text); }
+.ring-lbl { font-size: 9px; letter-spacing: .6px; color: var(--text-dim); text-transform: uppercase; }
+.readings { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 11px; font-family: Consolas, monospace; }
+.r-lbl { color: var(--text-dim); font-size: 9px; font-family: 'Segoe UI', sans-serif; text-transform: uppercase; letter-spacing: .4px; }
+.r-val { color: var(--text); font-weight: 700; }
+.r-val.h { color: var(--amber); }
+.r-val.hh { color: var(--red); }
+.r-val.l { color: var(--amber); }
+.cb-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 8px; background: var(--panel-2); border-radius: 4px; font-size: 10px;
+  border-left: 3px solid var(--green);
+}
+.cb-row.closed { border-left-color: var(--green); }
+.cb-row.open { border-left-color: var(--text-dim); opacity: .7; }
+.cb-row.trip { border-left-color: var(--red); animation: pulse 1s infinite; }
+.cb-label { font-weight: 700; letter-spacing: .4px; }
+.cb-state { font-size: 9px; text-transform: uppercase; letter-spacing: .8px; padding: 1px 5px; border-radius: 2px; background: var(--panel); }
+.msb-section {
+  background: var(--panel); border: 2px solid var(--blue); border-radius: 8px; padding: 12px;
+  display: grid; grid-template-columns: 220px 1fr 220px; gap: 12px; align-items: center;
+}
+.msb-bus { text-align: center; }
+.msb-title { font-size: 14px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); }
+.msb-sub { font-size: 10px; color: var(--text-dim); letter-spacing: .5px; }
+.msb-meters { display: flex; justify-content: center; gap: 12px; margin-top: 6px; }
+.msb-meter {
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px;
+  padding: 6px 10px; text-align: center; min-width: 74px;
+}
+.msb-meter .v { font-size: 16px; font-weight: 800; font-family: Consolas, monospace; color: var(--text); }
+.msb-meter .l { font-size: 8.5px; letter-spacing: .5px; color: var(--text-dim); text-transform: uppercase; }
+.bus-tie {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 8px 10px; background: var(--panel-2); border-radius: 6px; border: 1px solid var(--border);
+}
+.bus-tie-label { font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--text-dim); }
+.bus-tie-sw {
+  width: 52px; height: 28px; background: var(--bg); border-radius: 14px; position: relative;
+  border: 2px solid var(--green); cursor: pointer;
+}
+.bus-tie-sw::after {
+  content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--green); top: 2px; left: 26px; box-shadow: 0 0 5px rgba(46,204,113,.6);
+}
+.bus-tie-sw.off { border-color: var(--text-dim); }
+.bus-tie-sw.off::after { left: 2px; background: var(--text-dim); box-shadow: none; }
+.consumers-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.consumers-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.consumers-head h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+.total-kwh { font-family: Consolas, monospace; font-weight: 800; color: var(--green); }
+.consumer-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.consumer-table thead th {
+  text-align: left; font-size: 9px; letter-spacing: .5px; text-transform: uppercase;
+  color: var(--text-dim); padding: 5px 8px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+}
+.consumer-table tbody td { padding: 4px 8px; border-bottom: 1px solid var(--border); }
+.consumer-table tbody tr:hover td { background: rgba(63,167,255,.04); }
+.consumer-table .c-name { font-weight: 700; }
+.consumer-table .c-kw { font-family: Consolas, monospace; font-weight: 700; }
+.consumer-table .c-kwh { font-family: Consolas, monospace; color: var(--text-dim); }
+.consumer-table .c-shed { text-align: center; }
+.shed-tag { font-size: 9px; padding: 1px 6px; border-radius: 3px; letter-spacing: .5px; font-weight: 700; }
+.shed-p1 { background: rgba(231,76,60,.18); color: var(--red); border: 1px solid var(--red); }
+.shed-p2 { background: rgba(245,179,1,.18); color: var(--amber); border: 1px solid var(--amber); }
+.shed-p3 { background: rgba(63,167,255,.15); color: var(--blue); border: 1px solid var(--blue); }
+.shed-no { background: rgba(46,204,113,.12); color: var(--green); border: 1px solid var(--green); }
+.priority-bar { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.priority-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stage {
+  padding: 8px; background: var(--panel-2); border-radius: 5px;
+  border-left: 3px solid var(--border);
+}
+.stage.s1 { border-left-color: var(--red); }
+.stage.s2 { border-left-color: var(--amber); }
+.stage.s3 { border-left-color: var(--blue); }
+.stage.s4 { border-left-color: var(--green); }
+.stage h4 { margin: 0 0 4px; font-size: 10px; letter-spacing: .6px; text-transform: uppercase; font-weight: 800; }
+.stage p { margin: 0; font-size: 10px; color: var(--text-dim); line-height: 1.4; }
+.stage .trigger { font-family: Consolas, monospace; font-size: 10px; color: var(--text); margin-top: 3px; display: block; }
+.shore-panel {
+  background: var(--panel); border: 2px solid var(--blue); border-radius: 8px; padding: 12px;
+  display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center;
+}
+.shore-state { text-align: center; padding: 10px; background: var(--panel-2); border-radius: 6px; border: 1px solid var(--blue); }
+.shore-led { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px var(--blue); margin: 0 auto 4px; }
+.shore-led.off { background: var(--text-dim); box-shadow: none; }
+.shore-available { font-size: 10px; font-weight: 700; letter-spacing: .6px; color: var(--blue); text-transform: uppercase; }
+.shore-meters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.shore-meter { background: var(--panel-2); padding: 6px 8px; border-radius: 4px; text-align: center; }
+.shore-meter .v { font-size: 14px; font-weight: 800; font-family: Consolas, monospace; color: var(--text); }
+.shore-meter .l { font-size: 8px; letter-spacing: .5px; color: var(--text-dim); text-transform: uppercase; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC AMS-2000</span>
+      <span class="brand-sub2">Power Management System · PMS</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent" style="padding: 10px 14px; overflow-y: auto;">
+    <div class="page-title">
+      <h1>Power Management System (PMS)</h1>
+      <span class="sub">3 Generators · MSB 440V · Synch · Load Share · Shore Supply · Load Shed</span>
+    </div>
+
+    <!-- ====== SHORE SUPPLY PANEL ====== -->
+    <div class="shore-panel" style="margin-bottom: 10px;">
+      <div class="shore-state">
+        <div class="shore-led"></div>
+        <div class="shore-available">Shore CONN · Berth 4</div>
+        <div style="font-size:9px; color:var(--text-dim); margin-top:2px;">RO-PAX TERMINAL</div>
+      </div>
+      <div class="shore-meters">
+        <div class="shore-meter"><div class="v" style="color:var(--blue);">452 V</div><div class="l">L1-L2</div></div>
+        <div class="shore-meter"><div class="v" style="color:var(--blue);">450 V</div><div class="l">L2-L3</div></div>
+        <div class="shore-meter"><div class="v" style="color:var(--blue);">451 V</div><div class="l">L3-L1</div></div>
+        <div class="shore-meter"><div class="v" style="color:var(--green);">60.1 Hz</div><div class="l">Freq</div></div>
+      </div>
+    </div>
+
+    <!-- ====== GENERATORS 3 PANEL ====== -->
+    <div class="gen-grid" style="margin-bottom: 10px;">
+
+      <!-- DG1 -->
+      <div class="gen-panel online">
+        <h3><span class="gen-name">DG 1</span><span class="gen-state state-online">ONLINE · BUS A</span></h3>
+        <div class="gen-meta">
+          <span>Model: <b>CUMMINS K38-DM</b></span>
+          <span>kVA: <b>910</b></span>
+        </div>
+        <div class="load-ring-row">
+          <div class="ring" style="--ring-rot: 184deg;">
+            <div class="ring-inner"><div class="ring-pct">51%</div><div class="ring-lbl">LOAD</div></div>
+          </div>
+          <div class="readings">
+            <div><div class="r-lbl">kW</div><div class="r-val">464.2 kW</div></div>
+            <div><div class="r-lbl">Hz</div><div class="r-val">60.0 Hz</div></div>
+            <div><div class="r-lbl">V LL</div><div class="r-val">442 V</div></div>
+            <div><div class="r-lbl">A avg</div><div class="r-val">608 A</div></div>
+            <div><div class="r-lbl">PF</div><div class="r-val">0.84</div></div>
+            <div><div class="r-lbl">kWh</div><div class="r-val">184221</div></div>
+          </div>
+        </div>
+        <div class="cb-row closed"><span class="cb-label">ACB-1 · DG to BUS-A</span><span class="cb-state" style="color:var(--green);">● CLOSED</span></div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn" style="flex:1; font-size:10px; padding:4px 6px; border-color:var(--amber); color:var(--amber);">SYNC</button>
+          <button class="btn" style="flex:1; font-size:10px; padding:4px 6px; border-color:var(--red); color:var(--red);">STOP</button>
+        </div>
+      </div>
+
+      <!-- DG2 -->
+      <div class="gen-panel online">
+        <h3><span class="gen-name">DG 2</span><span class="gen-state state-sync">SYNCING · BUS B</span></h3>
+        <div class="gen-meta">
+          <span>Model: <b>CUMMINS K38-DM</b></span>
+          <span>kVA: <b>910</b></span>
+        </div>
+        <div class="load-ring-row">
+          <div class="ring warn" style="--ring-rot: 280deg;">
+            <div class="ring-inner"><div class="ring-pct" style="color:var(--amber);">78%</div><div class="ring-lbl">LOAD</div></div>
+          </div>
+          <div class="readings">
+            <div><div class="r-lbl">kW</div><div class="r-val h">710.4 kW</div></div>
+            <div><div class="r-lbl">Hz</div><div class="r-val h">60.3 Hz</div></div>
+            <div><div class="r-lbl">V LL</div><div class="r-val">440 V</div></div>
+            <div><div class="r-lbl">A avg</div><div class="r-val h">931 A</div></div>
+            <div><div class="r-lbl">PF</div><div class="r-val">0.86</div></div>
+            <div><div class="r-lbl">kWh</div><div class="r-val">179802</div></div>
+          </div>
+        </div>
+        <div class="cb-row closed"><span class="cb-label">ACB-2 · DG to BUS-B</span><span class="cb-state" style="color:var(--blue);">◌ SYNC CLOSE</span></div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn" style="flex:1; font-size:10px; padding:4px 6px; border-color:var(--green); color:var(--green);">MAN SYNC</button>
+          <button class="btn" style="flex:1; font-size:10px; padding:4px 6px; border-color:var(--red); color:var(--red);">STOP</button>
+        </div>
+      </div>
+
+      <!-- DG3 -->
+      <div class="gen-panel standby">
+        <h3><span class="gen-name">DG 3</span><span class="gen-state state-standby">STANDBY · READY</span></h3>
+        <div class="gen-meta">
+          <span>Model: <b>CUMMINS K38-DM</b></span>
+          <span>kVA: <b>910</b></span>
+        </div>
+        <div class="load-ring-row">
+          <div class="ring" style="--ring-rot: 0deg; border-color: var(--panel-2);">
+            <div class="ring-inner"><div class="ring-pct" style="color:var(--text-dim); font-size:16px;">0%</div><div class="ring-lbl">LOAD</div></div>
+          </div>
+          <div class="readings">
+            <div><div class="r-lbl">kW</div><div class="r-val" style="color:var(--text-dim);">0.0 kW</div></div>
+            <div><div class="r-lbl">Hz</div><div class="r-val" style="color:var(--text-dim);">-- Hz</div></div>
+            <div><div class="r-lbl">V LL</div><div class="r-val" style="color:var(--text-dim);">0 V</div></div>
+            <div><div class="r-lbl">A avg</div><div class="r-val" style="color:var(--text-dim);">0 A</div></div>
+            <div><div class="r-lbl">Coolant</div><div class="r-val">24°C</div></div>
+            <div><div class="r-lbl">kWh</div><div class="r-val">162448</div></div>
+          </div>
+        </div>
+        <div class="cb-row open"><span class="cb-label">ACB-3 · DG to BUS-B</span><span class="cb-state" style="color:var(--text-dim);">○ OPEN</span></div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn" style="flex:1; font-size:10px; padding:4px 6px; border-color:var(--green); color:var(--green);">AUTO START</button>
+          <button class="btn" style="flex:1; font-size:10px; padding:4px 6px; border-color:var(--blue); color:var(--blue);">TEST RUN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== MSB + BUS TIE ====== -->
+    <div class="msb-section" style="margin-bottom: 10px;">
+      <div class="msb-bus">
+        <div class="msb-title">MSB · BUS A</div>
+        <div class="msb-sub">440V / 60Hz / 3PH · DG1 + SHORE</div>
+        <div class="msb-meters">
+          <div class="msb-meter"><div class="v">442</div><div class="l">Volt</div></div>
+          <div class="msb-meter"><div class="v">60.0</div><div class="l">Hz</div></div>
+          <div class="msb-meter"><div class="v" style="color:var(--amber);">64%</div><div class="l">%LOAD</div></div>
+        </div>
+      </div>
+
+      <div class="bus-tie">
+        <div class="bus-tie-label">Bus Tie Breaker · BTB-01</div>
+        <div class="bus-tie-sw" title="Bus Tie ON/OFF"></div>
+        <div style="font-size:9px; color:var(--green); font-weight:700; letter-spacing:.5px;">● CLOSED · PARALLEL</div>
+        <div style="font-size:9px; color:var(--text-dim); font-family:Consolas,monospace;">ΔV 2V · ΔF 0.3Hz · ΔØ 1.4°</div>
+      </div>
+
+      <div class="msb-bus">
+        <div class="msb-title">MSB · BUS B</div>
+        <div class="msb-sub">440V / 60Hz / 3PH · DG2 ONLY</div>
+        <div class="msb-meters">
+          <div class="msb-meter"><div class="v">440</div><div class="l">Volt</div></div>
+          <div class="msb-meter"><div class="v" style="color:var(--amber);">60.3</div><div class="l">Hz</div></div>
+          <div class="msb-meter"><div class="v" style="color:var(--amber);">78%</div><div class="l">%LOAD</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== BLACKOUT START · LOAD SHED PRIORITY ====== -->
+    <div class="priority-bar" style="margin-bottom: 10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:12px; text-transform:uppercase; letter-spacing:.6px;">⚡ Blackout Start · Load Shed Priority</h3>
+        <div style="font-size:10px; color:var(--text-dim);">Sequence: DG1 → DG3 → DG2 · Start time: 0-8-15 s</div>
+      </div>
+      <div class="priority-stages">
+        <div class="stage s1">
+          <h4 style="color:var(--red);">P1 · SHED</h4>
+          <p>HVAC galley · Deck lighting · Laundry · Heaters · Non-escalator fans</p>
+          <span class="trigger">Trigger: %LOAD > 92% for 5s · 480 kW</span>
+        </div>
+        <div class="stage s2">
+          <h4 style="color:var(--amber);">P2 · DELAYED SHED</h4>
+          <p>Passenger block HVAC · Galley equipment · Swimming pool · Gally hot water</p>
+          <span class="trigger">Trigger: %LOAD > 88% for 15s · 310 kW</span>
+        </div>
+        <div class="stage s3">
+          <h4 style="color:var(--blue);">P3 · RESTORE LATER</h4>
+          <p>Provision refrigeration · Aux blowers · Workshop sockets · Bow thruster aux</p>
+          <span class="trigger">Trigger: %LOAD > 82% for 30s · 220 kW</span>
+        </div>
+        <div class="stage s4">
+          <h4 style="color:var(--green);">P4 · NO SHED</h4>
+          <p>Propulsion · Nav/Comms · Steering · Safety/Fire · Bridge · Bilge · Essential services</p>
+          <span class="trigger">Protected: Always powered · 920 kW min capacity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== CONSUMERS LIST ====== -->
+    <div class="consumers-wrap">
+      <div class="consumers-head">
+        <h3>Consumers List · Live Load</h3>
+        <div><span style="color:var(--text-dim); font-size:11px;">TODAY: </span><span class="total-kwh">12,847.2 kWh</span> · <span style="color:var(--amber); font-family:Consolas,monospace; font-weight:700;">1174.6 kW</span></div>
+      </div>
+      <table class="consumer-table">
+        <thead>
+          <tr>
+            <th>Consumer</th><th>Source</th><th>kW</th><th>kWh Today</th><th>A</th><th>P.F.</th><th>Shed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="c-name">Main Engine Propulsion</td><td>Shore · MSB-A</td><td class="c-kw" style="color:var(--blue);">420.0</td><td class="c-kwh">4,582</td><td>550</td><td>0.89</td><td class="c-shed"><span class="shed-tag shed-no">P4 · NONE</span></td></tr>
+          <tr><td class="c-name">Bow Thruster STBD</td><td>MSB-B</td><td class="c-kw">185.0</td><td class="c-kwh">1,842</td><td>242</td><td>0.86</td><td class="c-shed"><span class="shed-tag shed-p3">P3</span></td></tr>
+          <tr><td class="c-name">HVAC Main Plants 1+2</td><td>MSB-A + B</td><td class="c-kw" style="color:var(--amber);">220.4</td><td class="c-kwh">2,411</td><td>290</td><td>0.82</td><td class="c-shed"><span class="shed-tag shed-p1">P1</span></td></tr>
+          <tr><td class="c-name">LO / FW / FO Pump Racks</td><td>MSB-A</td><td class="c-kw">82.6</td><td class="c-kwh">952</td><td>109</td><td>0.83</td><td class="c-shed"><span class="shed-tag shed-no">P4 · NONE</span></td></tr>
+          <tr><td class="c-name">Aux Blowers 1-4</td><td>MSB-B</td><td class="c-kw">64.8</td><td class="c-kwh">721</td><td>85</td><td>0.84</td><td class="c-shed"><span class="shed-tag shed-p3">P3</span></td></tr>
+          <tr><td class="c-name">Galley Ovens + Dishwasher</td><td>MSB-A</td><td class="c-kw" style="color:var(--amber);">98.2</td><td class="c-kwh">1,102</td><td>131</td><td>0.80</td><td class="c-shed"><span class="shed-tag shed-p2">P2</span></td></tr>
+          <tr><td class="c-name">Steering Gear + Pump</td><td>MSB-A + B</td><td class="c-kw">32.0</td><td class="c-kwh">380</td><td>42</td><td>0.86</td><td class="c-shed"><span class="shed-tag shed-no">P4 · NONE</span></td></tr>
+          <tr><td class="c-name">Nav + Comms + Bridge UPS</td><td>UPS · MSB-A</td><td class="c-kw">14.8</td><td class="c-kwh">356</td><td>20</td><td>0.91</td><td class="c-shed"><span class="shed-tag shed-no">P4 · NONE</span></td></tr>
+          <tr><td class="c-name">Provision Refrigeration</td><td>MSB-B</td><td class="c-kw">44.0</td><td class="c-kwh">482</td><td>58</td><td>0.85</td><td class="c-shed"><span class="shed-tag shed-p3">P3</span></td></tr>
+          <tr><td class="c-name">Fire Pump + Bilge</td><td>MSB-A</td><td class="c-kw">12.8</td><td class="c-kwh">39</td><td>17</td><td>0.83</td><td class="c-shed"><span class="shed-tag shed-no">P4 · NONE</span></td></tr>
+          <tr><td class="c-name">Lighting (Passenger Deck)</td><td>MSB-A</td><td class="c-kw">—</td><td class="c-kwh">—</td><td>—</td><td>—</td><td class="c-shed"><span class="shed-tag shed-p1">P1</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside id="alarmPanel" style="padding: 10px 0;">
+    <div class="panel-head" style="padding: 0 10px;">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div style="margin-bottom: 10px; padding: 0 10px;">
+      <h2>Load Share Summary</h2>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <div style="padding:6px 8px; background:var(--panel-2); border-radius:4px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+          <span><b style="color:var(--green);">●</b> DG1 464 kW</span><span style="font-family:Consolas;">41% share</span>
+        </div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-radius:4px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+          <span><b style="color:var(--blue);">◌</b> DG2 710 kW</span><span style="font-family:Consolas;">59% share</span>
+        </div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-radius:4px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+          <span><b style="color:var(--amber);">○</b> DG3 Ready</span><span style="font-family:Consolas;">0% share</span>
+        </div>
+        <div style="padding:6px 8px; background:var(--panel); border:1px dashed var(--blue); border-radius:4px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+          <span><b style="color:var(--blue);">⚡</b> Shore 42 kW</span><span style="font-family:Consolas;">HOTEL</span>
+        </div>
+      </div>
+    </div>
+    <div id="alarmList" class="alarm-list" style="margin: 0 10px;"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>AMS.init();</script>
+</body>
+</html>

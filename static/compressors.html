@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compressors – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.compressor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; }
+.large-panel {
+  background: linear-gradient(180deg, #16273f 0%, #0e1a2c 100%);
+  border: 2px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 11px;
+  position: relative; overflow: hidden;
+}
+.large-panel::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--border), var(--blue), var(--border)); opacity: .6;
+}
+.large-panel.comp1 { border-color: rgba(46,204,113,.45); }
+.large-panel.comp1::before { background: linear-gradient(90deg, rgba(46,204,113,.5), rgba(46,204,113,.15)); }
+.large-panel.comp2 { border-color: rgba(63,167,255,.45); }
+.large-panel.comp2::before { background: linear-gradient(90deg, rgba(63,167,255,.5), rgba(63,167,255,.15)); }
+.large-panel.tuc { border-color: rgba(245,179,1,.45); }
+.large-panel.tuc::before { background: linear-gradient(90deg, rgba(245,179,1,.5), rgba(245,179,1,.15)); }
+
+.lp-head {
+  display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.lp-head .lph-id {
+  font-size: 22px; font-weight: 900; letter-spacing: 1.5px; line-height: 1;
+  font-family: 'Consolas', monospace;
+}
+.comp1 .lph-id { color: var(--green); }
+.comp2 .lph-id { color: var(--blue); }
+.tuc .lph-id { color: var(--amber); }
+.lp-head .lph-sub { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.lp-head .press-top {
+  font-family: 'Consolas', monospace; font-size: 28px; font-weight: 900; line-height: 1;
+}
+.comp1 .press-top { color: var(--green); }
+.comp2 .press-top { color: var(--blue); }
+.tuc .press-top { color: var(--amber); }
+.lp-head .press-top .unit { font-size: 12px; font-weight: 700; color: var(--text-dim); margin-left: 2px; letter-spacing: .4px; }
+.lp-head .press-label { font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .8px; }
+
+.lp-modes {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  padding: 8px 6px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px;
+}
+.lp-modes .md {
+  text-align: center; padding: 6px 2px; border-radius: 3px; font-size: 10px; font-weight: 800;
+  letter-spacing: .5px; border: 1px solid var(--border); background: var(--panel); color: var(--text-dim);
+}
+.lp-modes .md.on-follower {
+  background: rgba(63,167,255,.15); color: var(--blue); border-color: rgba(63,167,255,.4);
+}
+.lp-modes .md.on-auto {
+  background: rgba(46,204,113,.15); color: var(--green); border-color: rgba(46,204,113,.4);
+}
+.lp-modes .md.on-running {
+  background: rgba(46,204,113,.25); color: var(--green); border-color: rgba(46,204,113,.6);
+  box-shadow: inset 0 0 8px rgba(46,204,113,.15);
+}
+.lp-modes .md.on-stopped {
+  background: rgba(231,76,60,.12); color: var(--red); border-color: rgba(231,76,60,.35);
+}
+.lp-modes .md.on-undefined {
+  background: rgba(245,179,1,.15); color: var(--amber); border-color: rgba(245,179,1,.4);
+  animation: pulse 1.4s infinite;
+}
+
+.lp-limits {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 8px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px;
+}
+.lp-limits .lm-head { grid-column: span 2; font-size: 9px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-dim); text-align: center; padding-bottom: 4px; border-bottom: 1px dashed var(--border); }
+.lp-limits .lim {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 6px 7px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.lp-limits .lim .lm-l { font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .4px; display: flex; justify-content: space-between; }
+.lp-limits .lim .lm-v { font-family: 'Consolas', monospace; font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; }
+.lp-limits .lim .lm-v .M { color: var(--blue); }
+.lp-limits .lim .lm-v .F { color: var(--green); }
+.lp-limits .lim .lm-v .unit { font-size: 8px; color: var(--text-dim); font-weight: 600; }
+
+.lp-tp-cards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+.tp-card {
+  background: linear-gradient(180deg, #1a2a42 0%, #121e30 100%);
+  border: 1px solid var(--border); border-radius: 6px; padding: 10px 8px;
+  display: flex; flex-direction: column; gap: 6px; position: relative;
+}
+.tp-card .tpc-head { display: flex; justify-content: space-between; align-items: center; }
+.tp-card .tpc-title { font-size: 11px; font-weight: 800; letter-spacing: .6px; }
+.tp-card .tpc-tag { font-size: 8px; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-dim); border: 1px solid var(--border); font-family: 'Consolas', monospace; }
+.tp-card .tpc-rows { display: flex; flex-direction: column; gap: 3px; }
+.tp-card .tpc-r {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 3px 5px; background: var(--panel-2); border-radius: 2px; font-size: 10px;
+}
+.tp-card .tpc-r .tr-l { color: var(--text-dim); font-size: 8.5px; text-transform: uppercase; letter-spacing: .3px; }
+.tp-card .tpc-r .tr-v { font-family: 'Consolas', monospace; font-weight: 700; color: var(--text); }
+.tp-card .tpc-r .tr-v.ok { color: var(--green); }
+.tp-card .tpc-r .tr-v.warn { color: var(--amber); }
+.tp-card .tpc-r .tr-v.alarm { color: var(--red); }
+.tp-card.tp-do { border-color: rgba(63,167,255,.3); }
+.tp-card.tp-do .tpc-title { color: var(--blue); }
+.tp-card.tp-hfo { border-color: rgba(245,179,1,.3); }
+.tp-card.tp-hfo .tpc-title { color: var(--amber); }
+
+.lp-motor {
+  padding: 8px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px;
+}
+.lp-motor .mot-cell {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 3px; padding: 5px 6px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.lp-motor .mot-cell .ml { font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .3px; }
+.lp-motor .mot-cell .mv { font-family: 'Consolas', monospace; font-size: 12px; font-weight: 800; }
+.lp-motor .mot-cell .mv.ok { color: var(--green); }
+.lp-motor .mot-cell .mv.warn { color: var(--amber); }
+.lp-motor .mot-cell .mv.alarm { color: var(--red); }
+
+.lp-banner {
+  padding: 5px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: .6px;
+  text-align: center; text-transform: uppercase;
+}
+.lp-banner.bn-run { background: rgba(46,204,113,.12); color: var(--green); border: 1px solid rgba(46,204,113,.3); }
+.lp-banner.bn-stby { background: rgba(63,167,255,.1); color: var(--blue); border: 1px solid rgba(63,167,255,.3); }
+.lp-banner.bn-stop { background: rgba(126,147,176,.1); color: var(--text-dim); border: 1px solid var(--border); }
+.lp-banner.bn-fault { background: rgba(231,76,60,.15); color: var(--red); border: 1px solid rgba(231,76,60,.45); animation: pulse 1s infinite; }
+
+.lp-footer {
+  display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border);
+  font-size: 8.5px; color: var(--text-dim); font-family: 'Consolas', monospace;
+}
+
+.summary-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px;
+}
+.sum-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.sum-card .sc-l { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-dim); }
+.sum-card .sc-v { font-family: 'Consolas', monospace; font-size: 14px; font-weight: 900; }
+.sum-card .sc-v.s1 { color: var(--green); }
+.sum-card .sc-v.s2 { color: var(--blue); }
+.sum-card .sc-v.s3 { color: var(--amber); }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Compressors — Main Units</h1>
+      <span class="sub">COMP1 · COMP2 · TUC large panels — Discharge 40.0 bar, modes, start/stop limits, DO_TP / HFO_TP cards</span>
+    </div>
+
+    <div class="summary-strip">
+      <div class="sum-card"><span class="sc-l">Header Discharge (Avg</span><span class="sc-v s1">38.6 bar</span></div>
+      <div class="sum-card"><span class="sc-l">Total Running Units</span><span class="sc-v s2">1 / 3</span></div>
+      <div class="sum-card"><span class="sc-l">Total Air Flow</span><span class="sc-v s3">412 m³/h</span></div>
+    </div>
+
+    <div class="compressor-grid">
+
+      <!-- ================= COMP 1 -->
+      <div class="large-panel comp1">
+        <div class="lp-head">
+          <div>
+            <div class="lph-id">COMP1</div>
+            <div style="font-size:9px; color:var(--text-dim); margin-top:3px; letter-spacing:.4px;">MAIN AIR COMPRESSOR #1</div>
+            <div style="font-size:8px; color:var(--text-dim); margin-top:2px; font-family:'Consolas', monospace;">2-stage · piston · 420 m³/h</div>
+          </div>
+          <div class="lph-sub">
+            <div class="press-top">40.0<span class="unit">bar</span></div>
+            <div class="press-label">◆ DISCHARGE P</div>
+          </div>
+        </div>
+
+        <div class="lp-banner bn-run">● RUNNING · LOAD 74%</div>
+
+        <div class="lp-modes">
+          <div class="md on-follower">Follower</div>
+          <div class="md on-auto">Auto</div>
+          <div class="md on-running">Running</div>
+          <div class="md">Stopped</div>
+          <div class="md">Undefined</div>
+        </div>
+
+        <div class="lp-limits">
+          <div style="grid-column:span 2; font-size:9px; text-transform:uppercase; letter-spacing:.8px; color:var(--text-dim); text-align:center; padding-bottom:4px; border-bottom:1px dashed var(--border);">START / STOP LIMITS — M &amp; F</div>
+          <div class="lim">
+            <div class="lm-l"><span>stplim (Stop)</span><span>↓</span></div>
+            <div class="lm-v"><span class="M">M: 32.0</span> / <span class="F">F: 30.5</span> <span class="unit">bar</span></div>
+          </div>
+          <div class="lim">
+            <div class="lm-l"><span>strlim (Start)</span><span>↑</span></div>
+            <div class="lm-v"><span class="M">M: 36.0</span> / <span class="F">F: 35.0</span> <span class="unit">bar</span></div>
+          </div>
+        </div>
+
+        <div class="lp-tp-cards">
+          <div class="tp-card tp-do">
+            <div class="tpc-head">
+              <span class="tpc-title">DO_TP CARD</span>
+              <span class="tpc-tag">CH-DO-01</span>
+            </div>
+            <div class="tpc-rows">
+              <div class="tpc-r"><span class="tr-l">Motor CW In</span><span class="tr-v ok">34.8 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Motor CW Out</span><span class="tr-v ok">42.2 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">LO Press</span><span class="tr-v ok">4.2 bar</span></div>
+              <div class="tpc-r"><span class="tr-l">Windings T</span><span class="tr-v warn">118 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Drive End Brg</span><span class="tr-v ok">62 °C</span></div>
+            </div>
+          </div>
+          <div class="tp-card tp-hfo">
+            <div class="tpc-head">
+              <span class="tpc-title">HFO_TP CARD</span>
+              <span class="tpc-tag">CH-TP-01</span>
+            </div>
+            <div class="tpc-rows">
+              <div class="tpc-r"><span class="tr-l">Stage-1 Out</span><span class="tr-v ok">128.4 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Stage-2 Out</span><span class="tr-v ok">142.6 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">After Cooler</span><span class="tr-v ok">46.2 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Separator</span><span class="tr-v ok">68.8 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Oil Cooler Out</span><span class="tr-v ok">52.4 °C</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-motor">
+          <div class="mot-cell"><span class="ml">Motor Current</span><span class="mv ok">88.4 A</span></div>
+          <div class="mot-cell"><span class="ml">Run Hours</span><span class="mv" style="color:var(--text)">8472 h</span></div>
+          <div class="mot-cell"><span class="ml">Load Cycle</span><span class="mv ok">74 %</span></div>
+        </div>
+
+        <div class="lp-footer">
+          <span>AC-001 · Star-Delta 75 kW</span>
+          <span>◈ Start cnt: 1284 · Last SV: 10h 24m</span>
+        </div>
+      </div>
+
+      <!-- ================= COMP 2 -->
+      <div class="large-panel comp2">
+        <div class="lp-head">
+          <div>
+            <div class="lph-id">COMP2</div>
+            <div style="font-size:9px; color:var(--text-dim); margin-top:3px; letter-spacing:.4px;">MAIN AIR COMPRESSOR #2</div>
+            <div style="font-size:8px; color:var(--text-dim); margin-top:2px; font-family:'Consolas', monospace;">2-stage · piston · 420 m³/h</div>
+          </div>
+          <div class="lph-sub">
+            <div class="press-top">40.0<span class="unit">bar</span></div>
+            <div class="press-label">◆ DISCHARGE P</div>
+          </div>
+        </div>
+
+        <div class="lp-banner bn-stby">◷ STANDBY · AUTO READY</div>
+
+        <div class="lp-modes">
+          <div class="md on-follower">Follower</div>
+          <div class="md on-auto">Auto</div>
+          <div class="md">Running</div>
+          <div class="md on-stopped">Stopped</div>
+          <div class="md">Undefined</div>
+        </div>
+
+        <div class="lp-limits">
+          <div style="grid-column:span 2; font-size:9px; text-transform:uppercase; letter-spacing:.8px; color:var(--text-dim); text-align:center; padding-bottom:4px; border-bottom:1px dashed var(--border);">START / STOP LIMITS — M &amp; F</div>
+          <div class="lim">
+            <div class="lm-l"><span>stplim (Stop)</span><span>↓</span></div>
+            <div class="lm-v"><span class="M">M: 32.0</span> / <span class="F">F: 30.0</span> <span class="unit">bar</span></div>
+          </div>
+          <div class="lim">
+            <div class="lm-l"><span>strlim (Start)</span><span>↑</span></div>
+            <div class="lm-v"><span class="M">M: 35.5</span> / <span class="F">F: 34.5</span> <span class="unit">bar</span></div>
+          </div>
+        </div>
+
+        <div class="lp-tp-cards">
+          <div class="tp-card tp-do">
+            <div class="tpc-head">
+              <span class="tpc-title">DO_TP CARD</span>
+              <span class="tpc-tag">CH-DO-02</span>
+            </div>
+            <div class="tpc-rows">
+              <div class="tpc-r"><span class="tr-l">Motor CW In</span><span class="tr-v" style="color:var(--text-dim)">24.8 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Motor CW Out</span><span class="tr-v" style="color:var(--text-dim)">25.1 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">LO Press</span><span class="tr-v" style="color:var(--text-dim)">0.4 bar</span></div>
+              <div class="tpc-r"><span class="tr-l">Windings T</span><span class="tr-v" style="color:var(--text-dim)">26.0 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Drive End Brg</span><span class="tr-v" style="color:var(--text-dim)">24.8 °C</span></div>
+            </div>
+          </div>
+          <div class="tp-card tp-hfo">
+            <div class="tpc-head">
+              <span class="tpc-title">HFO_TP CARD</span>
+              <span class="tpc-tag">CH-TP-02</span>
+            </div>
+            <div class="tpc-rows">
+              <div class="tpc-r"><span class="tr-l">Stage-1 Out</span><span class="tr-v" style="color:var(--text-dim)">24.0 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Stage-2 Out</span><span class="tr-v" style="color:var(--text-dim)">24.4 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">After Cooler</span><span class="tr-v" style="color:var(--text-dim)">24.2 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Separator</span><span class="tr-v" style="color:var(--text-dim)">25.8 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Oil Cooler Out</span><span class="tr-v" style="color:var(--text-dim)">24.6 °C</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-motor">
+          <div class="mot-cell"><span class="ml">Motor Current</span><span class="mv" style="color:var(--text-dim)">0.0 A</span></div>
+          <div class="mot-cell"><span class="ml">Run Hours</span><span class="mv" style="color:var(--text)">6218 h</span></div>
+          <div class="mot-cell"><span class="ml">Load Cycle</span><span class="mv" style="color:var(--blue)">STBY</span></div>
+        </div>
+
+        <div class="lp-footer">
+          <span>AC-002 · Follower priority 75 kW</span>
+          <span>◈ Start cnt: 0912 · Last SV: 03d 08h</span>
+        </div>
+      </div>
+
+      <!-- ================= TUC -->
+      <div class="large-panel tuc">
+        <div class="lp-head">
+          <div>
+            <div class="lph-id">TUC</div>
+            <div style="font-size:9px; color:var(--text-dim); margin-top:3px; letter-spacing:.4px;">TURBO UV-C COMPRESSOR</div>
+            <div style="font-size:8px; color:var(--text-dim); margin-top:2px; font-family:'Consolas', monospace;">Turbo · 180 m³/h · 40 bar</div>
+          </div>
+          <div class="lph-sub">
+            <div class="press-top">40.0<span class="unit">bar</span></div>
+            <div class="press-label">◆ DISCHARGE P</div>
+          </div>
+        </div>
+
+        <div class="lp-banner bn-fault">⚠ FAULT · Undefined state · RESET REQUIRED</div>
+
+        <div class="lp-modes">
+          <div class="md">Follower</div>
+          <div class="md on-auto">Auto</div>
+          <div class="md">Running</div>
+          <div class="md on-stopped">Stopped</div>
+          <div class="md on-undefined">Undefined</div>
+        </div>
+
+        <div class="lp-limits">
+          <div style="grid-column:span 2; font-size:9px; text-transform:uppercase; letter-spacing:.8px; color:var(--text-dim); text-align:center; padding-bottom:4px; border-bottom:1px dashed var(--border);">START / STOP LIMITS — M &amp; F</div>
+          <div class="lim">
+            <div class="lm-l"><span>stplim (Stop)</span><span>↓</span></div>
+            <div class="lm-v"><span class="M">M: 33.0</span> / <span class="F">F: ---.--</span> <span class="unit">bar</span></div>
+          </div>
+          <div class="lim">
+            <div class="lm-l"><span>strlim (Start)</span><span>↑</span></div>
+            <div class="lm-v"><span class="M">M: 36.0</span> / <span class="F">F: ---.--</span> <span class="unit">bar</span></div>
+          </div>
+        </div>
+
+        <div class="lp-tp-cards">
+          <div class="tp-card tp-do">
+            <div class="tpc-head">
+              <span class="tpc-title">DO_TP CARD</span>
+              <span class="tpc-tag">CH-DO-TU</span>
+            </div>
+            <div class="tpc-rows">
+              <div class="tpc-r"><span class="tr-l">Turbine CW In</span><span class="tr-v ok">28.4 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Gear Oil Temp</span><span class="tr-v ok">54.2 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Gear LO Press</span><span class="tr-v alarm">1.8 bar</span></div>
+              <div class="tpc-r"><span class="tr-l">Stator Winding</span><span class="tr-v alarm">168 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Thrust Brg</span><span class="tr-v warn">82.6 °C</span></div>
+            </div>
+          </div>
+          <div class="tp-card tp-hfo">
+            <div class="tpc-head">
+              <span class="tpc-title">HFO_TP CARD</span>
+              <span class="tpc-tag">CH-TP-TU</span>
+            </div>
+            <div class="tpc-rows">
+              <div class="tpc-r"><span class="tr-l">1st Stage Out</span><span class="tr-v warn">196.0 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">2nd Stage Out</span><span class="tr-v alarm">224.8 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Intercooler Out</span><span class="tr-v ok">48.2 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Aftercooler Out</span><span class="tr-v warn">62.4 °C</span></div>
+              <div class="tpc-r"><span class="tr-l">Oil Separator T</span><span class="tr-v alarm">112.6 °C</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-motor">
+          <div class="mot-cell"><span class="ml">Motor Current</span><span class="mv alarm">312.8 A</span></div>
+          <div class="mot-cell"><span class="ml">Run Hours</span><span class="mv" style="color:var(--text)">312.9 h</span></div>
+          <div class="mot-cell"><span class="ml">Load Cycle</span><span class="mv alarm">TRIP</span></div>
+        </div>
+
+        <div class="lp-footer">
+          <span>AC-00TUC · Variable freq · VFD 132 kW</span>
+          <span>⚠ E-STOP latched · VFD code: E0126 · trip</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+AMS.onState(() => {});
+</script>
+</body>
+</html>

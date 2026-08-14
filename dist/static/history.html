@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alarm History – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="compact history-page main-hub-page" style="overflow-y: auto !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a><a href="index.html" class="nav-link">Active Alarms</a><a href="history.html" class="nav-link active">Alarm History</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Alarm History</h1>
+      <span class="sub">Full alarm event log &mdash; filter by severity, status, or tag</span>
+    </div>
+    <div class="filters">
+      <select id="fPriority">
+        <option value="">All severities</option>
+        <option value="CRITICAL">High</option>
+        <option value="WARNING">Medium</option>
+        <option value="STATUS">Low</option>
+      </select>
+      <select id="fStatus">
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="acked">Acknowledged</option>
+        <option value="cleared">Cleared</option>
+      </select>
+      <input id="fSearch" type="text" placeholder="Search tag or description...">
+    </div>
+    <div class="history-table-wrap">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Time</th><th>Tag</th><th>Description</th><th>Type</th><th>Severity</th><th>Value</th><th>Status</th><th>Ack Time</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    </div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+let allEvents = [];
+
+function statusOf(e) {
+  if (e.cleared_ts) return "cleared";
+  if (e.ack_ts) return "acked";
+  return "active";
+}
+
+function fmtTime(ts) {
+  return ts ? new Date(ts).toLocaleString("en-GB") : "--";
+}
+
+function applyFilters() {
+  const pri = document.getElementById("fPriority").value;
+  const status = document.getElementById("fStatus").value;
+  const search = document.getElementById("fSearch").value.toLowerCase();
+
+  const filtered = allEvents.filter(e => {
+    if (pri && e.priority !== pri) return false;
+    if (status && statusOf(e) !== status) return false;
+    if (search && !(e.tag.toLowerCase().includes(search) || (e.description || "").toLowerCase().includes(search))) return false;
+    return true;
+  });
+
+  const body = document.getElementById("historyBody");
+  if (filtered.length === 0) {
+    body.innerHTML = `<tr><td colspan="8" class="empty-note">No matching events</td></tr>`;
+    return;
+  }
+  body.innerHTML = filtered.map(e => `
+    <tr>
+      <td>${fmtTime(e.active_ts)}</td>
+      <td>${e.tag}</td>
+      <td>${e.description || ""}</td>
+      <td>${e.alarm_type || ""}</td>
+      <td><span class="sev-chip ${AMS.sevClass(e.priority)}">${AMS.sevLabel(e.priority)}</span></td>
+      <td>${e.value ?? ""}</td>
+      <td class="badge-status">${statusOf(e).toUpperCase()}</td>
+      <td>${fmtTime(e.ack_ts)}</td>
+    </tr>
+  `).join("");
+}
+
+async function loadHistory() {
+  const res = await fetch("/api/history?limit=500");
+  allEvents = await res.json();
+  applyFilters();
+}
+
+document.getElementById("fPriority").addEventListener("change", applyFilters);
+document.getElementById("fStatus").addEventListener("change", applyFilters);
+document.getElementById("fSearch").addEventListener("input", applyFilters);
+
+AMS.init();
+loadHistory();
+setInterval(loadHistory, 5000);
+
+</script>
+</body>
+</html>

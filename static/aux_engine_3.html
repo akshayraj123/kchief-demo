@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aux Engine DG3 — AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ae-layout {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+/* SECTION 1: TOP STRIP */
+.top-strip {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.ts-left { display: flex; align-items: center; gap: 10px; }
+.dg-badge {
+  font-weight: 900; font-size: 16px; letter-spacing: 1.2px;
+  padding: 6px 14px; border-radius: 6px; border: 1.5px solid;
+  font-family: 'Consolas', monospace;
+}
+.dg-badge.dg1 { background: rgba(46,204,113,.12); color: var(--green); border-color: var(--green); }
+.dg-badge.dg2 { background: rgba(63,167,255,.12); color: var(--blue); border-color: var(--blue); }
+.dg-badge.dg3 { background: rgba(231,76,60,.12); color: var(--red); border-color: var(--red); }
+
+.priority-chip {
+  display: inline-block; padding: 3px 10px; border-radius: 10px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .8px;
+  border: 1px solid;
+}
+.priority-chip.p1 { background: rgba(231,76,60,.18); color: var(--red); border-color: var(--red); }
+.priority-chip.p2 { background: rgba(245,179,1,.18); color: var(--amber); border-color: var(--amber); }
+.priority-chip.p3 { background: rgba(63,167,255,.18); color: var(--blue); border-color: var(--blue); }
+.priority-chip.pnone { background: rgba(126,147,176,.15); color: var(--text-dim); border-color: var(--border); }
+
+.mode-pill {
+  display: inline-block; padding: 4px 12px; border-radius: 3px;
+  font-size: 10px; font-weight: 800; letter-spacing: .6px;
+}
+
+.ts-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+.ts-kpi {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 6px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.ts-kpi .tk-l {
+  font-size: 7.5px; letter-spacing: .5px; text-transform: uppercase;
+  color: var(--text-dim); line-height: 1.1;
+}
+.ts-kpi .tk-v {
+  font-family: 'Consolas', monospace; font-weight: 800; font-size: 14px;
+  line-height: 1.1; display: flex; align-items: baseline;
+}
+.ts-kpi .tk-u {
+  font-size: 8.5px; color: var(--text-dim); font-weight: 600; margin-left: 2px;
+}
+.ts-kpi.green .tk-v { color: var(--green); }
+.ts-kpi.blue .tk-v { color: var(--blue); }
+.ts-kpi.amber .tk-v { color: var(--amber); }
+.ts-kpi.red .tk-v { color: var(--red); }
+.ts-kpi.dim .tk-v { color: var(--text-dim); }
+
+/* SECTION 2: PAGE TITLE (handled by .page-title global) */
+
+/* SECTION 3: SVG MIMIC + SECTION 4: 2x2 SIDE PANELS */
+.mimic-panels-wrap {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.mimic-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex; flex-direction: column; min-height: 0;
+  gap: 8px;
+}
+.card-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 5px; border-bottom: 1px dashed var(--border);
+}
+.card-head h2 {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .8px;
+  color: var(--text-dim); margin: 0;
+}
+.card-head h2.green { color: var(--green); }
+.card-head h2.blue { color: var(--blue); }
+.card-head h2.red { color: var(--red); }
+.mimic-svg-area {
+  flex: 1 1 auto; min-height: 0; background: var(--panel-2);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px;
+  overflow: hidden;
+}
+.mimic-svg-area svg { width: 100%; height: 100%; display: block; }
+
+.panels-2x2 {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+.sp-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 5px;
+  min-height: 0; overflow: hidden;
+}
+.sp-panel.a { border-color: rgba(46,204,113,.35); }
+.sp-panel.b { border-color: rgba(245,179,1,.35); }
+.sp-panel.c { border-color: rgba(63,167,255,.35); }
+.sp-panel.d { border-color: rgba(231,76,60,.35); }
+
+.sp-title {
+  font-size: 9.5px; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--text-dim); font-weight: 800;
+  padding-bottom: 4px; border-bottom: 1px dashed var(--border);
+}
+.sp-panel.a .sp-title { color: var(--green); }
+.sp-panel.b .sp-title { color: var(--amber); }
+.sp-panel.c .sp-title { color: var(--blue); }
+.sp-panel.d .sp-title { color: var(--red); }
+
+.sp-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 2px 4px;
+  font-size: 10px;
+  background: var(--panel-2);
+  border-radius: 3px;
+}
+.sp-row .sp-l { color: var(--text-dim); text-transform: uppercase; letter-spacing: .2px; font-size: 9px; }
+.sp-row .sp-v {
+  font-family: 'Consolas', monospace; font-weight: 700; font-size: 10.5px;
+}
+.sp-row .sp-v.ok { color: var(--green); }
+.sp-row .sp-v.warn { color: var(--amber); }
+.sp-row .sp-v.bad { color: var(--red); }
+.sp-row .sp-v.dim { color: var(--text-dim); }
+
+.sp-panel .sp-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 3px;
+  padding-right: 3px;
+}
+
+/* SECTION 5: EVENT LOG */
+.event-log-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 6px;
+  flex: 0 0 auto;
+}
+.el-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 5px; border-bottom: 1px dashed var(--border);
+}
+.el-head h2 {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .8px;
+  color: var(--blue); margin: 0;
+}
+.el-body {
+  background: #050a14; border: 1px solid var(--border); border-radius: 4px;
+  padding: 5px 8px; font-family: 'Consolas', monospace;
+  font-size: 9.5px; line-height: 1.55; color: var(--text-dim);
+  max-height: 170px; overflow-y: auto;
+}
+.el-body .el-time { color: var(--text-dim); opacity: .75; }
+.el-body .el-ok { color: var(--green); }
+.el-body .el-warn { color: var(--amber); }
+.el-body .el-info { color: var(--blue); }
+.el-body .el-bad { color: var(--red); }
+
+/* SECTION 6: TRIP REGISTER */
+.trip-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 6px;
+  flex: 0 0 auto;
+}
+.tr-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 5px; border-bottom: 1px dashed var(--border);
+}
+.tr-head h2 {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .8px;
+  color: var(--red); margin: 0;
+}
+.tr-summary {
+  font-family: 'Consolas', monospace; font-size: 10px;
+  padding: 2px 8px; border-radius: 3px;
+}
+.tr-summary.ok { background: rgba(46,204,113,.12); color: var(--green); border: 1px solid rgba(46,204,113,.3); }
+.tr-summary.alarm { background: rgba(231,76,60,.12); color: var(--red); border: 1px solid rgba(231,76,60,.4); }
+
+.trip-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 10px;
+}
+.trip-table thead th {
+  text-align: left; background: var(--panel-2);
+  color: var(--text-dim); padding: 4px 7px;
+  font-size: 9px; text-transform: uppercase; letter-spacing: .4px;
+  border-bottom: 1px solid var(--border);
+}
+.trip-table td {
+  padding: 3px 7px; border-top: 1px solid rgba(126,147,176,.1);
+  font-family: 'Consolas', monospace;
+}
+.trip-table tr:hover td { background: rgba(255,255,255,.015); }
+.trip-code { color: var(--blue); font-weight: 700; font-size: 9.5px; }
+.trip-name { color: var(--text); }
+.trip-setpt { color: var(--text-dim); font-size: 9.5px; }
+.trip-status {
+  font-weight: 800; padding: 1px 6px; border-radius: 2px;
+  font-size: 9px; text-align: center;
+}
+.trip-status.norm { background: rgba(46,204,113,.15); color: var(--green); }
+.trip-status.alarm { background: rgba(231,76,60,.18); color: var(--red); animation: pulse 1s infinite; }
+.trip-status.warn { background: rgba(245,179,1,.15); color: var(--amber); }
+.trip-latch { color: var(--text-dim); font-size: 9.5px; }
+.trip-latch.on { color: var(--red); }
+</style>
+</head>
+<body class="compact full main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+
+    <!-- SECTION 1: TOP STRIP -->
+    <div class="top-strip">
+      <div class="ts-left">
+        <span class="dg-badge dg3">DG3 · AE3</span>
+        <span class="priority-chip pnone">PRIORITY DISABLED</span>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span class="mode-pill pill-red">● NOT READY</span>
+        <span class="pill pill-red" style="font-size:9.5px; animation:pulse 1s infinite;">TRIP LATCHED</span>
+        <span class="pill pill-grey" style="font-size:9.5px;">MODE LOCAL</span>
+      </div>
+      <div class="ts-kpi-row">
+        <div class="ts-kpi dim">
+          <div class="tk-l">Power kW</div>
+          <div class="tk-v">111<span class="tk-u">kW</span></div>
+        </div>
+        <div class="ts-kpi dim">
+          <div class="tk-l">Load %</div>
+          <div class="tk-v">9.2<span class="tk-u">%</span></div>
+        </div>
+        <div class="ts-kpi amber">
+          <div class="tk-l">RPM</div>
+          <div class="tk-v">1742<span class="tk-u">rpm</span></div>
+        </div>
+        <div class="ts-kpi red">
+          <div class="tk-l">Frequency</div>
+          <div class="tk-v">58.1<span class="tk-u">Hz</span></div>
+        </div>
+        <div class="ts-kpi dim">
+          <div class="tk-l">Voltage</div>
+          <div class="tk-v">442<span class="tk-u">V</span></div>
+        </div>
+        <div class="ts-kpi dim">
+          <div class="tk-l">Current</div>
+          <div class="tk-v">158<span class="tk-u">A</span></div>
+        </div>
+        <div class="ts-kpi red">
+          <div class="tk-l">Start Air</div>
+          <div class="tk-v">18.4<span class="tk-u">bar</span></div>
+        </div>
+        <div class="ts-kpi amber">
+          <div class="tk-l">LO Press</div>
+          <div class="tk-v">2.10<span class="tk-u">bar</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: PAGE TITLE -->
+    <div class="page-title">
+      <h1>Auxiliary Engine DG3 — 1200 kW Diesel Generator Set</h1>
+      <span class="sub">No Priority · OFF BUS · OVERSPEED TRIP · 4-stroke V16 · 1800 rpm · 60 Hz · RESET REQUIRED</span>
+    </div>
+
+    <!-- SECTION 3 + 4: SVG MIMIC + 2x2 SIDE PANELS -->
+    <div class="mimic-panels-wrap">
+
+      <div class="mimic-card">
+        <div class="card-head">
+          <h2 class="red">§3 Engine Mimic Schematic — DG3</h2>
+          <span class="pill pill-red" style="font-size:9px; animation:pulse 1s infinite;">● TRIP · ACB OPEN</span>
+        </div>
+        <div class="mimic-svg-area">
+          <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="metal1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3a4b66"/>
+                <stop offset="100%" stop-color="#1e2b40"/>
+              </linearGradient>
+            </defs>
+            <text x="450" y="22" text-anchor="middle" fill="#e74c3c" font-size="12" font-family="Consolas, monospace" font-weight="800">DIESEL GENERATOR DG3 — NOT READY · OVERSPEED TRIP LATCHED · ACB OPEN OFF BUS</text>
+
+            <line x1="40" y1="120" x2="120" y2="120" stroke="#3fa7ff" stroke-width="4" opacity=".35"/>
+            <text x="38" y="148" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">AIR IN TA78</text>
+
+            <circle cx="160" cy="160" r="46" fill="url(#metal1)" stroke="#e74c3c" stroke-width="2" opacity=".6"/>
+            <circle cx="160" cy="160" r="18" fill="#0e1622" stroke="#e74c3c" stroke-width="1.5" opacity=".5"/>
+            <g stroke="#e74c3c" stroke-width="1.5" opacity=".5">
+              <line x1="160" y1="114" x2="160" y2="128"/>
+              <line x1="160" y1="192" x2="160" y2="206"/>
+              <line x1="114" y1="160" x2="128" y2="160"/>
+              <line x1="192" y1="160" x2="206" y2="160"/>
+            </g>
+            <text x="160" y="230" text-anchor="middle" fill="#d7e2f0" font-size="10" font-weight="700">TURBO</text>
+            <text x="160" y="244" text-anchor="middle" fill="#e74c3c" font-size="9" font-family="Consolas, monospace">SPIN DOWN · 48,200 rpm · 1.41 bar</text>
+
+            <line x1="206" y1="160" x2="260" y2="160" stroke="#f5b301" stroke-width="3" opacity=".25"/>
+
+            <rect x="260" y="70" width="380" height="180" rx="10" fill="url(#metal1)" stroke="#e74c3c" stroke-width="2"/>
+            <text x="450" y="96" text-anchor="middle" fill="#e74c3c" font-size="10" letter-spacing="1px">ENGINE BLOCK — 8 CYLINDER · V16 · COASTING</text>
+
+            <g fill="#2a3d55" stroke="#e74c3c" stroke-width="1.2" opacity=".55">
+              <rect x="280" y="110" width="50" height="62" rx="4"/>
+              <rect x="340" y="110" width="50" height="62" rx="4"/>
+              <rect x="400" y="110" width="50" height="62" rx="4"/>
+              <rect x="460" y="110" width="50" height="62" rx="4"/>
+              <rect x="520" y="110" width="50" height="62" rx="4"/>
+              <rect x="580" y="110" width="50" height="62" rx="4"/>
+            </g>
+            <g text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#e74c3c" opacity=".7">
+              <text x="305" y="146">C1</text><text x="365" y="146">C2</text><text x="425" y="146">C3</text>
+              <text x="485" y="146">C4</text><text x="545" y="146">C5</text><text x="605" y="146">C6</text>
+            </g>
+            <g text-anchor="middle" font-size="8" font-family="Consolas, monospace" fill="#e74c3c" opacity=".6">
+              <text x="305" y="160">382°C</text><text x="365" y="160">394°C</text><text x="425" y="160">410°C</text>
+              <text x="485" y="160">402°C</text><text x="545" y="160">396°C</text><text x="605" y="160">388°C</text>
+            </g>
+
+            <rect x="270" y="190" width="360" height="36" rx="4" fill="#1b2637" stroke="#e74c3c" stroke-width="1.2" opacity=".55"/>
+            <text x="450" y="214" text-anchor="middle" fill="#e74c3c" font-size="10" font-family="Consolas, monospace">LO SUMP 66% • TEMP 62.1°C • PRESS 2.10 bar ⚠ LOW</text>
+
+            <rect x="290" y="246" width="320" height="14" rx="3" fill="#0e1622" stroke="#e74c3c" opacity=".4"/>
+
+            <line x1="120" y1="60" x2="120" y2="120" stroke="#3fa7ff" stroke-width="4" opacity=".25"/>
+            <rect x="102" y="50" width="40" height="14" rx="3" fill="#2a5578" stroke="#4a86ac" opacity=".4"/>
+            <text x="122" y="42" text-anchor="middle" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">CHARGE AIR COOLER</text>
+            <text x="122" y="72" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".6">OUT 36.4°C</text>
+
+            <rect x="120" y="160" width="40" height="30" rx="3" fill="#2a5578" stroke="#4a86ac" opacity=".3"/>
+            <text x="140" y="180" text-anchor="middle" fill="#fff" font-size="8" font-family="Consolas, monospace" opacity=".4">AIR</text>
+
+            <rect x="640" y="110" width="10" height="100" fill="#5a3a2a" stroke="#7a5540" rx="3" opacity=".5"/>
+            <line x1="650" y1="120" x2="710" y2="120" stroke="#5a3a2a" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+            <line x1="710" y1="120" x2="710" y2="70" stroke="#e74c3c" stroke-width="3" opacity=".35"/>
+            <text x="740" y="58" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">EXHAUST</text>
+            <text x="740" y="72" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".6">396°C • 1.2 bar</text>
+
+            <line x1="60" y1="300" x2="260" y2="300" stroke="#555" stroke-width="4" opacity=".4"/>
+            <text x="62" y="288" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">HFO SERVICE TK</text>
+            <text x="62" y="320" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".5">FLOW STOPPED · FUEL OFF</text>
+
+            <rect x="230" y="284" width="44" height="32" rx="4" fill="#2a3d55" stroke="#e74c3c" stroke-width="1.5" opacity=".35"/>
+            <text x="252" y="304" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" opacity=".4">PUMP</text>
+            <circle cx="252" cy="300" r="8" fill="none" stroke="#7e93b0" stroke-width="1.2" stroke-dasharray="3,2" opacity=".3"/>
+
+            <rect x="340" y="284" width="80" height="40" rx="4" fill="#2a3d55" stroke="#e74c3c" stroke-width="1.5" opacity=".35"/>
+            <text x="380" y="300" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" opacity=".4">FUEL FILTER</text>
+            <text x="380" y="314" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".5">ΔP —</text>
+            <line x1="274" y1="300" x2="340" y2="300" stroke="#555" stroke-width="3" opacity=".25"/>
+
+            <rect x="460" y="284" width="80" height="40" rx="4" fill="#2a3d55" stroke="#e74c3c" stroke-width="1.5" opacity=".35"/>
+            <text x="500" y="300" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" opacity=".4">SEPARATOR</text>
+            <text x="500" y="314" text-anchor="middle" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".5">BY-PASS</text>
+            <line x1="420" y1="300" x2="460" y2="300" stroke="#555" stroke-width="3" opacity=".25"/>
+
+            <line x1="540" y1="300" x2="640" y2="300" stroke="#555" stroke-width="3" opacity=".2"/>
+            <line x1="640" y1="300" x2="640" y2="210" stroke="#555" stroke-width="3" opacity=".2"/>
+            <text x="670" y="300" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".4">INJ CLOSED</text>
+
+            <circle cx="780" cy="220" r="62" fill="url(#metal1)" stroke="#e74c3c" stroke-width="2.5" opacity=".6"/>
+            <text x="780" y="212" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">GEN</text>
+            <text x="780" y="230" text-anchor="middle" fill="#e74c3c" font-size="10" font-family="Consolas, monospace">442V • 58.1Hz ⚠</text>
+            <circle cx="780" cy="220" r="22" fill="#0e1622" stroke="#e74c3c" stroke-width="1.5" opacity=".4"/>
+            <line x1="640" y1="160" x2="718" y2="200" stroke="#e74c3c" stroke-width="6" opacity=".55"/>
+            <circle cx="690" cy="182" r="6" fill="#e74c3c" opacity=".25"/>
+
+            <line x1="780" y1="282" x2="780" y2="380" stroke="#7e93b0" stroke-width="5" stroke-dasharray="4,6" opacity=".5"/>
+            <rect x="754" y="380" width="52" height="40" rx="4" fill="#17253a" stroke="#e74c3c" stroke-width="1.5"/>
+            <text x="780" y="398" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">ACB</text>
+            <text x="780" y="412" text-anchor="middle" fill="#e74c3c" font-size="8" font-family="Consolas, monospace">OPEN / TRIP</text>
+            <line x1="780" y1="420" x2="780" y2="470" stroke="#7e93b0" stroke-width="5" stroke-dasharray="4,6" opacity=".3"/>
+            <line x1="780" y1="470" x2="860" y2="470" stroke="#7e93b0" stroke-width="5" opacity=".25"/>
+            <polygon points="854,462 870,470 854,478" fill="#7e93b0" opacity=".25"/>
+            <text x="862" y="492" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">MSB BUS ISOLATED</text>
+            <text x="862" y="506" fill="#e74c3c" font-size="8" font-family="Consolas, monospace">NOT SYNCED · 0 kW EXPORT</text>
+
+            <line x1="60" y1="400" x2="260" y2="400" stroke="#3fa7ff" stroke-width="4" opacity=".25"/>
+            <text x="62" y="388" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">LT FW IN 48.2°C</text>
+            <rect x="280" y="384" width="100" height="32" rx="4" fill="#2a5578" stroke="#4a86ac" stroke-width="1.5" opacity=".3"/>
+            <text x="330" y="404" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" opacity=".4">JW PUMP</text>
+            <line x1="380" y1="400" x2="640" y2="400" stroke="#3fa7ff" stroke-width="3" opacity=".2"/>
+            <line x1="640" y1="400" x2="640" y2="250" stroke="#3fa7ff" stroke-width="3" opacity=".2"/>
+            <text x="650" y="412" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".5">FLOW LOW 110 l/min</text>
+
+            <line x1="640" y1="460" x2="380" y2="460" stroke="#e74c3c" stroke-width="3" opacity=".25"/>
+            <rect x="280" y="444" width="100" height="32" rx="4" fill="#5a3a2a" stroke="#7a5540" stroke-width="1.5" opacity=".3"/>
+            <text x="330" y="464" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" opacity=".4">JW COOLER</text>
+            <line x1="280" y1="460" x2="60" y2="460" stroke="#e74c3c" stroke-width="4" opacity=".2"/>
+            <text x="62" y="482" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">LT FW OUT</text>
+            <text x="62" y="496" fill="#7e93b0" font-size="8" font-family="Consolas, monospace" opacity=".5">RETURN 66.8°C</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="panels-2x2">
+
+        <div class="sp-panel a">
+          <div class="sp-title">◈ PANEL A · Generator Output</div>
+          <div class="sp-scroll">
+            <div class="sp-row"><span class="sp-l">kW Real</span><span class="sp-v dim">111 kW</span></div>
+            <div class="sp-row"><span class="sp-l">Frequency</span><span class="sp-v bad">58.1 Hz</span></div>
+            <div class="sp-row"><span class="sp-l">Voltage L-L</span><span class="sp-v dim">442 V</span></div>
+            <div class="sp-row"><span class="sp-l">Current Avg</span><span class="sp-v dim">158 A</span></div>
+            <div class="sp-row"><span class="sp-l">Power Factor</span><span class="sp-v dim">0.72</span></div>
+            <div class="sp-row"><span class="sp-l">kVA Apparent</span><span class="sp-v dim">154 kVA</span></div>
+            <div class="sp-row"><span class="sp-l">kVAr Reactive</span><span class="sp-v dim">108 kVAr</span></div>
+            <div class="sp-row"><span class="sp-l">Phase L1</span><span class="sp-v dim">156 A</span></div>
+            <div class="sp-row"><span class="sp-l">Phase L2</span><span class="sp-v dim">162 A</span></div>
+            <div class="sp-row"><span class="sp-l">Phase L3</span><span class="sp-v dim">154 A</span></div>
+            <div class="sp-row"><span class="sp-l">kWh Today</span><span class="sp-v dim">2,104 kWh</span></div>
+            <div class="sp-row"><span class="sp-l">kWh Total</span><span class="sp-v">844,208 kWh</span></div>
+          </div>
+        </div>
+
+        <div class="sp-panel b">
+          <div class="sp-title">◈ PANEL B · Temperatures</div>
+          <div class="sp-scroll">
+            <div class="sp-row"><span class="sp-l">CW Inlet (LT)</span><span class="sp-v ok">48.2 °C</span></div>
+            <div class="sp-row"><span class="sp-l">CW Outlet (JT)</span><span class="sp-v warn">66.8 °C</span></div>
+            <div class="sp-row"><span class="sp-l">LO Inlet</span><span class="sp-v ok">48.6 °C</span></div>
+            <div class="sp-row"><span class="sp-l">LO Outlet</span><span class="sp-v warn">62.1 °C</span></div>
+            <div class="sp-row"><span class="sp-l">Fuel Oil Temp</span><span class="sp-v dim">56.4 °C</span></div>
+            <div class="sp-row"><span class="sp-l">Charge Air Out</span><span class="sp-v dim">36.4 °C</span></div>
+            <div class="sp-row"><span class="sp-l">EGT Cyl 1</span><span class="sp-v dim">382 °C</span></div>
+            <div class="sp-row"><span class="sp-l">EGT Cyl 2</span><span class="sp-v dim">394 °C</span></div>
+            <div class="sp-row"><span class="sp-l">EGT Cyl 3</span><span class="sp-v warn">410 °C</span></div>
+            <div class="sp-row"><span class="sp-l">EGT Cyl 4</span><span class="sp-v dim">402 °C</span></div>
+            <div class="sp-row"><span class="sp-l">EGT Cyl 5</span><span class="sp-v dim">396 °C</span></div>
+            <div class="sp-row"><span class="sp-l">EGT Cyl 6</span><span class="sp-v dim">388 °C</span></div>
+            <div class="sp-row"><span class="sp-l">EGT ΔT Max-Min</span><span class="sp-v warn">28 K</span></div>
+          </div>
+        </div>
+
+        <div class="sp-panel c">
+          <div class="sp-title">◈ PANEL C · Pressures &amp; Speeds</div>
+          <div class="sp-scroll">
+            <div class="sp-row"><span class="sp-l">Engine RPM</span><span class="sp-v warn">1742 rpm</span></div>
+            <div class="sp-row"><span class="sp-l">LO Pressure</span><span class="sp-v warn">2.10 bar</span></div>
+            <div class="sp-row"><span class="sp-l">Fuel Oil Press</span><span class="sp-v bad">3.80 bar</span></div>
+            <div class="sp-row"><span class="sp-l">Fuel Rail Press</span><span class="sp-v dim">420 bar</span></div>
+            <div class="sp-row"><span class="sp-l">TC RPM</span><span class="sp-v dim">48,200 rpm</span></div>
+            <div class="sp-row"><span class="sp-l">Scavenge Air</span><span class="sp-v dim">1.14 bar</span></div>
+            <div class="sp-row"><span class="sp-l">Charge Air Press</span><span class="sp-v dim">1.18 bar</span></div>
+            <div class="sp-row"><span class="sp-l">CW Circuit Press</span><span class="sp-v dim">1.9 bar</span></div>
+            <div class="sp-row"><span class="sp-l">Crankcase Press</span><span class="sp-v ok">+1.8 mbar</span></div>
+            <div class="sp-row"><span class="sp-l">Injection Rack</span><span class="sp-v bad">0.0 %</span></div>
+            <div class="sp-row"><span class="sp-l">Start Air Press</span><span class="sp-v bad">18.4 bar</span></div>
+            <div class="sp-row"><span class="sp-l">TC Outlet Press</span><span class="sp-v dim">1.41 bar</span></div>
+          </div>
+        </div>
+
+        <div class="sp-panel d">
+          <div class="sp-title">◈ PANEL D · Status Interlocks</div>
+          <div class="sp-scroll">
+            <div class="sp-row"><span class="sp-l">Local / Remote</span><span class="sp-v bad">LOCAL</span></div>
+            <div class="sp-row"><span class="sp-l">ACB Breaker</span><span class="sp-v bad">OPEN</span></div>
+            <div class="sp-row"><span class="sp-l">Ready to Start</span><span class="sp-v bad">BLOCKED</span></div>
+            <div class="sp-row"><span class="sp-l">Trip Condition</span><span class="sp-v bad">OS + 81O</span></div>
+            <div class="sp-row"><span class="sp-l">Pre-Lube Pump</span><span class="sp-v bad">FAIL</span></div>
+            <div class="sp-row"><span class="sp-l">Turning Gear</span><span class="sp-v warn">ENGAGED</span></div>
+            <div class="sp-row"><span class="sp-l">Air Start Valve</span><span class="sp-v dim">OPEN</span></div>
+            <div class="sp-row"><span class="sp-l">Fuel Solenoid</span><span class="sp-v bad">OFF</span></div>
+            <div class="sp-row"><span class="sp-l">Running Hours</span><span class="sp-v">12,844.1 h</span></div>
+            <div class="sp-row"><span class="sp-l">Last Start Time</span><span class="sp-v bad">4h 12m · TRIP</span></div>
+            <div class="sp-row"><span class="sp-l">Sync Status</span><span class="sp-v bad">NOT SYNCED</span></div>
+            <div class="sp-row"><span class="sp-l">Load Share Mode</span><span class="sp-v dim">OFF BUS</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 5: EVENT LOG -->
+    <div class="event-log-card">
+      <div class="el-head">
+        <h2>§5 Event Log — DG3 (12-row scrolling)</h2>
+        <span class="pill pill-red" style="font-size:9px; animation:pulse 1s infinite;">● 2 TRIPS LATCHED</span>
+      </div>
+      <div class="el-body">
+<span class="el-time">08:48:22</span> <span class="el-bad">[TRP]</span> OVERSPEED mechanical trip latch · bolt dog engaged · 1868 rpm<br/>
+<span class="el-time">08:48:21</span> <span class="el-bad">[TRP]</span> 81O Over-Freq trip · 61.8 Hz · ACB open command sent<br/>
+<span class="el-time">08:48:20</span> <span class="el-warn">[ALM]</span> RPM rising rapidly · governor response lag +118 rpm/s<br/>
+<span class="el-time">08:48:18</span> <span class="el-warn">[WARN]</span> Fuel rack stuck high 98% · solenoid close failed<br/>
+<span class="el-time">08:48:04</span> <span class="el-ok">[OK]</span> ACB closed to MSB · Load ramp start 0 → 360 kW<br/>
+<span class="el-time">08:47:56</span> <span class="el-info">[SYN]</span> Synch relay 25 closed · ΔF +0.12Hz · ΔV +4V<br/>
+<span class="el-time">08:47:40</span> <span class="el-ok">[OK]</span> Speed stable 1800.8 rpm · V_nl 444V achieved<br/>
+<span class="el-time">08:47:22</span> <span class="el-info">[RUN]</span> Firing on all 8 cyl · ramp 900 → 1800 rpm<br/>
+<span class="el-time">08:47:10</span> <span class="el-info">[STR]</span> Start air valve open · 39.4 bar · pinion engage<br/>
+<span class="el-time">08:47:02</span> <span class="el-info">[CMD]</span> Manual local START · button press @ ERM panel<br/>
+<span class="el-time">08:46:44</span> <span class="el-bad">[ALM]</span> Pre-lube low pressure 1.6 bar · start permissive override<br/>
+<span class="el-time">08:44:12</span> <span class="el-warn">[WARN]</span> Start air receiver low 22.2 bar · compressor C3 lag<br/>
+<span class="el-time">08:30:02</span> <span class="el-info">[CMD]</span> Mode switch REMOTE → LOCAL · ECR panel<br/>
+      </div>
+    </div>
+
+    <!-- SECTION 6: PROTECTIVE TRIP REGISTER -->
+    <div class="trip-card">
+      <div class="tr-head">
+        <h2>§6 Protective Trip Register — DG3</h2>
+        <span class="tr-summary alarm">● 2 TRIPS LATCHED · RESET REQUIRED</span>
+      </div>
+      <table class="trip-table">
+        <thead>
+          <tr><th>Code</th><th>Trip Function</th><th>Set Point</th><th>Status</th><th>Latched</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="trip-code">50-1</span></td><td class="trip-name">Instant Overcurrent Gen</td><td class="trip-setpt">250% In · 0.05s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">51-2</span></td><td class="trip-name">Time Overcurrent Gen</td><td class="trip-setpt">125% In · 5s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">87</span></td><td class="trip-name">Differential Protection</td><td class="trip-setpt">20% pickup</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">32</span></td><td class="trip-name">Reverse Power</td><td class="trip-setpt">8% Pr · 2s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">27</span></td><td class="trip-name">Under Voltage</td><td class="trip-setpt">80% Un · 3s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">59</span></td><td class="trip-name">Over Voltage</td><td class="trip-setpt">115% Un · 2s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">81U</span></td><td class="trip-name">Under Frequency</td><td class="trip-setpt">57 Hz · 3s</td><td><span class="trip-status warn">58.1Hz LOW</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">81O</span></td><td class="trip-name">Over Frequency</td><td class="trip-setpt">63 Hz · 1s</td><td><span class="trip-status alarm">ALARM</span></td><td class="trip-latch on">LATCHED @61.8Hz</td></tr>
+          <tr><td><span class="trip-code">OS</span></td><td class="trip-name">Overspeed Mechanical</td><td class="trip-setpt">110% nN · 1980 rpm</td><td><span class="trip-status alarm">ALARM</span></td><td class="trip-latch on">LATCHED @1868rpm</td></tr>
+          <tr><td><span class="trip-code">LO-LL</span></td><td class="trip-name">LO Pressure Very Low</td><td class="trip-setpt">1.8 bar · 2s</td><td><span class="trip-status warn">2.1 BAR LOW</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">CW-HH</span></td><td class="trip-name">CW Temp High-High</td><td class="trip-setpt">92 °C · 3s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">EGT-Δ</span></td><td class="trip-name">Exhaust ΔT High</td><td class="trip-setpt">50 K · 5s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">CC-HI</span></td><td class="trip-name">Crankcase High</td><td class="trip-setpt">+10 mbar · 2s</td><td><span class="trip-status norm">NORMAL</span></td><td class="trip-latch">—</td></tr>
+          <tr><td><span class="trip-code">E-STOP</span></td><td class="trip-name">Emergency Stop Button</td><td class="trip-setpt">Manual · Local &amp; ERM</td><td><span class="trip-status warn">PRESSED-PART</span></td><td class="trip-latch">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- SECTION 7: ALARM SIDEBAR -->
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>§7 Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+AMS.onState((msg) => {
+  AMS.renderAlarmsSidebar(msg);
+});
+</script>
+</body>
+</html>

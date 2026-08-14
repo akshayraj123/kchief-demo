@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Water – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Fresh Water Tanks</h1>
+      <span class="sub">Potable &amp; distilled fresh water tank levels</span>
+    </div>
+    <div id="tankGrid" class="tank-grid"></div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+const GROUP = "freshwater";
+
+function groupTanks(mod) {
+  const tanks = {};
+  for (const p of mod.points) {
+    if (!p.tank_id) continue;
+    if (!tanks[p.tank_id]) tanks[p.tank_id] = { id: p.tank_id, name: p.tank_name, level: null };
+    if (p.role === "level") tanks[p.tank_id].level = p;
+  }
+  return Object.values(tanks);
+}
+
+function fillClass(cls) {
+  if (cls === "alarm-hh" || cls === "alarm-ll" || cls === "digital-alarm") return "crit";
+  if (cls === "alarm-h" || cls === "alarm-l") return "warn";
+  return "";
+}
+
+function render(msg) {
+  const grid = document.getElementById("tankGrid");
+  grid.innerHTML = "";
+  const mods = msg.io.modules.filter(m => m.group === GROUP);
+  for (const mod of mods) {
+    for (const tank of groupTanks(mod)) {
+      const level = tank.level;
+      const pct = level && level.value !== undefined ? level.value : 0;
+      const cls = level ? AMS.alarmClassFor(level.tag, msg.alarmsByTag) : "normal";
+      const fCls = fillClass(cls);
+
+      const widget = document.createElement("div");
+      widget.className = "tank-widget";
+      widget.innerHTML = `
+        <div class="tank-name">${tank.name}</div>
+        <div class="tank-shape">
+          <div class="tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+          <div class="tank-fill ${fCls}" style="height:${Math.max(0,Math.min(100,pct))}%">
+            <div class="waterline"></div>
+          </div>
+          <div class="tank-pct">${pct}%</div>
+        </div>
+        <div class="tank-tag">${level ? level.tag : ""}</div>
+      `;
+      grid.appendChild(widget);
+    }
+  }
+}
+
+AMS.init();
+AMS.onState(render);
+
+</script>
+</body>
+</html>

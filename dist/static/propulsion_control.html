@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propulsion Control – AVATEC KChief</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.bridge-wrap { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.bridge-panel {
+  background: var(--panel); border: 2px solid var(--border); border-radius: 10px;
+  padding: 14px;
+}
+.bridge-panel.bridge { border-color: var(--blue); box-shadow: inset 0 0 40px rgba(63,167,255,.05); }
+.bridge-panel.ecr { border-color: var(--amber); }
+.bridge-panel h2 { font-size: 12px; letter-spacing: .8px; text-transform: uppercase; margin: 0 0 10px; display:flex; justify-content:space-between; align-items:center; }
+.bridge-panel h2 .loc-pill {
+  font-size: 9px; padding: 2px 8px; border-radius: 3px; font-weight: 700; letter-spacing: .8px;
+}
+.loc-bridge { background: rgba(63,167,255,.18); color: var(--blue); border: 1px solid var(--blue); }
+.loc-ecr { background: rgba(245,179,1,.18); color: var(--amber); border: 1px solid var(--amber); }
+.loc-local { background: rgba(126,147,176,.15); color: var(--text-dim); border: 1px solid var(--border); }
+
+.top-row { display: grid; grid-template-columns: 1.1fr 1.4fr 1.1fr; gap: 10px; margin-bottom: 10px; }
+
+/* ===== TRANSFER PANEL ===== */
+.transfer-panel { display: flex; flex-direction: column; gap: 8px; }
+.transfer-stations {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 10px; background: var(--panel-2); border-radius: 6px;
+}
+.station-card {
+  padding: 8px 6px; border-radius: 5px; text-align: center;
+  background: var(--panel); border: 2px solid var(--border); cursor: pointer;
+  transition: all .15s ease;
+}
+.station-card:hover { border-color: var(--text-dim); }
+.station-card.active { border-color: var(--green); box-shadow: 0 0 0 1px rgba(46,204,113,.3), inset 0 0 18px rgba(46,204,113,.07); }
+.station-card .led { width: 10px; height: 10px; border-radius: 50%; background: var(--text-dim); margin: 0 auto 5px; }
+.station-card.active .led { background: var(--green); box-shadow: 0 0 8px var(--green); animation: blink 1.4s infinite; }
+.station-card .st-name { font-weight: 800; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; }
+.station-card .st-sub { font-size: 8.5px; color: var(--text-dim); letter-spacing: .4px; text-transform: uppercase; }
+.transfer-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.tf-btn {
+  padding: 7px 4px; font-size: 10px; font-weight: 700; letter-spacing: .5px;
+  text-transform: uppercase; border-radius: 4px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text-dim); cursor: pointer;
+}
+.tf-btn.take { border-color: var(--blue); color: var(--blue); }
+.tf-btn.take:hover { background: rgba(63,167,255,.14); }
+.tf-btn.cancel { border-color: var(--red); color: var(--red); }
+.tf-btn.cancel:hover { background: rgba(231,76,60,.14); }
+.tf-btn.confirm { border-color: var(--green); color: var(--green); }
+.tf-btn.confirm:hover { background: rgba(46,204,113,.14); }
+.tf-status {
+  padding: 6px 10px; background: var(--panel-2); border-radius: 5px;
+  border-left: 3px solid var(--green); font-size: 10.5px; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.tf-status .tf-timer { font-family: Consolas, monospace; color: var(--green); font-weight: 700; }
+
+/* ===== TELEGRAPH ===== */
+.telegraph-wrap {
+  background: var(--panel-2); border-radius: 8px; padding: 10px 14px;
+  border: 1px solid var(--border);
+}
+.tg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.tg-title { font-weight: 800; letter-spacing: 1px; font-size: 12px; color: var(--text); }
+.tg-vessel { font-size: 9px; color: var(--text-dim); letter-spacing: .5px; text-transform: uppercase; }
+.tg-main { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; align-items: center; }
+.tg-scale-col {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 0;
+}
+.tg-notch {
+  width: 100%; padding: 4px 10px; font-size: 10px; font-weight: 700;
+  border-radius: 4px; border: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--panel); letter-spacing: .5px; cursor: pointer;
+}
+.tg-notch.astern { border-right: 3px solid var(--red); }
+.tg-notch.ahead { border-left: 3px solid var(--green); }
+.tg-notch.stop { border: 1px dashed var(--text-dim); justify-content: center; text-align: center; }
+.tg-notch.order { background: rgba(245,179,1,.15); border-color: var(--amber); box-shadow: 0 0 0 1px rgba(245,179,1,.3); animation: blink 1s infinite; }
+.tg-notch.answered { background: rgba(46,204,113,.12); border-color: var(--green); }
+.tg-notch .tn-rpm { font-family: Consolas, monospace; font-size: 9.5px; color: var(--text-dim); }
+.tg-notch.order .tn-rpm { color: var(--amber); }
+.tg-notch.answered .tn-rpm { color: var(--green); }
+
+.tg-center {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 12px 8px; background: var(--panel); border-radius: 8px;
+  border: 2px solid var(--border);
+}
+.tg-order-big {
+  text-align: center; padding: 10px 18px; background: rgba(245,179,1,.15);
+  border: 2px solid var(--amber); border-radius: 8px; width: 100%;
+  animation: blink 1.2s infinite;
+}
+.tg-order-big.answered { background: rgba(46,204,113,.12); border-color: var(--green); animation: none; }
+.tg-ob { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: var(--amber); text-transform: uppercase; }
+.tg-order-big.answered .tg-ob { color: var(--green); }
+.tg-or { font-size: 10px; color: var(--text-dim); letter-spacing: .5px; margin-top: 2px; }
+.tg-actual-big {
+  text-align: center; padding: 8px 14px; background: var(--panel-2);
+  border: 1px solid var(--border); border-radius: 6px; width: 100%;
+}
+.tg-ab { font-size: 16px; font-weight: 800; letter-spacing: 1.2px; color: var(--text); }
+.tg-ar { font-size: 9px; color: var(--text-dim); letter-spacing: .5px; margin-top: 2px; font-family: Consolas, monospace; }
+.tg-ack-row { display: flex; width: 100%; gap: 5px; }
+.tg-ack-btn {
+  flex: 1; padding: 7px 6px; font-size: 10px; font-weight: 700; letter-spacing: .6px;
+  border-radius: 4px; cursor: pointer; text-transform: uppercase;
+  border: 1px solid var(--green); color: var(--green); background: rgba(46,204,113,.08);
+}
+.tg-ack-btn:hover { background: rgba(46,204,113,.18); }
+.tg-ack-btn.cancel { border-color: var(--red); color: var(--red); background: rgba(231,76,60,.08); }
+.tg-ack-btn.cancel:hover { background: rgba(231,76,60,.18); }
+
+/* ===== AHEAD / ASTERN HANDLE ===== */
+.handle-wrap {
+  padding: 10px; background: var(--panel-2); border-radius: 8px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.handle-track {
+  width: 64px; height: 280px; background: var(--bg); border-radius: 32px;
+  position: relative; border: 2px solid var(--border); display: flex; justify-content: center;
+}
+.handle-track::before {
+  content: ""; position: absolute; width: 30px; height: 240px; top: 20px;
+  background: linear-gradient(180deg, #e74c3c33 0%, #e74c3c55 15%, #24354e 42%, #24354e 58%, #2ecc7155 85%, #2ecc7133 100%);
+  border-radius: 15px;
+}
+.handle-ticks {
+  position: absolute; left: -42px; top: 20px; height: 240px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: 8.5px; color: var(--text-dim); font-family: Consolas, monospace;
+  text-align: right; letter-spacing: .3px;
+}
+.handle-ticks-right {
+  position: absolute; right: -42px; top: 20px; height: 240px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: 8.5px; color: var(--text-dim); font-family: Consolas, monospace;
+  text-align: left;
+}
+.handle-knob {
+  position: absolute; width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5a7ba3, #1a2d48 65%);
+  border: 3px solid var(--blue);
+  box-shadow: 0 4px 14px rgba(0,0,0,.5), 0 0 0 2px rgba(63,167,255,.4), inset 0 -4px 10px rgba(0,0,0,.4);
+  transform: translateY(100px);
+  display: flex; align-items: center; justify-content: center;
+  cursor: grab; z-index: 2;
+}
+.handle-knob:active { cursor: grabbing; transform: translateY(100px) scale(.97); }
+.handle-knob::before {
+  content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #7aa3cc, #24354e);
+  border: 1px solid #5a7ba3;
+}
+.handle-indicator {
+  position: absolute; width: 4px; height: 14px; border-radius: 2px;
+  background: var(--blue); box-shadow: 0 0 6px var(--blue);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.handle-label-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%;
+  margin-top: 4px;
+}
+.hl-chip {
+  padding: 4px 6px; text-align: center; background: var(--panel);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-size: 9.5px; font-weight: 700; letter-spacing: .5px;
+}
+.hl-chip.dir-a { border-color: var(--green); color: var(--green); }
+.hl-chip.dir-b { border-color: var(--red); color: var(--red); }
+
+/* ===== RPM INDICATOR (large) ===== */
+.rpm-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 10px;
+}
+.rpm-tile {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 10px; text-align: center;
+}
+.rpm-tile .rt-lbl { font-size: 9.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--text-dim); font-weight: 700; }
+.rpm-tile .rt-val { font-size: 28px; font-weight: 900; font-family: Consolas, monospace; color: var(--text); line-height: 1.05; margin: 5px 0 3px; }
+.rpm-tile .rt-sub { font-size: 10.5px; color: var(--text-dim); font-family: Consolas, monospace; }
+.rpm-tile.order { border: 2px solid var(--amber); box-shadow: inset 0 0 20px rgba(245,179,1,.06); }
+.rpm-tile.order .rt-val { color: var(--amber); }
+.rpm-tile.order .rt-lbl { color: var(--amber); }
+
+/* ===== SHAFT DIRECTION / ENGINE START SEQUENCE ===== */
+.eng-control-row { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+.shaft-indicator {
+  padding: 12px; background: var(--panel); border: 2px solid var(--border); border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.shaft-title { font-size: 10px; letter-spacing: .8px; text-transform: uppercase; color: var(--text-dim); font-weight: 700; }
+.shaft-disc {
+  width: 120px; height: 120px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 40% 40%, #24354e 0%, #0e1622 80%);
+  border: 3px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+.shaft-disc.ahead { border-color: var(--green); box-shadow: 0 0 20px rgba(46,204,113,.2), inset 0 0 20px rgba(46,204,113,.06); }
+.shaft-disc.astern { border-color: var(--red); box-shadow: 0 0 20px rgba(231,76,60,.2), inset 0 0 20px rgba(231,76,60,.06); }
+.shaft-disc.stopped { border-color: var(--text-dim); }
+.shaft-arrow {
+  position: absolute; font-size: 28px; font-weight: 900; font-family: Consolas, monospace;
+}
+.shaft-disc.ahead .shaft-arrow { color: var(--green); animation: rotAhead 1s linear infinite; }
+.shaft-disc.astern .shaft-arrow { color: var(--red); animation: rotAstern 1s linear infinite; }
+.shaft-disc.stopped .shaft-arrow { color: var(--text-dim); opacity: .5; }
+@keyframes rotAhead { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes rotAstern { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+.shaft-info { display: flex; gap: 8px; }
+.si-chip {
+  padding: 4px 8px; background: var(--panel-2); border-radius: 4px;
+  font-size: 9.5px; font-weight: 700; font-family: Consolas, monospace;
+  border: 1px solid var(--border);
+}
+.si-chip.dir-a { border-color: var(--green); color: var(--green); }
+.si-chip.dir-b { border-color: var(--red); color: var(--red); }
+.si-chip.dir-s { border-color: var(--text-dim); color: var(--text-dim); }
+
+.start-sequence {
+  padding: 12px; background: var(--panel); border: 2px solid var(--border); border-radius: 8px;
+}
+.seq-title { font-size: 10px; letter-spacing: .8px; text-transform: uppercase; color: var(--text-dim); font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.seq-steps { display: flex; flex-direction: column; gap: 5px; }
+.seq-step {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; background: var(--panel-2); border-radius: 4px;
+  border-left: 3px solid var(--border); font-size: 10.5px;
+}
+.seq-step.done { border-left-color: var(--green); }
+.seq-step.active { border-left-color: var(--amber); animation: blink 1s infinite; }
+.seq-step .step-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
+.seq-step.done .step-dot { background: var(--green); }
+.seq-step.active .step-dot { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+.seq-step .step-name { font-weight: 700; flex: 1; }
+.seq-step .step-tag { font-size: 9px; color: var(--text-dim); font-family: Consolas, monospace; }
+.seq-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 10px; }
+.seq-btn {
+  padding: 7px 4px; font-size: 9.5px; font-weight: 700; letter-spacing: .5px;
+  border-radius: 4px; cursor: pointer; text-transform: uppercase; text-align: center;
+  border: 1px solid var(--border); background: var(--panel-2); color: var(--text-dim);
+}
+.seq-btn.start { border-color: var(--green); color: var(--green); }
+.seq-btn.start:hover { background: rgba(46,204,113,.14); }
+.seq-btn.stop { border-color: var(--red); color: var(--red); }
+.seq-btn.stop:hover { background: rgba(231,76,60,.14); }
+.seq-btn.remote { border-color: var(--blue); color: var(--blue); }
+.seq-btn.remote:hover { background: rgba(63,167,255,.14); }
+.seq-btn.cancel { border-color: var(--amber); color: var(--amber); }
+.seq-btn.cancel:hover { background: rgba(245,179,1,.14); }
+
+.engine-status-panel {
+  padding: 12px; background: var(--panel); border: 2px solid var(--green); border-radius: 8px;
+  box-shadow: inset 0 0 20px rgba(46,204,113,.06);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.esp-title { font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; text-align: center; color: var(--green); }
+.esp-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.esp-chip {
+  padding: 5px 6px; background: var(--panel-2); border-radius: 4px;
+  font-size: 10px; display: flex; justify-content: space-between; align-items: center;
+  border: 1px solid var(--border);
+}
+.esp-chip .lbl { color: var(--text-dim); font-size: 8.5px; text-transform: uppercase; letter-spacing: .4px; }
+.esp-chip .val { font-weight: 700; font-family: Consolas, monospace; }
+.esp-chip.ok .val { color: var(--green); }
+.esp-chip.w .val { color: var(--amber); }
+.esp-chip.c .val { color: var(--red); }
+
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC AMS-2000</span>
+      <span class="brand-sub2">Propulsion Control · Bridge Panel</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent" style="padding: 10px 14px; overflow-y: auto;">
+    <div class="page-title">
+      <h1>Propulsion Control – Bridge Panel</h1>
+      <span class="sub">Ahead/Astern Handle · RPM Telegraph · Start/Stop/Remote · Shaft Direction · Control Transfer</span>
+    </div>
+
+    <!-- ===== RPM ROW ===== -->
+    <div class="rpm-row">
+      <div class="rpm-tile order">
+        <div class="rt-lbl">Order RPM</div>
+        <div class="rt-val">108</div>
+        <div class="rt-sub">AHEAD SEA · 85% MCR</div>
+      </div>
+      <div class="rpm-tile" style="border:2px solid var(--green); box-shadow: inset 0 0 20px rgba(46,204,113,.06);">
+        <div class="rt-lbl" style="color:var(--green);">Actual ME RPM</div>
+        <div class="rt-val" style="color:var(--green);">107.6</div>
+        <div class="rt-sub">Feedback · 7218 kW · Pitch 78%</div>
+      </div>
+      <div class="rpm-tile">
+        <div class="rt-lbl">Shaft Speed</div>
+        <div class="rt-val" style="color:var(--blue);">98.0</div>
+        <div class="rt-sub">RPM · 17.8 kts SOG</div>
+      </div>
+    </div>
+
+    <!-- ===== TOP ROW: TRANSFER | TELEGRAPH | HANDLE ===== -->
+    <div class="top-row">
+
+      <!-- CONTROL TRANSFER LEFT -->
+      <div class="bridge-panel bridge" style="margin:0;">
+        <h2>Control Station Transfer<span class="loc-pill loc-bridge">● BRIDGE IN CONTROL</span></h2>
+        <div class="transfer-panel">
+          <div class="transfer-stations">
+            <div class="station-card active" onclick="selectStation(this,'bridge')">
+              <div class="led"></div>
+              <div class="st-name">BRIDGE</div>
+              <div class="st-sub">Wing + Center</div>
+            </div>
+            <div class="station-card" onclick="selectStation(this,'ecr')">
+              <div class="led"></div>
+              <div class="st-name">ECR</div>
+              <div class="st-sub">Engine Control</div>
+            </div>
+            <div class="station-card" onclick="selectStation(this,'local')">
+              <div class="led"></div>
+              <div class="st-name">LOCAL</div>
+              <div class="st-sub">Engine Side</div>
+            </div>
+          </div>
+          <div class="tf-status">
+            <span>Bridge active · Last transfer: 04h 12m ago</span>
+            <span class="tf-timer">LOCKED</span>
+          </div>
+          <div class="transfer-buttons">
+            <button class="tf-btn take" onclick="transferMsg('Request Bridge → ECR')">TAKE<br>ECR</button>
+            <button class="tf-btn confirm" onclick="transferMsg('Transfer accepted')">CONFIRM</button>
+            <button class="tf-btn cancel" onclick="transferMsg('Transfer cancelled')">CANCEL</button>
+          </div>
+          <div style="padding:6px 8px; background:var(--panel-2); border-radius:4px; border-left:3px solid var(--blue); font-size:10px; color:var(--text-dim);">
+            <b style="color:var(--blue);">Interlock:</b> Telegraph STOP required for transfer · Shaft astern blocked during pitch > 30% · Permissive: LO pressure > 3.5 bar
+          </div>
+        </div>
+      </div>
+
+      <!-- TELEGRAPH CENTER -->
+      <div class="bridge-panel bridge" style="margin:0;">
+        <h2>Engine Order Telegraph<span class="loc-pill loc-bridge">BRIDGE TX</span></h2>
+        <div class="telegraph-wrap">
+          <div class="tg-header">
+            <span class="tg-title">MV OCEAN STAR</span>
+            <span class="tg-vessel">IMO 9701234 · 6S50MC</span>
+          </div>
+          <div class="tg-main">
+            <!-- ASTERN notches -->
+            <div class="tg-scale-col">
+              <div class="tg-notch astern"><span>FULL ASTERN</span><span class="tn-rpm">-127</span></div>
+              <div class="tg-notch astern"><span>HALF ASTERN</span><span class="tn-rpm">-85</span></div>
+              <div class="tg-notch astern"><span>SLOW ASTERN</span><span class="tn-rpm">-42</span></div>
+              <div class="tg-notch astern"><span>DEAD SLOW AST</span><span class="tn-rpm">-20</span></div>
+            </div>
+
+            <!-- CENTER TELEGRAPH -->
+            <div class="tg-center">
+              <div class="tg-order-big">
+                <div class="tg-ob">HALF AHEAD</div>
+                <div class="tg-or">ORDER · Bridge → ECR · 12:04:22</div>
+              </div>
+              <div class="tg-actual-big">
+                <div class="tg-ab">SLOW AHEAD → HALF</div>
+                <div class="tg-ar">ACTUAL · Ramp in progress · 107.6 / 140 rpm</div>
+              </div>
+              <div class="tg-ack-row">
+                <button class="tg-ack-btn" onclick="ackOrder()">ACK ORDER</button>
+                <button class="tg-ack-btn cancel" onclick="cancelOrder()">CANCEL START / STOP</button>
+              </div>
+            </div>
+
+            <!-- AHEAD notches -->
+            <div class="tg-scale-col">
+              <div class="tg-notch ahead"><span>DEAD SLOW AHD</span><span class="tn-rpm">+20</span></div>
+              <div class="tg-notch ahead answered"><span>SLOW AHEAD</span><span class="tn-rpm">+42</span></div>
+              <div class="tg-notch ahead order"><span>HALF AHEAD</span><span class="tn-rpm">+108</span></div>
+              <div class="tg-notch ahead"><span>FULL AHEAD</span><span class="tn-rpm">+127</span></div>
+            </div>
+          </div>
+          <!-- STOP -->
+          <div style="margin-top: 8px;">
+            <div class="tg-notch stop" onclick="stopOrder()">
+              <span style="color:var(--text-dim); letter-spacing: 2px;">◉ STOP · ENGINE STANDBY · 0 RPM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AHEAD / ASTERN HANDLE -->
+      <div class="bridge-panel bridge" style="margin:0;">
+        <h2>Speed / Direction Handle<span class="loc-pill loc-bridge">BRIDGE CMD</span></h2>
+        <div class="handle-wrap">
+          <div class="handle-track">
+            <div class="handle-ticks">
+              <span style="color:var(--red);">FULL · 127</span>
+              <span style="color:var(--red);">HALF · 108</span>
+              <span style="color:var(--red);">SLOW · 42</span>
+              <span style="color:var(--text-dim);">STOP · 0</span>
+              <span style="color:var(--green);">SLOW · 42</span>
+              <span style="color:var(--green);">HALF · 108</span>
+              <span style="color:var(--green);">FULL · 127</span>
+            </div>
+            <div class="handle-ticks-right">
+              <span>ASTERN◁</span>
+              <span>-85%</span>
+              <span>-33%</span>
+              <span>NEUTRAL</span>
+              <span>+33%</span>
+              <span>+85%</span>
+              <span>▷AHEAD</span>
+            </div>
+            <div class="handle-knob">
+              <div class="handle-indicator"></div>
+            </div>
+          </div>
+          <div class="handle-label-row">
+            <div class="hl-chip dir-b">◁ ASTERN PERMISSIVE</div>
+            <div class="hl-chip dir-a">AHEAD ACTIVE ▷</div>
+          </div>
+          <div style="font-size:9.5px; color:var(--text-dim); text-align:center; line-height:1.3;">
+            Interlock: Reversing gear engaged · LO pump running<br>Air start pressure 28.5 bar · Shaft brake OFF
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ENGINE CONTROL ROW ===== -->
+    <div class="eng-control-row">
+
+      <!-- SHAFT DIRECTION -->
+      <div class="shaft-indicator" style="margin:0;">
+        <div class="shaft-title">Propulsion Shaft · Direction & Rotation</div>
+        <div class="shaft-disc ahead">
+          <div class="shaft-arrow">➤</div>
+        </div>
+        <div class="shaft-info">
+          <div class="si-chip dir-a">AHEAD</div>
+          <div class="si-chip" style="color:var(--blue); border-color:var(--blue);">98 RPM</div>
+          <div class="si-chip" style="color:var(--green); border-color:var(--green);">BRAKE OFF</div>
+        </div>
+        <div style="font-size:9.5px; color:var(--text-dim); text-align:center;">
+          Prop shaft bearing: 80°C · Stern tube seal: 70°C · Thrust: 85°C
+        </div>
+      </div>
+
+      <!-- START SEQUENCE -->
+      <div class="start-sequence" style="margin:0;">
+        <div class="seq-title">
+          <span>ME Start Sequence · Auto Start Logic</span>
+          <span style="color:var(--green); font-family:Consolas,monospace;">SEQ: RUNNING · CYCLE 2</span>
+        </div>
+        <div class="seq-steps">
+          <div class="seq-step done"><span class="step-dot"></span><span class="step-name">Pre-lube LO pressure established</span><span class="step-tag">PT-0610 · 4.0 bar ✓</span></div>
+          <div class="seq-step done"><span class="step-dot"></span><span class="step-name">Turning gear disengage confirmed</span><span class="step-tag">LS-0510 · OFF ✓</span></div>
+          <div class="seq-step done"><span class="step-dot"></span><span class="step-name">Air start valve open · 28.5 bar</span><span class="step-tag">PT-0820 · OK ✓</span></div>
+          <div class="seq-step active"><span class="step-dot"></span><span class="step-name">Start air injection · 1-6 firing</span><span class="step-tag">CYL 1-6 · 12s elapsed</span></div>
+          <div class="seq-step"><span class="step-dot"></span><span class="step-name">Flame confirmed · Fuel rack ON</span><span class="step-tag">FT-0570 · ARMED</span></div>
+          <div class="seq-step"><span class="step-dot"></span><span class="step-name">Ramp to idle 42 RPM · SLOW AHD</span><span class="step-tag">GOV PID</span></div>
+        </div>
+        <div class="seq-controls">
+          <button class="seq-btn start" onclick="seqMsg('START command sent')">▶ START</button>
+          <button class="seq-btn stop" onclick="seqMsg('STOP command sent · Fuel rack cut')">■ STOP</button>
+          <button class="seq-btn remote" onclick="seqMsg('REMOTE mode enabled · Bridge OK')">◎ REMOTE</button>
+          <button class="seq-btn cancel" onclick="seqMsg('Start sequence cancelled · Air vented')">✕ CANCEL</button>
+        </div>
+      </div>
+
+      <!-- ENGINE STATUS PANEL -->
+      <div class="engine-status-panel" style="margin:0;">
+        <div class="esp-title">MAIN ENGINE · READY</div>
+        <div class="esp-meta">
+          <div class="esp-chip ok"><span class="lbl">Governor</span><span class="val">WOODWARD OK</span></div>
+          <div class="esp-chip ok"><span class="lbl">Safety</span><span class="val">ESD ARMED</span></div>
+          <div class="esp-chip ok"><span class="lbl">Start Air</span><span class="val">28.5 bar</span></div>
+          <div class="esp-chip ok"><span class="lbl">Control Air</span><span class="val">7.2 bar</span></div>
+          <div class="esp-chip ok"><span class="lbl">LO Press</span><span class="val">4.0 bar</span></div>
+          <div class="esp-chip w"><span class="lbl">FW Out</span><span class="val">78°C</span></div>
+          <div class="esp-chip w"><span class="lbl">Scav Air</span><span class="val">42°C</span></div>
+          <div class="esp-chip ok"><span class="lbl">Turbo RPM</span><span class="val">14820</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BOTTOM: START SEQUENCE PERMISSIVES ===== -->
+    <div style="background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+      <h2 style="margin-bottom: 8px;">Start Permissives · Safety Interlocks · Remote Enable</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--green); border-radius:4px; font-size:10.5px;"><b style="color:var(--green);">✓</b> LO pressure > 2.8 bar</div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--green); border-radius:4px; font-size:10.5px;"><b style="color:var(--green);">✓</b> Turning gear OFF</div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--green); border-radius:4px; font-size:10.5px;"><b style="color:var(--green);">✓</b> Start air > 20 bar</div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--green); border-radius:4px; font-size:10.5px;"><b style="color:var(--green);">✓</b> FW cooling flow OK</div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--green); border-radius:4px; font-size:10.5px;"><b style="color:var(--green);">✓</b> Telegraph at STOP / Start pos</div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--green); border-radius:4px; font-size:10.5px;"><b style="color:var(--green);">✓</b> No ESD / Shutdown active</div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--green); border-radius:4px; font-size:10.5px;"><b style="color:var(--green);">✓</b> Bridge -> Remote permissive OK</div>
+        <div style="padding:6px 8px; background:var(--panel-2); border-left:3px solid var(--amber); border-radius:4px; font-size:10.5px;"><b style="color:var(--amber);">!</b> LO filter DP approaching ALM</div>
+      </div>
+    </div>
+
+  </section>
+
+  <aside id="alarmPanel" style="padding: 10px 0;">
+    <div class="panel-head" style="padding: 0 10px;">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div style="padding: 0 10px 10px;">
+      <h2>Control State</h2>
+      <div style="background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 5px;">
+        <div style="display:flex; justify-content:space-between; font-size:10.5px;"><span style="color:var(--text-dim);">Command Station:</span><b style="color:var(--blue);">BRIDGE CTRL</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:10.5px;"><span style="color:var(--text-dim);">Mode:</span><b>REMOTE · AUTO</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:10.5px;"><span style="color:var(--text-dim);">Telegraph:</span><b style="color:var(--amber);">HALF AHEAD (ORD)</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:10.5px;"><span style="color:var(--text-dim);">Shaft Rotation:</span><b style="color:var(--green);">AHEAD · CW</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:10.5px;"><span style="color:var(--text-dim);">Start Sequence:</span><b style="color:var(--amber);">ACTIVE · STEP 4/6</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:10.5px;"><span style="color:var(--text-dim);">Last Cancel:</span><b style="color:var(--text-dim);">— h ago</b></div>
+        <div style="display:flex; justify-content:space-between; font-size:10.5px;"><span style="color:var(--text-dim);">Start Attempts:</span><b>2 / 3 (reset 45m)</b></div>
+      </div>
+    </div>
+    <div id="alarmList" class="alarm-list" style="margin: 0 10px;"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+function selectStation(el, type){ document.querySelectorAll('.station-card').forEach(s=>s.classList.remove('active')); el.classList.add('active'); }
+function transferMsg(m){ alert(m); }
+function ackOrder(){ document.querySelector('.tg-order-big').classList.add('answered'); }
+function cancelOrder(){ alert('Cancel Start / Stop Command Sent'); }
+function stopOrder(){ alert('STOP Order · Return to 0 RPM'); }
+function seqMsg(m){ alert('SEQ: ' + m); }
+</script>
+</body>
+</html>

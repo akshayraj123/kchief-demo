@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engine Room Tanks – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-sub-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.tank-section-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px 12px;
+  flex: 0 0 auto;
+}
+.tank-section-card h2.section-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.tank-section-card h2.section-h::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+.tank-section-card.hfo h2.section-h::before { background: #c67a2a; }
+.tank-section-card.do h2.section-h::before { background: #8a9bb5; }
+.tank-section-card.go h2.section-h::before { background: #2ecc71; }
+.tank-section-card.overflow h2.section-h::before { background: #e74c3c; }
+
+.er-tank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.er-tank {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 6px 6px;
+  text-align: center;
+  position: relative;
+}
+.er-tank.grp-hfo { border-top: 3px solid #c67a2a; }
+.er-tank.grp-do { border-top: 3px solid #8a9bb5; }
+.er-tank.grp-go { border-top: 3px solid #2ecc71; }
+.er-tank.grp-ov { border-top: 3px solid #e74c3c; }
+.er-tank .er-tname {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 4px;
+  min-height: 26px;
+}
+.er-tank .er-ttag {
+  font-size: 8px;
+  color: var(--text-dim);
+  font-family: 'Consolas', monospace;
+  letter-spacing: .4px;
+}
+.er-tank-shape {
+  position: relative;
+  width: 58px;
+  height: 110px;
+  margin: 6px auto 4px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background: #0a1220;
+  overflow: hidden;
+}
+.er-tank-fill {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(180deg, #c67a2a66, #c67a2acc);
+  transition: height .6s ease, background .3s ease;
+}
+.er-tank.grp-do .er-tank-fill { background: linear-gradient(180deg, #8a9bb566, #8a9bb5cc); }
+.er-tank.grp-go .er-tank-fill { background: linear-gradient(180deg, #2ecc7166, #2ecc71cc); }
+.er-tank.grp-ov .er-tank-fill { background: linear-gradient(180deg, #e74c3c66, #e74c3ccc); }
+.er-tank-fill.warn { filter: hue-rotate(20deg) saturate(1.4); opacity: .95; }
+.er-tank-fill.crit { filter: hue-rotate(-20deg) saturate(2); opacity: 1; }
+.er-tank-fill .tw-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(255,255,255,.55);
+}
+.er-tank-pct {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  transform: translateY(-50%);
+  font-weight: 800;
+  font-size: 12px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.75);
+  color: #fff;
+  font-family: 'Consolas', monospace;
+}
+.er-tank-marks {
+  position: absolute;
+  top: 0; bottom: 0; right: 2px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: 6px; color: var(--text-dim); padding: 2px 0;
+  font-family: 'Consolas', monospace;
+}
+.er-ttemp {
+  font-size: 10px;
+  margin-top: 2px;
+  font-weight: 700;
+  font-family: 'Consolas', monospace;
+}
+.er-ttemp.t-cold { color: #3fa7ff; }
+.er-ttemp.t-warm { color: var(--text); }
+.er-ttemp.t-hot { color: #f5b301; }
+.er-ttemp.t-vhot { color: #e74c3c; }
+.er-ttemp span { font-weight: 400; color: var(--text-dim); font-size: 8.5px; margin-right: 2px; }
+
+.mm-widgets-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  flex: 0 0 auto;
+}
+.mm-widgets-wrap h2.section-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.mm-widgets-wrap h2.section-h::before {
+  content: ""; width: 3px; height: 14px; background: var(--blue); border-radius: 2px;
+}
+.mm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.mm-widget {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+.mm-widget .mm-name {
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-dim);
+  letter-spacing: .4px;
+}
+.mm-widget .mm-shape {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: #0a1220;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.mm-widget .mm-fill {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(180deg, #c67a2a55, #c67a2abf);
+}
+.mm-widget .mm-fill .tw-line {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: rgba(255,255,255,.6);
+}
+.mm-widget .mm-mmval {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  transform: translateY(-50%);
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+  font-family: 'Consolas', monospace;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+.mm-widget .mm-mmval span { font-size: 11px; font-weight: 600; opacity: .9; margin-left: 1px; }
+.mm-widget .mm-marks {
+  position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+  pointer-events: none;
+}
+.mm-widget .mm-marks .mm-mrk {
+  position: absolute;
+  left: 0; right: 0;
+  font-size: 7px;
+  font-family: 'Consolas', monospace;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3px;
+  transform: translateY(-50%);
+}
+.mm-widget .mm-marks .mm-mrk::before {
+  content: ""; width: 6px; height: 1px; background: var(--text-dim); margin-top: 3px;
+}
+.mm-widget .mm-marks .mm-mrk::after {
+  content: ""; width: 6px; height: 1px; background: var(--text-dim); margin-top: 3px;
+}
+.mm-widget .mm-foot {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: 'Consolas', monospace;
+}
+
+.aux-machinery-strip {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  flex: 0 0 auto;
+}
+.aux-machinery-strip h2.section-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.aux-machinery-strip h2.section-h::before {
+  content: ""; width: 3px; height: 14px; background: var(--blue); border-radius: 2px;
+}
+.am-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.am-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.am-card h4 {
+  font-size: 10px;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.am-card h4::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 5px rgba(46,204,113,.5);
+}
+.am-card.standby h4::before { background: var(--text-dim); box-shadow: none; }
+.am-card.warn h4::before { background: var(--amber); box-shadow: 0 0 5px rgba(245,179,1,.5); }
+.am-p {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  font-size: 11px;
+}
+.am-p .am-l { color: var(--text-dim); }
+.am-p .am-v { font-weight: 700; font-family: 'Consolas', monospace; font-size: 11px; }
+.am-p .am-v.ok { color: var(--green); }
+.am-p .am-v.warn { color: var(--amber); }
+
+.bunkers-mf {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  flex: 0 0 auto;
+}
+.bunkers-mf h2.section-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.bunkers-mf h2.section-h::before {
+  content: ""; width: 3px; height: 14px; background: var(--amber); border-radius: 2px;
+}
+.mf-svg { width: 100%; display: block; }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Engine Room Tanks — Fuel Oil Grid</h1>
+      <span class="sub">HFO / DO / GO service, settling &amp; storage tanks — 15 tanks</span>
+    </div>
+
+    <div class="page-sub-grid">
+
+      <div class="tank-section-card hfo">
+        <h2 class="section-h">Heavy Fuel Oil (HFO) — 8 Tanks</h2>
+        <div class="er-tank-grid">
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Service Aft</div>
+            <div class="er-ttag">TK 56</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:78%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">78%</div>
+            </div>
+            <div class="er-ttemp t-hot"><span>T</span>98.2°C</div>
+          </div>
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Service Fore</div>
+            <div class="er-ttag">TK 57</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:84%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">84%</div>
+            </div>
+            <div class="er-ttemp t-hot"><span>T</span>97.6°C</div>
+          </div>
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Settling #1</div>
+            <div class="er-ttag">TK 54</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:62%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">62%</div>
+            </div>
+            <div class="er-ttemp t-vhot"><span>T</span>105.4°C</div>
+          </div>
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Settling #2</div>
+            <div class="er-ttag">TK 55</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill warn" style="height:28%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">28%</div>
+            </div>
+            <div class="er-ttemp t-hot"><span>T</span>92.0°C</div>
+          </div>
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Storage #1</div>
+            <div class="er-ttag">TK 50</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:91%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">91%</div>
+            </div>
+            <div class="er-ttemp t-warm"><span>T</span>42.6°C</div>
+          </div>
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Storage #2</div>
+            <div class="er-ttag">TK 51</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:74%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">74%</div>
+            </div>
+            <div class="er-ttemp t-warm"><span>T</span>41.8°C</div>
+          </div>
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Storage #3</div>
+            <div class="er-ttag">TK 52</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:58%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">58%</div>
+            </div>
+            <div class="er-ttemp t-warm"><span>T</span>40.2°C</div>
+          </div>
+
+          <div class="er-tank grp-hfo">
+            <div class="er-tname">HFO Storage #4</div>
+            <div class="er-ttag">TK 53</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill warn" style="height:33%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">33%</div>
+            </div>
+            <div class="er-ttemp t-warm"><span>T</span>39.4°C</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tank-section-card do">
+        <h2 class="section-h">Diesel Oil (DO) — 3 Tanks</h2>
+        <div class="er-tank-grid">
+
+          <div class="er-tank grp-do">
+            <div class="er-tname">DO Storage</div>
+            <div class="er-ttag">TK 60</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:88%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">88%</div>
+            </div>
+            <div class="er-ttemp t-cold"><span>T</span>28.4°C</div>
+          </div>
+
+          <div class="er-tank grp-do">
+            <div class="er-tname">DO Settling</div>
+            <div class="er-ttag">TK 61</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:66%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">66%</div>
+            </div>
+            <div class="er-ttemp t-cold"><span>T</span>30.2°C</div>
+          </div>
+
+          <div class="er-tank grp-do">
+            <div class="er-tname">DO Service</div>
+            <div class="er-ttag">TK 62</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:79%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">79%</div>
+            </div>
+            <div class="er-ttemp t-warm"><span>T</span>36.8°C</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tank-section-card go">
+        <h2 class="section-h">Gas Oil (GO) — 3 Tanks</h2>
+        <div class="er-tank-grid">
+
+          <div class="er-tank grp-go">
+            <div class="er-tname">GO Storage</div>
+            <div class="er-ttag">TK 70</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:81%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">81%</div>
+            </div>
+            <div class="er-ttemp t-cold"><span>T</span>24.6°C</div>
+          </div>
+
+          <div class="er-tank grp-go">
+            <div class="er-tname">GO Settling</div>
+            <div class="er-ttag">TK 71</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:54%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">54%</div>
+            </div>
+            <div class="er-ttemp t-cold"><span>T</span>25.8°C</div>
+          </div>
+
+          <div class="er-tank grp-go">
+            <div class="er-tname">GO Service</div>
+            <div class="er-ttag">TK 72</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill" style="height:68%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">68%</div>
+            </div>
+            <div class="er-ttemp t-warm"><span>T</span>32.0°C</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tank-section-card overflow">
+        <h2 class="section-h">Overflow Tank — 1 Tank</h2>
+        <div class="er-tank-grid">
+          <div class="er-tank grp-ov">
+            <div class="er-tname">FO Overflow Tank</div>
+            <div class="er-ttag">TK 106</div>
+            <div class="er-tank-shape">
+              <div class="er-tank-marks"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <div class="er-tank-fill warn" style="height:46%"><div class="tw-line"></div></div>
+              <div class="er-tank-pct">46%</div>
+            </div>
+            <div class="er-ttemp t-warm"><span>T</span>52.4°C</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aux-machinery-strip">
+        <h2 class="section-h">Associated Machinery</h2>
+        <div class="am-row">
+          <div class="am-card">
+            <h4>DO / GO Transfer Pump</h4>
+            <div class="am-p"><span class="am-l">Status</span><span class="am-v ok">● RUNNING</span></div>
+            <div class="am-p"><span class="am-l">Mode</span><span class="am-v">AUTO</span></div>
+            <div class="am-p"><span class="am-l">Discharge Press</span><span class="am-v ok">4.2 bar</span></div>
+            <div class="am-p"><span class="am-l">Flow Rate</span><span class="am-v">82 l/min</span></div>
+            <div class="am-p"><span class="am-l">Current</span><span class="am-v ok">6.8 A</span></div>
+          </div>
+          <div class="am-card warn">
+            <h4>HFO / DO Separator #2</h4>
+            <div class="am-p"><span class="am-l">Status</span><span class="am-v warn">◔ DRAINING</span></div>
+            <div class="am-p"><span class="am-l">Mode</span><span class="am-v">AUTO</span></div>
+            <div class="am-p"><span class="am-l">Bowl Speed</span><span class="am-v warn">6120 rpm</span></div>
+            <div class="am-p"><span class="am-l">Feed Temp</span><span class="am-v ok">98.4°C</span></div>
+            <div class="am-p"><span class="am-l">Back Pressure</span><span class="am-v">2.6 bar</span></div>
+          </div>
+          <div class="am-card">
+            <h4>HFO / DO Separator #1</h4>
+            <div class="am-p"><span class="am-l">Status</span><span class="am-v ok">● PURIFYING</span></div>
+            <div class="am-p"><span class="am-l">Mode</span><span class="am-v">AUTO</span></div>
+            <div class="am-p"><span class="am-l">Bowl Speed</span><span class="am-v ok">7480 rpm</span></div>
+            <div class="am-p"><span class="am-l">Feed Temp</span><span class="am-v ok">97.8°C</span></div>
+            <div class="am-p"><span class="am-l">Back Pressure</span><span class="am-v">2.8 bar</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bunkers-mf">
+        <h2 class="section-h">Bunkers Station Manifold — PS / SB</h2>
+        <svg class="mf-svg" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet">
+          <text x="500" y="22" text-anchor="middle" fill="#7e93b0" font-size="11" font-family="Consolas, monospace">BUNKERS STATION — PORT / STARBOARD MANIFOLDS &amp; TANK FILL LINES</text>
+
+          <g transform="translate(40,60)">
+            <rect x="0" y="0" width="110" height="40" rx="5" fill="#2a3d55" stroke="#5b7ba3" stroke-width="1.5"/>
+            <text x="55" y="18" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">PORT STATION</text>
+            <text x="55" y="32" text-anchor="middle" fill="#2ecc71" font-size="9" font-family="Consolas, monospace">● IN SERVICE</text>
+            <g stroke="#c67a2a" stroke-width="4" fill="none">
+              <line x1="110" y1="20" x2="240" y2="20"/>
+              <line x1="110" y1="20" x2="110" y2="140"/>
+            </g>
+            <text x="120" y="115" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">PS BUNKER</text>
+            <text x="120" y="128" fill="#c67a2a" font-size="8" font-family="Consolas, monospace">138 m³/h</text>
+          </g>
+
+          <g transform="translate(40,60)">
+            <rect x="760" y="0" width="110" height="40" rx="5" fill="#2a3d55" stroke="#5b7ba3" stroke-width="1.5"/>
+            <text x="815" y="18" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">STB'D STATION</text>
+            <text x="815" y="32" text-anchor="middle" fill="#7e93b0" font-size="9" font-family="Consolas, monospace">◌ STANDBY</text>
+            <g stroke="#8a9bb5" stroke-width="4" fill="none">
+              <line x1="760" y1="20" x2="640" y2="20"/>
+              <line x1="760" y1="20" x2="760" y2="140"/>
+            </g>
+            <text x="768" y="115" fill="#7e93b0" font-size="8" font-family="Consolas, monospace">SB BUNKER</text>
+            <text x="768" y="128" fill="#8a9bb5" font-size="8" font-family="Consolas, monospace">0 m³/h</text>
+          </g>
+
+          <g transform="translate(150,80)">
+            <rect x="90" y="0" width="400" height="14" rx="3" fill="#17253a" stroke="#c67a2a" stroke-width="1.5"/>
+            <text x="290" y="-4" text-anchor="middle" fill="#c67a2a" font-size="9" font-family="Consolas, monospace">HFO MANIFOLD (PS-SB CROSS CONNECTED)</text>
+
+            <g stroke-dasharray="4,2" stroke="#c67a2a" stroke-width="2">
+              <line x1="150" y1="14" x2="150" y2="70"/>
+              <line x1="250" y1="14" x2="250" y2="70"/>
+              <line x1="330" y1="14" x2="330" y2="70"/>
+              <line x1="10" y1="14" x2="10" y2="70"/>
+            </g>
+            <g transform="translate(10,70)">
+              <rect x="-38" y="0" width="80" height="32" rx="3" fill="#0e1622" stroke="#c67a2a" stroke-width="1"/>
+              <text x="2" y="13" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">TK50</text>
+              <text x="2" y="25" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">91%</text>
+              <circle cx="10" cy="-4" r="4" fill="#2ecc71"/>
+            </g>
+            <g transform="translate(150,70)">
+              <rect x="-38" y="0" width="80" height="32" rx="3" fill="#0e1622" stroke="#c67a2a" stroke-width="1"/>
+              <text x="2" y="13" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">TK52</text>
+              <text x="2" y="25" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">58%</text>
+              <circle cx="10" cy="-4" r="4" fill="#2ecc71"/>
+            </g>
+            <g transform="translate(250,70)">
+              <rect x="-38" y="0" width="80" height="32" rx="3" fill="#0e1622" stroke="#c67a2a" stroke-width="1"/>
+              <text x="2" y="13" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">TK51</text>
+              <text x="2" y="25" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">74%</text>
+              <circle cx="10" cy="-4" r="4" fill="#2ecc71"/>
+            </g>
+            <g transform="translate(330,70)">
+              <rect x="-38" y="0" width="80" height="32" rx="3" fill="#0e1622" stroke="#c67a2a" stroke-width="1"/>
+              <text x="2" y="13" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">TK53</text>
+              <text x="2" y="25" text-anchor="middle" fill="#f5b301" font-size="7" font-family="Consolas, monospace">33%</text>
+              <circle cx="10" cy="-4" r="4" fill="#f5b301"/>
+            </g>
+          </g>
+
+          <g transform="translate(150,180)">
+            <rect x="90" y="0" width="400" height="14" rx="3" fill="#17253a" stroke="#8a9bb5" stroke-width="1.5"/>
+            <text x="290" y="-4" text-anchor="middle" fill="#8a9bb5" font-size="9" font-family="Consolas, monospace">DO / GO MANIFOLD (PS-SB ISOLATED)</text>
+
+            <g stroke-dasharray="4,2" stroke="#8a9bb5" stroke-width="2">
+              <line x1="80" y1="14" x2="80" y2="54"/>
+              <line x1="200" y1="14" x2="200" y2="54"/>
+              <line x1="300" y1="14" x2="300" y2="54"/>
+              <line x1="410" y1="14" x2="410" y2="54"/>
+            </g>
+            <g transform="translate(80,54)">
+              <rect x="-32" y="0" width="64" height="28" rx="3" fill="#0e1622" stroke="#8a9bb5" stroke-width="1"/>
+              <text x="0" y="12" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="700">TK60 DO</text>
+              <text x="0" y="23" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">88%</text>
+              <circle cx="0" cy="-4" r="3.5" fill="#2ecc71"/>
+            </g>
+            <g transform="translate(200,54)">
+              <rect x="-32" y="0" width="64" height="28" rx="3" fill="#0e1622" stroke="#8a9bb5" stroke-width="1"/>
+              <text x="0" y="12" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="700">TK61 DO</text>
+              <text x="0" y="23" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">66%</text>
+              <circle cx="0" cy="-4" r="3.5" fill="#2ecc71"/>
+            </g>
+            <g transform="translate(300,54)">
+              <rect x="-32" y="0" width="64" height="28" rx="3" fill="#0e1622" stroke="#2ecc71" stroke-width="1"/>
+              <text x="0" y="12" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="700">TK70 GO</text>
+              <text x="0" y="23" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">81%</text>
+              <circle cx="0" cy="-4" r="3.5" fill="#2ecc71"/>
+            </g>
+            <g transform="translate(410,54)">
+              <rect x="-32" y="0" width="64" height="28" rx="3" fill="#0e1622" stroke="#2ecc71" stroke-width="1"/>
+              <text x="0" y="12" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="700">TK71 GO</text>
+              <text x="0" y="23" text-anchor="middle" fill="#2ecc71" font-size="7" font-family="Consolas, monospace">54%</text>
+              <circle cx="0" cy="-4" r="3.5" fill="#2ecc71"/>
+            </g>
+          </g>
+
+          <g transform="translate(680,80)">
+            <rect x="0" y="20" width="30" height="54" rx="3" fill="#17253a" stroke="#e74c3c" stroke-width="1.5"/>
+            <text x="15" y="94" text-anchor="middle" fill="#e74c3c" font-size="9" font-family="Consolas, monospace">TK106</text>
+            <text x="15" y="106" text-anchor="middle" fill="#f5b301" font-size="8" font-family="Consolas, monospace">OVFL</text>
+            <rect x="5" y="20+54*(1-.46)" width="20" height="54*.46" fill="#e74c3c" opacity=".55"/>
+            <line x1="5" y1="20+54*(1-.46)" x2="25" y2="20+54*(1-.46)" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+          </g>
+
+        </svg>
+      </div>
+
+      <div class="mm-widgets-wrap">
+        <h2 class="section-h">Level Transmitters — mm Reading (Direct Gauge)</h2>
+        <div class="mm-grid">
+
+          <div class="mm-widget">
+            <div class="mm-name">HFO Storage TK50 / 51<br>(SPAN 3000 mm)</div>
+            <div class="mm-shape">
+              <div class="mm-marks">
+                <div class="mm-mrk" style="top:0%">3000</div>
+                <div class="mm-mrk" style="top:25%">2250</div>
+                <div class="mm-mrk" style="top:50%">1500</div>
+                <div class="mm-mrk" style="top:75%">750</div>
+                <div class="mm-mrk" style="top:100%">0</div>
+              </div>
+              <div class="mm-fill" style="height:85%; background:linear-gradient(180deg, #c67a2a55, #c67a2ac0);">
+                <div class="tw-line"></div>
+              </div>
+              <div class="mm-mmval">2542<span>mm</span></div>
+            </div>
+            <div class="mm-foot">Sensor LT-50-01 • 4-20mA • OK</div>
+          </div>
+
+          <div class="mm-widget">
+            <div class="mm-name">HFO Storage TK52 / 53<br>(SPAN 5000 mm)</div>
+            <div class="mm-shape">
+              <div class="mm-marks">
+                <div class="mm-mrk" style="top:0%">5000</div>
+                <div class="mm-mrk" style="top:25%">3750</div>
+                <div class="mm-mrk" style="top:50%">2500</div>
+                <div class="mm-mrk" style="top:75%">1250</div>
+                <div class="mm-mrk" style="top:100%">0</div>
+              </div>
+              <div class="mm-fill" style="height:44%; background:linear-gradient(180deg, #c67a2a55, #c67a2ac0);">
+                <div class="tw-line"></div>
+              </div>
+              <div class="mm-mmval">2210<span>mm</span></div>
+            </div>
+            <div class="mm-foot">Sensor LT-52-01 • 4-20mA • OK</div>
+          </div>
+
+          <div class="mm-widget">
+            <div class="mm-name">HFO / DO Service / Settling<br>(SPAN 7795 mm)</div>
+            <div class="mm-shape">
+              <div class="mm-marks">
+                <div class="mm-mrk" style="top:0%">7795</div>
+                <div class="mm-mrk" style="top:25%">5846</div>
+                <div class="mm-mrk" style="top:50%">3898</div>
+                <div class="mm-mrk" style="top:75%">1949</div>
+                <div class="mm-mrk" style="top:100%">0</div>
+              </div>
+              <div class="mm-fill" style="height:72%; background:linear-gradient(180deg, #c67a2a55, #c67a2ac0);">
+                <div class="tw-line"></div>
+              </div>
+              <div class="mm-mmval">5612<span>mm</span></div>
+            </div>
+            <div class="mm-foot">Sensor LT-56-01 • DP Cell • OK</div>
+          </div>
+
+          <div class="mm-widget">
+            <div class="mm-name">DO / GO Service / Settling<br>(SPAN 1600 mm)</div>
+            <div class="mm-shape">
+              <div class="mm-marks">
+                <div class="mm-mrk" style="top:0%">1600</div>
+                <div class="mm-mrk" style="top:25%">1200</div>
+                <div class="mm-mrk" style="top:50%">800</div>
+                <div class="mm-mrk" style="top:75%">400</div>
+                <div class="mm-mrk" style="top:100%">0</div>
+              </div>
+              <div class="mm-fill" style="height:73%; background:linear-gradient(180deg, #8a9bb555, #8a9bb5c0);">
+                <div class="tw-line"></div>
+              </div>
+              <div class="mm-mmval">1168<span>mm</span></div>
+            </div>
+            <div class="mm-foot">Sensor LT-62-01 • Radar • OK</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+AMS.init();
+AMS.onState((msg) => {
+  AMS.renderAlarmsSidebar(msg);
+});
+</script>
+</body>
+</html>

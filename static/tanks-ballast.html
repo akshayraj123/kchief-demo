@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ballast Tanks – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Ballast Tank Monitoring</h1>
+      <span class="sub">Fore/aft peak &amp; wing ballast tank levels</span>
+    </div>
+    <div class="hull-mimic-wrap">
+      <div class="hull-svg-wrap">
+        <svg class="hull-svg" viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <path d="M70 50 L20 120 L70 190 H870 Q950 190 950 120 Q950 50 870 50 Z"
+                fill="#0e1826" stroke="#2a3d55" stroke-width="2"/>
+          <line x1="70" y1="120" x2="950" y2="120" stroke="#2a3d55" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="45" y="30" font-size="11" fill="#7e93b0">FWD</text>
+          <text x="900" y="30" font-size="11" fill="#7e93b0" text-anchor="end">AFT</text>
+          <text x="960" y="70" font-size="10" fill="#5a708e">PORT</text>
+          <text x="960" y="170" font-size="10" fill="#5a708e">STBD</text>
+          <g id="ballastTankLayer"></g>
+        </svg>
+      </div>
+      <div class="hull-legend">
+        <span><i class="sw" style="background:#2ecc71"></i>Normal</span>
+        <span><i class="sw" style="background:#f5b301"></i>Medium (H)</span>
+        <span><i class="sw" style="background:#e74c3c"></i>High (HH)</span>
+      </div>
+    </div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+const BALLAST_RECTS = {
+  FP:   { x: 70,  y: 50,  w: 110, h: 140 },
+  WB1P: { x: 250, y: 50,  w: 220, h: 66  },
+  WB1S: { x: 250, y: 124, w: 220, h: 66  },
+  WB2P: { x: 500, y: 50,  w: 220, h: 66  },
+  WB2S: { x: 500, y: 124, w: 220, h: 66  },
+  AP:   { x: 770, y: 50,  w: 120, h: 140 },
+};
+
+function groupTanks(mod) {
+  const tanks = {};
+  for (const p of mod.points) {
+    if (!p.tank_id) continue;
+    if (!tanks[p.tank_id]) tanks[p.tank_id] = { id: p.tank_id, name: p.tank_name, level: null };
+    if (p.role === "level") tanks[p.tank_id].level = p;
+  }
+  return tanks;
+}
+
+function render(msg) {
+  const layer = document.getElementById("ballastTankLayer");
+  const mods = msg.io.modules.filter(m => m.group === "ballast");
+  let svg = "";
+  for (const mod of mods) {
+    const tanks = groupTanks(mod);
+    for (const [id, tank] of Object.entries(tanks)) {
+      const rect = BALLAST_RECTS[id];
+      if (!rect) continue;
+      const level = tank.level;
+      const cls = level ? AMS.alarmClassFor(level.tag, msg.alarmsByTag) : "normal";
+      const lines = [tank.name || id, level ? `${AMS.fmtValue(level)}` : "--"];
+      svg += AMS.svgTankRect(rect.x, rect.y, rect.w, rect.h, lines, cls);
+    }
+  }
+  layer.innerHTML = svg;
+}
+
+AMS.init();
+AMS.onState(render);
+
+</script>
+</body>
+</html>

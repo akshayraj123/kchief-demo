@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Main Engine Detailed – AVATEC KChief</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.diagram-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.diagram-svg { width: 100%; flex: 1; min-height: 0; }
+.tlg-mode-chip { display: inline-block; padding: 3px 9px; border-radius: 3px; font-size: 10px; font-weight: 700; letter-spacing: .5px; margin-right: 4px; }
+.tlg-standby { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid var(--green); }
+.tlg-stop { background: rgba(126,147,176,.15); color: var(--text-dim); border: 1px solid var(--border); }
+.tlg-sd { background: rgba(231,76,60,.18); color: var(--red); border: 1px solid var(--red); }
+.tlg-sd-active { animation: pulse 1s infinite; }
+.tlg-startfail { background: rgba(245,179,1,.18); color: var(--amber); border: 1px solid var(--amber); }
+.tlg-slowdn { background: rgba(245,179,1,.18); color: var(--amber); border: 1px solid var(--amber); }
+.cyl-block { fill: #1a2d48; stroke: #3fa7ff; stroke-width: 1.5; }
+.cyl-block-hh { fill: #3a1414; stroke: #e74c3c; stroke-width: 2; animation: pulse 1.2s infinite; }
+.cyl-block-h { fill: #3a2c05; stroke: #f5b301; stroke-width: 2; }
+.temp-normal { fill: #2ecc71; font-weight: 700; font-family: Consolas, monospace; font-size: 11px; }
+.temp-warn { fill: #f5b301; font-weight: 700; font-family: Consolas, monospace; font-size: 11px; }
+.temp-crit { fill: #e74c3c; font-weight: 700; font-family: Consolas, monospace; font-size: 11px; }
+.eng-label { fill: #d7e2f0; font-size: 10px; font-weight: 700; }
+.eng-sub { fill: #7e93b0; font-size: 8.5px; font-family: Consolas, monospace; }
+.param-box { fill: #17253a; stroke: #24354e; stroke-width: 1.5; rx: 3; }
+.param-box.on { stroke: #3fa7ff; }
+.param-box.alarm { stroke: #e74c3c; }
+.exh-pipe { stroke: #a0452a; stroke-width: 8; fill: none; stroke-linecap: round; }
+.scav-pipe { stroke: #2e75cc; stroke-width: 6; fill: none; stroke-linecap: round; }
+.fo-pipe { stroke: #8b4513; stroke-width: 5; fill: none; stroke-linecap: round; }
+.fw-pipe { stroke: #4ca3dd; stroke-width: 5; fill: none; stroke-linecap: round; }
+.bearing-ok { fill: #16283f; stroke: #2ecc71; stroke-width: 2; }
+.bearing-h { fill: #3a2c05; stroke: #f5b301; stroke-width: 2; }
+.mode-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-bottom: 10px; }
+.mode-item { display: flex; align-items: center; gap: 5px; padding: 4px 8px; background: var(--panel-2); border-radius: 3px; font-size: 10.5px; border-left: 3px solid var(--border); }
+.mode-item.ok { border-left-color: var(--green); }
+.mode-item.warn { border-left-color: var(--amber); }
+.mode-item.crit { border-left-color: var(--red); }
+.mode-item .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.mode-item.warn .dot { background: var(--amber); }
+.mode-item.crit .dot { background: var(--red); animation: pulse 1s infinite; }
+.mode-item .mdot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC AMS-2000</span>
+      <span class="brand-sub2">Main Engine 6S50MC · Diagram 051</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Main Engine 6S50MC Detailed – DIA-051</h1>
+      <span class="sub">MAN B&amp;W 6S50MC-C · 9730 kW @ 127 rpm · MCR · SUB TLG MODE STACK</span>
+    </div>
+
+    <div style="margin-bottom: 8px;">
+      <span class="tlg-mode-chip tlg-standby">STANDBY READY</span>
+      <span class="tlg-mode-chip tlg-stop">STOP (IDLE 12s)</span>
+      <span class="tlg-mode-chip tlg-sd">S/D</span>
+      <span class="tlg-mode-chip tlg-sd">SHUTDOWN</span>
+      <span class="tlg-mode-chip tlg-startfail">STARTFAIL</span>
+      <span class="tlg-mode-chip tlg-slowdn">ME SLOWDOWN</span>
+      <span style="float:right;color:var(--text-dim);font-size:11px;">Loading: 72% MCR · Fuel: HFO 380cSt · Pitch F78</span>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg class="diagram-svg" viewBox="0 0 1220 760" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="metal2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a4b66"/>
+            <stop offset="100%" stop-color="#1f2d42"/>
+          </linearGradient>
+          <filter id="glowG"><feGaussianBlur stdDeviation="1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- ===== TOP: EXHAUST TEMPERATURES & MANIFOLD ===== -->
+        <!-- Exhaust gas manifold -->
+        <rect x="80" y="30" width="840" height="18" rx="4" fill="#5a2e1f" stroke="#8a4a30" stroke-width="2"/>
+        <text class="eng-label" x="500" y="22" text-anchor="middle">EXHAUST GAS MANIFOLD · TURBO INLET</text>
+
+        <!-- Cyl EXH T row (top banners above each cyl) -->
+        <g id="exhTemps">
+          <!-- Cyl 1 EXH T -->
+          <rect class="param-box on" x="95" y="62" width="110" height="56"/>
+          <text class="eng-label" x="150" y="80" text-anchor="middle">C1 EXH T</text>
+          <text class="eng-sub" x="150" y="93" text-anchor="middle">TE-0501</text>
+          <text class="temp-warn" x="150" y="112" text-anchor="middle">612°C</text>
+
+          <rect class="param-box on" x="225" y="62" width="110" height="56"/>
+          <text class="eng-label" x="280" y="80" text-anchor="middle">C2 EXH T</text>
+          <text class="eng-sub" x="280" y="93" text-anchor="middle">TE-0502</text>
+          <text class="temp-normal" x="280" y="112" text-anchor="middle">589°C</text>
+
+          <rect class="param-box on" x="355" y="62" width="110" height="56"/>
+          <text class="eng-label" x="410" y="80" text-anchor="middle">C3 EXH T</text>
+          <text class="eng-sub" x="410" y="93" text-anchor="middle">TE-0503</text>
+          <text class="temp-normal" x="410" y="112" text-anchor="middle">594°C</text>
+
+          <rect class="param-box on" x="485" y="62" width="110" height="56"/>
+          <text class="eng-label" x="540" y="80" text-anchor="middle">C4 EXH T</text>
+          <text class="eng-sub" x="540" y="93" text-anchor="middle">TE-0504</text>
+          <text class="temp-normal" x="540" y="112" text-anchor="middle">591°C</text>
+
+          <rect class="param-box alarm" x="615" y="62" width="110" height="56"/>
+          <text class="eng-label" x="670" y="80" text-anchor="middle">C5 EXH T</text>
+          <text class="eng-sub" x="670" y="93" text-anchor="middle">TE-0505 · HH</text>
+          <text class="temp-crit" x="670" y="112" text-anchor="middle">638°C</text>
+
+          <rect class="param-box on" x="745" y="62" width="110" height="56"/>
+          <text class="eng-label" x="800" y="80" text-anchor="middle">C6 EXH T</text>
+          <text class="eng-sub" x="800" y="93" text-anchor="middle">TE-0506</text>
+          <text class="temp-normal" x="800" y="112" text-anchor="middle">597°C</text>
+        </g>
+
+        <!-- Exhaust deviation banner -->
+        <rect class="param-box" x="875" y="62" width="130" height="56" style="stroke:#f5b301"/>
+        <text class="eng-label" x="940" y="80" text-anchor="middle">EXH ΔT DEV</text>
+        <text class="eng-sub" x="940" y="93" text-anchor="middle">MAX-MIN</text>
+        <text class="temp-warn" x="940" y="112" text-anchor="middle">49°C / 600°C</text>
+
+        <!-- TURBOCHARGER -->
+        <g transform="translate(1030, 40)">
+          <rect class="param-box on" x="0" y="0" width="160" height="120" filter="url(#glowG)"/>
+          <text class="eng-label" x="80" y="20" text-anchor="middle">TURBOCHARGER</text>
+          <text class="eng-sub" x="80" y="33" text-anchor="middle">MAN NR24/R · T/C</text>
+          <text class="temp-normal" x="80" y="54" text-anchor="middle">TURBINE 602°C IN</text>
+          <text class="temp-normal" x="80" y="72" text-anchor="middle">TURBINE 348°C OUT</text>
+          <text class="temp-normal" x="80" y="90" text-anchor="middle">SCAV 2.85 bar 42°C</text>
+          <text class="eng-sub" x="80" y="110" text-anchor="middle">RPM 14820 · SPEED 96%</text>
+        </g>
+
+        <!-- ===== ENGINE BLOCK: 6 CYLINDERS ===== -->
+        <!-- Crankcase frame -->
+        <rect x="70" y="160" width="870" height="260" rx="8" fill="url(#metal2)" stroke="#4a5b78" stroke-width="2"/>
+
+        <!-- 6 Cylinders -->
+        <g>
+          <!-- Cyl 1 -->
+          <rect class="cyl-block" x="95" y="140" width="110" height="150" rx="4"/>
+          <text class="eng-label" x="150" y="160" text-anchor="middle">CYLINDER 1</text>
+          <line x1="150" y1="170" x2="150" y2="275" stroke="#4a86ac" stroke-width="2" opacity=".4"/>
+          <rect x="108" y="238" width="84" height="42" fill="#121d2e" stroke="#24354e"/>
+          <text class="eng-sub" x="150" y="256" text-anchor="middle">PISTON</text>
+          <text class="eng-sub" x="150" y="270" text-anchor="middle">CROWN COOL</text>
+          <rect class="param-box" x="105" y="295" width="90" height="22"/>
+          <text class="temp-normal" x="150" y="311" text-anchor="middle" style="font-size:10px;font-family:Consolas,monospace;">PistCool 62°C</text>
+
+          <!-- Cyl 2 -->
+          <rect class="cyl-block" x="225" y="140" width="110" height="150" rx="4"/>
+          <text class="eng-label" x="280" y="160" text-anchor="middle">CYLINDER 2</text>
+          <rect class="param-box" x="235" y="295" width="90" height="22"/>
+          <text class="temp-normal" x="280" y="311" text-anchor="middle" style="font-size:10px;font-family:Consolas,monospace;">PistCool 61°C</text>
+
+          <!-- Cyl 3 -->
+          <rect class="cyl-block" x="355" y="140" width="110" height="150" rx="4"/>
+          <text class="eng-label" x="410" y="160" text-anchor="middle">CYLINDER 3</text>
+          <rect class="param-box" x="365" y="295" width="90" height="22"/>
+          <text class="temp-normal" x="410" y="311" text-anchor="middle" style="font-size:10px;font-family:Consolas,monospace;">PistCool 63°C</text>
+
+          <!-- Cyl 4 -->
+          <rect class="cyl-block" x="485" y="140" width="110" height="150" rx="4"/>
+          <text class="eng-label" x="540" y="160" text-anchor="middle">CYLINDER 4</text>
+          <rect class="param-box" x="495" y="295" width="90" height="22"/>
+          <text class="temp-normal" x="540" y="311" text-anchor="middle" style="font-size:10px;font-family:Consolas,monospace;">PistCool 62°C</text>
+
+          <!-- Cyl 5 HH -->
+          <rect class="cyl-block-hh" x="615" y="140" width="110" height="150" rx="4"/>
+          <text class="eng-label" x="670" y="160" text-anchor="middle">CYLINDER 5 ⚠</text>
+          <rect class="param-box alarm" x="625" y="295" width="90" height="22"/>
+          <text class="temp-crit" x="670" y="311" text-anchor="middle" style="font-size:10px;font-family:Consolas,monospace;">PistCool 74°C</text>
+
+          <!-- Cyl 6 -->
+          <rect class="cyl-block" x="745" y="140" width="110" height="150" rx="4"/>
+          <text class="eng-label" x="800" y="160" text-anchor="middle">CYLINDER 6</text>
+          <rect class="param-box" x="755" y="295" width="90" height="22"/>
+          <text class="temp-normal" x="800" y="311" text-anchor="middle" style="font-size:10px;font-family:Consolas,monospace;">PistCool 63°C</text>
+        </g>
+
+        <!-- Exhaust pipes down from each cyl to manifold -->
+        <g style="opacity:.85">
+          <path class="exh-pipe" d="M 150 140 L 150 39"/>
+          <path class="exh-pipe" d="M 280 140 L 280 39"/>
+          <path class="exh-pipe" d="M 410 140 L 410 39"/>
+          <path class="exh-pipe" d="M 540 140 L 540 39"/>
+          <path class="exh-pipe" d="M 670 140 L 670 39" style="stroke:#c45a3a"/>
+          <path class="exh-pipe" d="M 800 140 L 800 39"/>
+        </g>
+
+        <!-- Scavenge Air receiver + each cyl scavenge -->
+        <rect x="70" y="380" width="870" height="24" rx="4" fill="#1a2d48" stroke="#2e75cc" stroke-width="2"/>
+        <text class="eng-label" x="505" y="398" text-anchor="middle">SCAVENGE AIR RECEIVER · 2.85 bar · 42°C · PT-0530 / TT-0530</text>
+        <!-- Scavenge air vertical feed -->
+        <g>
+          <path class="scav-pipe" d="M 150 380 L 150 290"/>
+          <path class="scav-pipe" d="M 280 380 L 280 290"/>
+          <path class="scav-pipe" d="M 410 380 L 410 290"/>
+          <path class="scav-pipe" d="M 540 380 L 540 290"/>
+          <path class="scav-pipe" d="M 670 380 L 670 290"/>
+          <path class="scav-pipe" d="M 800 380 L 800 290"/>
+        </g>
+
+        <!-- SCAVENGER AIR 6 CYL PRESS TAGS -->
+        <g>
+          <rect class="param-box" x="95" y="414" width="110" height="36"/>
+          <text class="eng-sub" x="150" y="430" text-anchor="middle">C1 SCAV P</text>
+          <text class="temp-normal" x="150" y="446" text-anchor="middle" style="font-size:10px;font-family:Consolas">2.83 bar</text>
+          <rect class="param-box" x="225" y="414" width="110" height="36"/>
+          <text class="eng-sub" x="280" y="430" text-anchor="middle">C2 SCAV P</text>
+          <text class="temp-normal" x="280" y="446" text-anchor="middle" style="font-size:10px;font-family:Consolas">2.84 bar</text>
+          <rect class="param-box" x="355" y="414" width="110" height="36"/>
+          <text class="eng-sub" x="410" y="430" text-anchor="middle">C3 SCAV P</text>
+          <text class="temp-normal" x="410" y="446" text-anchor="middle" style="font-size:10px;font-family:Consolas">2.82 bar</text>
+          <rect class="param-box" x="485" y="414" width="110" height="36"/>
+          <text class="eng-sub" x="540" y="430" text-anchor="middle">C4 SCAV P</text>
+          <text class="temp-normal" x="540" y="446" text-anchor="middle" style="font-size:10px;font-family:Consolas">2.85 bar</text>
+          <rect class="param-box alarm" x="615" y="414" width="110" height="36"/>
+          <text class="eng-sub" x="670" y="430" text-anchor="middle">C5 SCAV P · L</text>
+          <text class="temp-warn" x="670" y="446" text-anchor="middle" style="font-size:10px;font-family:Consolas">2.61 bar</text>
+          <rect class="param-box" x="745" y="414" width="110" height="36"/>
+          <text class="eng-sub" x="800" y="430" text-anchor="middle">C6 SCAV P</text>
+          <text class="temp-normal" x="800" y="446" text-anchor="middle" style="font-size:10px;font-family:Consolas">2.84 bar</text>
+        </g>
+
+        <!-- ===== ALPHA LUBER FEEDERS ===== -->
+        <g>
+          <rect class="param-box on" x="70" y="462" width="870" height="48" style="stroke:#f5b301"/>
+          <text class="eng-label" x="505" y="480" text-anchor="middle">ALPHA CYLINDER LUBRICATOR · FEED RATE 0.80 g/kWh · HBN 70 · QT-0540</text>
+          <g font-family="Consolas,monospace" font-size="10">
+            <text class="temp-normal" x="150" y="502" text-anchor="middle">L1:42</text>
+            <text class="temp-normal" x="280" y="502" text-anchor="middle">L2:41</text>
+            <text class="temp-normal" x="410" y="502" text-anchor="middle">L3:43</text>
+            <text class="temp-normal" x="540" y="502" text-anchor="middle">L4:42</text>
+            <text class="temp-warn" x="670" y="502" text-anchor="middle">L5:49 ⚠</text>
+            <text class="temp-normal" x="800" y="502" text-anchor="middle">L6:42</text>
+          </g>
+        </g>
+
+        <!-- ===== OIL MIST DETECTOR & VISCOSITY ===== -->
+        <g>
+          <rect class="param-box on" x="70" y="522" width="280" height="50"/>
+          <text class="eng-label" x="210" y="540" text-anchor="middle">CRANKCASE OIL MIST</text>
+          <text class="eng-sub" x="210" y="554" text-anchor="middle">VISATRON VN215 · OMD-0550</text>
+          <text class="temp-normal" x="210" y="568" text-anchor="middle" style="font-size:11px;font-family:Consolas">0.18 mg/L · 14.2 cSt</text>
+
+          <rect class="param-box on" x="370" y="522" width="280" height="50"/>
+          <text class="eng-label" x="510" y="540" text-anchor="middle">LO VISCOSITY · 40°C</text>
+          <text class="eng-sub" x="510" y="554" text-anchor="middle">VT-0560 · SAE 40 · BN 38</text>
+          <text class="temp-normal" x="510" y="568" text-anchor="middle" style="font-size:11px;font-family:Consolas">14.2 cSt · TAN 0.42</text>
+
+          <rect class="param-box on" x="670" y="522" width="270" height="50" style="stroke:#8b4513"/>
+          <text class="eng-label" x="805" y="540" text-anchor="middle">FUEL OIL INLET</text>
+          <text class="eng-sub" x="805" y="554" text-anchor="middle">HFO / MDO · FT-0570</text>
+          <text class="temp-normal" x="805" y="568" text-anchor="middle" style="font-size:11px;font-family:Consolas">9.0 bar · 145°C · 380cSt</text>
+        </g>
+
+        <!-- Fuel injection pipes visual -->
+        <g>
+          <path class="fo-pipe" d="M 805 522 L 805 320 L 150 320 L 150 290"/>
+          <path class="fo-pipe" d="M 280 320 L 280 290"/>
+          <path class="fo-pipe" d="M 410 320 L 410 290"/>
+          <path class="fo-pipe" d="M 540 320 L 540 290"/>
+          <path class="fo-pipe" d="M 670 320 L 670 290"/>
+          <path class="fo-pipe" d="M 800 320 L 800 290"/>
+        </g>
+
+        <!-- FW OUT (jacket cooling) -->
+        <g>
+          <path class="fw-pipe" d="M 150 420 L 150 462"/>
+          <path class="fw-pipe" d="M 280 420 L 280 462"/>
+          <path class="fw-pipe" d="M 410 420 L 410 462"/>
+          <path class="fw-pipe" d="M 540 420 L 540 462"/>
+          <path class="fw-pipe" d="M 670 420 L 670 462"/>
+          <path class="fw-pipe" d="M 800 420 L 800 462"/>
+          <text class="eng-sub" x="505" y="458" text-anchor="middle" fill="#4ca3dd">← FW OUT JACKET · 78°C · FLOW 380 m³/h · TT-0580</text>
+        </g>
+
+        <!-- ===== BEDPLATE + BEARINGS + SHAFT ===== -->
+        <rect x="70" y="582" width="870" height="18" rx="3" fill="#0e1622" stroke="#24354e"/>
+
+        <g>
+          <!-- Main bearings 1-7 -->
+          <rect class="bearing-ok" x="95" y="582" width="60" height="18"/>
+          <rect class="bearing-ok" x="210" y="582" width="60" height="18"/>
+          <rect class="bearing-ok" x="335" y="582" width="60" height="18"/>
+          <rect class="bearing-ok" x="455" y="582" width="60" height="18"/>
+          <rect class="bearing-h" x="580" y="582" width="60" height="18"/>
+          <rect class="bearing-ok" x="700" y="582" width="60" height="18"/>
+          <rect class="bearing-ok" x="820" y="582" width="60" height="18"/>
+          <g fill="#7e93b0" font-size="8.5" font-family="Consolas" text-anchor="middle">
+            <text x="125" y="595">MB1</text><text x="240" y="595">MB2</text><text x="365" y="595">MB3</text>
+            <text x="485" y="595">MB4</text><text x="610" y="595" fill="#f5b301">MB5⚠</text>
+            <text x="730" y="595">MB6</text><text x="850" y="595">MB7</text>
+          </g>
+        </g>
+
+        <!-- Flywheel + shaft line -->
+        <g>
+          <rect class="param-box" x="960" y="552" width="60" height="52"/>
+          <circle cx="990" cy="578" r="22" fill="#121d2e" stroke="#2ecc71" stroke-width="2"/>
+          <circle cx="990" cy="578" r="6" fill="#2ecc71"/>
+          <text class="eng-label" x="990" y="545" text-anchor="middle">FLYWHEEL</text>
+
+          <!-- Intermediate shaft bearing -->
+          <rect class="bearing-h" x="1040" y="562" width="70" height="32"/>
+          <text class="temp-warn" x="1075" y="582" text-anchor="middle" style="font-size:10px;font-family:Consolas">I/SHAFT 80°C</text>
+          <text class="eng-sub" x="1075" y="592" text-anchor="middle">TT-0590</text>
+
+          <!-- Thrust bearing -->
+          <rect class="bearing-h" x="1120" y="562" width="80" height="32"/>
+          <text class="temp-warn" x="1160" y="582" text-anchor="middle" style="font-size:10px;font-family:Consolas">THRUST 85°C</text>
+          <text class="eng-sub" x="1160" y="592" text-anchor="middle">TT-0591</text>
+        </g>
+
+        <!-- Propulsion shaft parameters -->
+        <rect class="param-box on" x="960" y="612" width="240" height="66" style="stroke:#3fa7ff"/>
+        <text class="eng-label" x="1080" y="632" text-anchor="middle">PROPELLER / SHAFT</text>
+        <text class="temp-normal" x="1005" y="654" text-anchor="start" style="font-size:11px;font-family:Consolas">RPM: 98.0</text>
+        <text class="temp-normal" x="1160" y="654" text-anchor="middle" style="font-size:11px;font-family:Consolas">POWER: 7205 kW</text>
+        <text class="temp-normal" x="1005" y="672" text-anchor="start" style="font-size:10px;font-family:Consolas">Torque: 702 kNm</text>
+        <text class="temp-normal" x="1160" y="672" text-anchor="middle" style="font-size:10px;font-family:Consolas">Stem tube OK</text>
+
+        <!-- Bedplate bearing tag row -->
+        <text class="eng-sub" x="505" y="618" text-anchor="middle" fill="#7e93b0">MAIN BEARINGS · MB1-MB7 · THRESHOLD 75°C ALM-H / 80°C SHUTDOWN · MB5 74°C ALM-H</text>
+
+      </svg>
+    </div>
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>SUB / TLG Mode Stack</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div class="mode-stack">
+      <div class="mode-item ok"><span class="dot"></span><b>STANDBY</b> · AE2/3 ready</div>
+      <div class="mode-item ok"><span class="dot"></span><b>STOP</b> · LO circ 2 idle</div>
+      <div class="mode-item crit"><span class="dot"></span><b>S/D · SHUTDOWN</b> · EXH T C5 >620°C SD</div>
+      <div class="mode-item warn"><span class="dot"></span><b>STARTFAIL</b> · C5 start abnm</div>
+      <div class="mode-item warn"><span class="dot"></span><b>ME SLOWDOWN</b> · PistCool C5 74°C</div>
+      <div class="mode-item warn"><span class="dot"></span><b>DEV EXH 600°C</b> · 49°C Δ active</div>
+    </div>
+    <div class="panel-head" style="margin-top:4px">
+      <h2>Active Alarms</h2>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>AMS.init();</script>
+</body>
+</html>

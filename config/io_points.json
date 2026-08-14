@@ -1,0 +1,4249 @@
+﻿{
+  "modbus": {
+    "host": "127.0.0.1",
+    "port": 5020,
+    "unit_id": 1,
+    "poll_interval_s": 1.0
+  },
+  "modules": [
+    {
+      "module_id": "AI-ENGINE",
+      "name": "Main Engine \u00e2\u20ac\u201c Analog Parameters",
+      "type": "AI",
+      "group": "engine",
+      "points": [
+        {
+          "tag": "ME.RPM",
+          "desc": "M/E Shaft Speed",
+          "address": 0,
+          "unit": "RPM",
+          "scale": 1,
+          "sim_center": 620,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 780,
+            "H": 750,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "flywheel"
+        },
+        {
+          "tag": "ME.LO.PRESS",
+          "desc": "M/E Lube Oil Pressure",
+          "address": 1,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 4.2,
+          "sim_noise": 0.15,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 3.0,
+            "LL": 2.2
+          },
+          "engine_zone": "sump"
+        },
+        {
+          "tag": "ME.CW.TEMP",
+          "desc": "M/E Jacket CW Outlet Temp",
+          "address": 2,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 78,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 95,
+            "H": 88,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cooling"
+        },
+        {
+          "tag": "SW.COOL.T",
+          "desc": "Sea Water Cooling Outlet Temp",
+          "address": 3,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 32,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 45,
+            "H": 40,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cooling"
+        },
+        {
+          "tag": "ME.TC.RPM",
+          "desc": "Turbocharger Speed",
+          "address": 4,
+          "unit": "RPM",
+          "scale": 10,
+          "sim_center": 1450,
+          "sim_noise": 30,
+          "alarm": {
+            "HH": 1900,
+            "H": 1800,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "turbo"
+        },
+        {
+          "tag": "ME.SCAV.PRESS",
+          "desc": "Scavenge Air Pressure",
+          "address": 5,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 2.1,
+          "sim_noise": 0.08,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 1.2,
+            "LL": 0.8
+          },
+          "engine_zone": "turbo"
+        },
+        {
+          "tag": "ME.EXH.T1",
+          "desc": "Exhaust Gas Temp Cyl 1",
+          "address": 6,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 360,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 420,
+            "H": 400,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl1"
+        },
+        {
+          "tag": "ME.EXH.T2",
+          "desc": "Exhaust Gas Temp Cyl 2",
+          "address": 7,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 362,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 420,
+            "H": 400,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl2"
+        },
+        {
+          "tag": "ME.EXH.T3",
+          "desc": "Exhaust Gas Temp Cyl 3",
+          "address": 8,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 358,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 420,
+            "H": 400,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl3"
+        },
+        {
+          "tag": "ME.EXH.T4",
+          "desc": "Exhaust Gas Temp Cyl 4",
+          "address": 9,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 365,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 420,
+            "H": 400,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl4"
+        },
+        {
+          "tag": "ME.EXH.T5",
+          "desc": "Exhaust Gas Temp Cyl 5",
+          "address": 10,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 359,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 420,
+            "H": 400,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl5"
+        },
+        {
+          "tag": "ME.EXH.T6",
+          "desc": "Exhaust Gas Temp Cyl 6",
+          "address": 11,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 340,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 420,
+            "H": 400,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl6"
+        },
+        {
+          "tag": "FO.DT.LVL",
+          "desc": "Fuel Oil Day Tank Level",
+          "address": 12,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 62,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 15,
+            "LL": 8
+          },
+          "engine_zone": "fueltank"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-ENGINE",
+      "name": "Engine Room \u00e2\u20ac\u201c Digital Inputs",
+      "type": "DI",
+      "group": "engine",
+      "points": [
+        {
+          "tag": "ME.EMSTOP",
+          "desc": "M/E Emergency Stop Activated",
+          "address": 0,
+          "alarm_state": 1,
+          "priority": "CRITICAL"
+        },
+        {
+          "tag": "ER.BILGE.HI",
+          "desc": "Engine Room Bilge High Level",
+          "address": 1,
+          "alarm_state": 1,
+          "priority": "WARNING"
+        },
+        {
+          "tag": "FIRE.Z1",
+          "desc": "Fire Detection Zone 1 (E/R)",
+          "address": 2,
+          "alarm_state": 1,
+          "priority": "CRITICAL"
+        },
+        {
+          "tag": "GEN1.TRIP",
+          "desc": "Generator 1 Trip",
+          "address": 3,
+          "alarm_state": 1,
+          "priority": "CRITICAL"
+        },
+        {
+          "tag": "GEN1.RUN",
+          "desc": "Generator 1 Running",
+          "address": 4,
+          "alarm_state": 0,
+          "priority": "STATUS"
+        },
+        {
+          "tag": "STEER.FAIL",
+          "desc": "Steering Gear Failure",
+          "address": 5,
+          "alarm_state": 1,
+          "priority": "CRITICAL"
+        }
+      ]
+    },
+    {
+      "module_id": "DO-ENGINE",
+      "name": "Alarm & Control Outputs",
+      "type": "DO",
+      "group": "engine",
+      "points": [
+        {
+          "tag": "HORN.GA",
+          "desc": "General Alarm Horn",
+          "address": 0
+        },
+        {
+          "tag": "FIRE.DAMPER",
+          "desc": "E/R Fire Damper Close Command",
+          "address": 1
+        },
+        {
+          "tag": "BILGE.PUMP",
+          "desc": "Bilge Pump Start Command",
+          "address": 2
+        }
+      ]
+    },
+    {
+      "module_id": "AO-ENGINE",
+      "name": "Control Setpoints",
+      "type": "AO",
+      "group": "engine",
+      "points": [
+        {
+          "tag": "ER.FAN.SPD",
+          "desc": "Engine Room Fan Speed Setpoint",
+          "address": 0,
+          "unit": "%",
+          "scale": 1,
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "module_id": "AI-GEN",
+      "name": "Auxiliary Generators \u00e2\u20ac\u201c Analog Parameters",
+      "type": "AI",
+      "group": "power",
+      "points": [
+        {
+          "tag": "GEN1.RPM",
+          "desc": "Generator 1 Speed",
+          "address": 46,
+          "unit": "RPM",
+          "scale": 1,
+          "sim_center": 1800,
+          "sim_noise": 10,
+          "alarm": {
+            "HH": 1980,
+            "H": 1900,
+            "L": 1650,
+            "LL": 1600
+          },
+          "machine_id": "GEN1"
+        },
+        {
+          "tag": "GEN1.LOAD",
+          "desc": "Generator 1 Load",
+          "address": 47,
+          "unit": "kW",
+          "scale": 1,
+          "sim_center": 620,
+          "sim_noise": 30,
+          "alarm": {
+            "HH": 900,
+            "H": 820,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "GEN1"
+        },
+        {
+          "tag": "GEN1.LO.PRESS",
+          "desc": "Generator 1 Lube Oil Pressure",
+          "address": 48,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 3.8,
+          "sim_noise": 0.12,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 2.8,
+            "LL": 2.2
+          },
+          "machine_id": "GEN1"
+        },
+        {
+          "tag": "GEN1.CW.TEMP",
+          "desc": "Generator 1 Jacket CW Temp",
+          "address": 49,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 74,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 92,
+            "H": 86,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "GEN1"
+        },
+        {
+          "tag": "GEN1.EXH.TEMP",
+          "desc": "Generator 1 Exhaust Gas Temp",
+          "address": 50,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 330,
+          "sim_noise": 6,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "GEN1"
+        },
+        {
+          "tag": "GEN2.RPM",
+          "desc": "Generator 2 Speed",
+          "address": 51,
+          "unit": "RPM",
+          "scale": 1,
+          "sim_center": 1800,
+          "sim_noise": 10,
+          "alarm": {
+            "HH": 1980,
+            "H": 1900,
+            "L": 1650,
+            "LL": 1600
+          },
+          "machine_id": "GEN2"
+        },
+        {
+          "tag": "GEN2.LOAD",
+          "desc": "Generator 2 Load",
+          "address": 52,
+          "unit": "kW",
+          "scale": 1,
+          "sim_center": 410,
+          "sim_noise": 25,
+          "alarm": {
+            "HH": 900,
+            "H": 820,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "GEN2"
+        },
+        {
+          "tag": "GEN2.LO.PRESS",
+          "desc": "Generator 2 Lube Oil Pressure",
+          "address": 53,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 3.9,
+          "sim_noise": 0.12,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 2.8,
+            "LL": 2.2
+          },
+          "machine_id": "GEN2"
+        },
+        {
+          "tag": "GEN2.CW.TEMP",
+          "desc": "Generator 2 Jacket CW Temp",
+          "address": 54,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 73,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 92,
+            "H": 86,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "GEN2"
+        },
+        {
+          "tag": "GEN2.EXH.TEMP",
+          "desc": "Generator 2 Exhaust Gas Temp",
+          "address": 55,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 325,
+          "sim_noise": 6,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "GEN2"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-GEN",
+      "name": "Generators \u00e2\u20ac\u201c Digital Inputs",
+      "type": "DI",
+      "group": "power",
+      "points": [
+        {
+          "tag": "GEN2.TRIP",
+          "desc": "Generator 2 Trip",
+          "address": 13,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "GEN2"
+        },
+        {
+          "tag": "GEN2.RUN",
+          "desc": "Generator 2 Running",
+          "address": 14,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "GEN2"
+        },
+        {
+          "tag": "SWBD.BLACKOUT",
+          "desc": "Main Switchboard Blackout",
+          "address": 22,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "SWBD"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-BOILER",
+      "name": "Auxiliary Boiler \u00e2\u20ac\u201c Analog Parameters",
+      "type": "AI",
+      "group": "boiler",
+      "points": [
+        {
+          "tag": "BLR.STEAM.PRESS",
+          "desc": "Boiler Steam Pressure",
+          "address": 56,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 6.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 8.5,
+            "H": 8.0,
+            "L": 4.0,
+            "LL": 3.0
+          },
+          "machine_id": "BOILER"
+        },
+        {
+          "tag": "BLR.WTR.LVL",
+          "desc": "Boiler Water Level",
+          "address": 57,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 58,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": 90,
+            "H": 80,
+            "L": 30,
+            "LL": 20
+          },
+          "machine_id": "BOILER"
+        },
+        {
+          "tag": "BLR.EXH.TEMP",
+          "desc": "Boiler Exhaust Gas Temp",
+          "address": 58,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 260,
+          "sim_noise": 6,
+          "alarm": {
+            "HH": 340,
+            "H": 310,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "BOILER"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-BOILER",
+      "name": "Auxiliary Boiler \u00e2\u20ac\u201c Digital Inputs",
+      "type": "DI",
+      "group": "boiler",
+      "points": [
+        {
+          "tag": "BLR.FLAME.FAIL",
+          "desc": "Boiler Flame Failure",
+          "address": 15,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "BOILER"
+        },
+        {
+          "tag": "BLR.LOW.WTR.CUTOUT",
+          "desc": "Boiler Low Water Cut-Out Tripped",
+          "address": 16,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "BOILER"
+        }
+      ]
+    },
+        {
+      "module_id": "AI-IGG",
+      "name": "Inert Gas Generator \u00e2\u20ac\u201c Analog Parameters",
+      "type": "AI",
+      "group": "igg",
+      "points": [
+        {
+          "tag": "IGG.O2",
+          "desc": "Inert Gas Oxygen Content",
+          "address": 59,
+          "unit": "%O2",
+          "scale": 0.01,
+          "sim_center": 3.5,
+          "sim_noise": 0.4,
+          "alarm": {
+            "HH": 8.0,
+            "H": 5.0,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.PRESS",
+          "desc": "Inert Gas Supply Pressure",
+          "address": 60,
+          "unit": "bar",
+          "scale": 0.001,
+          "sim_center": 0.25,
+          "sim_noise": 0.02,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 0.1,
+            "LL": 0.05
+          },
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.DECKSEAL.LVL",
+          "desc": "Deck Seal Water Level",
+          "address": 61,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 72,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 40,
+            "LL": 25
+          },
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.HC%",
+          "desc": "Inert Gas Hydrocarbon Content",
+          "address": 68,
+          "unit": "%",
+          "scale": 0.01,
+          "sim_center": 2.0,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": 5.0,
+            "H": 3.0,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.TEMP_OUT",
+          "desc": "IGG Outlet Gas Temperature",
+          "address": 69,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 65,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": 120,
+            "H": 95,
+            "L": 30,
+            "LL": 20
+          },
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.TEMP_SCRUB_IN",
+          "desc": "Scrubber Inlet Gas Temperature",
+          "address": 70,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 70,
+          "sim_noise": 4,
+          "alarm": {
+            "HH": 120,
+            "H": 95,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.PV_VALVE_PRESS",
+          "desc": "PV Valve Pressure",
+          "address": 71,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 2.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 4.5,
+            "H": 3.8,
+            "L": 1.5,
+            "LL": null
+          },
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.SCRUBBER_PDIFF",
+          "desc": "Scrubber Pressure Differential",
+          "address": 72,
+          "unit": "bar",
+          "scale": 0.001,
+          "sim_center": 0.12,
+          "sim_noise": 0.015,
+          "alarm": {
+            "HH": 0.45,
+            "H": 0.30,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "IGG"
+        }
+      ]
+    },
+        {
+      "module_id": "DI-IGG",
+      "name": "Inert Gas Generator \u00e2\u20ac\u201c Digital Inputs",
+      "type": "DI",
+      "group": "igg",
+      "points": [
+        {
+          "tag": "IGG.BLOWER.RUN",
+          "desc": "IGG Blower Running",
+          "address": 17,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.FAULT",
+          "desc": "IGG System Fault",
+          "address": 18,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.SEA_SUPPLY_VALVE",
+          "desc": "Sea Water Supply Valve Open",
+          "address": 70,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.N2_SUPPLY_VALVE",
+          "desc": "Nitrogen Supply Valve Open",
+          "address": 71,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.BLOWER_FAULT",
+          "desc": "IGG Blower Fault Trip",
+          "address": 72,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.SCRUBBER.HIGH_LVL",
+          "desc": "Scrubber Sump High Level",
+          "address": 73,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.DEMIST.HIGH_LVL",
+          "desc": "Demister High Level",
+          "address": 74,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.HC_LOW_FLAME",
+          "desc": "Low HC Flame Detector Alarm",
+          "address": 75,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "IGG"
+        },
+        {
+          "tag": "IGG.PV_BREAKER",
+          "desc": "PV Breaker Valve Status",
+          "address": 76,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "IGG"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-SAFETY",
+      "name": "Safety & Environment \u00e2\u20ac\u201c Digital Inputs",
+      "type": "DI",
+      "group": "safety",
+      "points": [
+        {
+          "tag": "PUMPROOM.BILGE.HI",
+          "desc": "Pump Room Bilge High Level",
+          "address": 6,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "safety_zone": "pumproom"
+        },
+        {
+          "tag": "STEERGEAR.BILGE.HI",
+          "desc": "Steering Gear Room Bilge High Level",
+          "address": 7,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "safety_zone": "steergear"
+        },
+        {
+          "tag": "FIRE.Z2",
+          "desc": "Fire Detection Zone 2 (Accommodation)",
+          "address": 8,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "safety_zone": "accommodation"
+        },
+        {
+          "tag": "FIRE.Z3",
+          "desc": "Fire Detection Zone 3 (Cargo Deck / Pump Room)",
+          "address": 9,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "safety_zone": "cargodeck"
+        },
+        {
+          "tag": "WTD.COLLISION",
+          "desc": "Collision Bulkhead WT Door \u00e2\u20ac\u201c Open",
+          "address": 10,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "safety_zone": "wtdoor"
+        },
+        {
+          "tag": "WTD.ENGROOM",
+          "desc": "Engine Room WT Door \u00e2\u20ac\u201c Open",
+          "address": 11,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "safety_zone": "wtdoor"
+        },
+        {
+          "tag": "WTD.STEERGEAR",
+          "desc": "Steering Gear WT Door \u00e2\u20ac\u201c Open",
+          "address": 12,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "safety_zone": "wtdoor"
+        }
+      ]
+    },
+    {
+      "module_id": "DO-SAFETY",
+      "name": "Safety \u00e2\u20ac\u201c Control Outputs",
+      "type": "DO",
+      "group": "safety",
+      "points": [
+        {
+          "tag": "WTD.CLOSE.ALL",
+          "desc": "Watertight Doors \u00e2\u20ac\u201c Close All Command",
+          "address": 3
+        },
+        {
+          "tag": "GA.ACCOM",
+          "desc": "Accommodation General Alarm Horn",
+          "address": 4
+        }
+      ]
+    },
+    {
+      "module_id": "AI-NAV",
+      "name": "Navigation \u00e2\u20ac\u201c BNWAS Analog Parameters",
+      "type": "AI",
+      "group": "navigation",
+      "points": [
+        {
+          "tag": "BNWAS.TIMER",
+          "desc": "BNWAS Watch Timer Remaining",
+          "address": 67,
+          "unit": "s",
+          "scale": 1,
+          "sim_center": 90,
+          "sim_noise": 35,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 20,
+            "LL": 5
+          }
+        }
+      ]
+    },
+    {
+      "module_id": "DI-NAV",
+      "name": "Navigation \u00e2\u20ac\u201c BNWAS / Bridge Alerts",
+      "type": "DI",
+      "group": "navigation",
+      "points": [
+        {
+          "tag": "BNWAS.STAGE1",
+          "desc": "BNWAS Stage 1 \u00e2\u20ac\u201c Bridge Audible/Visual Warning",
+          "address": 19,
+          "alarm_state": 1,
+          "priority": "WARNING"
+        },
+        {
+          "tag": "BNWAS.STAGE2",
+          "desc": "BNWAS Stage 2 \u00e2\u20ac\u201c Backup Officer / Master Call",
+          "address": 20,
+          "alarm_state": 1,
+          "priority": "CRITICAL"
+        },
+        {
+          "tag": "NAV.BRIDGE.ALERT",
+          "desc": "Bridge Navigational Alert Active (BAM)",
+          "address": 21,
+          "alarm_state": 1,
+          "priority": "WARNING"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-CARGO",
+      "name": "Cargo Tanks \u00e2\u20ac\u201c Level & Temp",
+      "type": "AI",
+      "group": "cargo",
+      "points": [
+        {
+          "tag": "CT1.LVL",
+          "desc": "No.1 Cargo Tank Level",
+          "address": 20,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 84,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 95,
+            "H": 92,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT1",
+          "tank_name": "No.1 Cargo Tank",
+          "role": "level"
+        },
+        {
+          "tag": "CT1.TEMP",
+          "desc": "No.1 Cargo Tank Temp",
+          "address": 21,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 34,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 60,
+            "H": 55,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT1",
+          "tank_name": "No.1 Cargo Tank",
+          "role": "temp"
+        },
+        {
+          "tag": "CT2.LVL",
+          "desc": "No.2 Cargo Tank Level",
+          "address": 22,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 78,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 95,
+            "H": 92,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT2",
+          "tank_name": "No.2 Cargo Tank",
+          "role": "level"
+        },
+        {
+          "tag": "CT2.TEMP",
+          "desc": "No.2 Cargo Tank Temp",
+          "address": 23,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 33,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 60,
+            "H": 55,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT2",
+          "tank_name": "No.2 Cargo Tank",
+          "role": "temp"
+        },
+        {
+          "tag": "CT3.LVL",
+          "desc": "No.3 Cargo Tank Level",
+          "address": 24,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 96,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 95,
+            "H": 92,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT3",
+          "tank_name": "No.3 Cargo Tank",
+          "role": "level"
+        },
+        {
+          "tag": "CT3.TEMP",
+          "desc": "No.3 Cargo Tank Temp",
+          "address": 25,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 35,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 60,
+            "H": 55,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT3",
+          "tank_name": "No.3 Cargo Tank",
+          "role": "temp"
+        },
+        {
+          "tag": "CT4.LVL",
+          "desc": "No.4 Cargo Tank Level",
+          "address": 26,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 40,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 95,
+            "H": 92,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT4",
+          "tank_name": "No.4 Cargo Tank",
+          "role": "level"
+        },
+        {
+          "tag": "CT4.TEMP",
+          "desc": "No.4 Cargo Tank Temp",
+          "address": 27,
+          "unit": "\u00c2\u00b0C",
+          "scale": 0.1,
+          "sim_center": 30,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 60,
+            "H": 55,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "CT4",
+          "tank_name": "No.4 Cargo Tank",
+          "role": "temp"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-BALLAST",
+      "name": "Ballast Water Tanks \u00e2\u20ac\u201c Level",
+      "type": "AI",
+      "group": "ballast",
+      "points": [
+        {
+          "tag": "FP.LVL",
+          "desc": "Fore Peak Tank Level",
+          "address": 40,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 45,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 98,
+            "H": 95,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "FP",
+          "tank_name": "Fore Peak Tank",
+          "role": "level"
+        },
+        {
+          "tag": "AP.LVL",
+          "desc": "Aft Peak Tank Level",
+          "address": 41,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 55,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 98,
+            "H": 95,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "AP",
+          "tank_name": "Aft Peak Tank",
+          "role": "level"
+        },
+        {
+          "tag": "WB1P.LVL",
+          "desc": "WB Tank 1 Port Level",
+          "address": 42,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 30,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 98,
+            "H": 95,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "WB1P",
+          "tank_name": "WB Tank 1 (Port)",
+          "role": "level"
+        },
+        {
+          "tag": "WB1S.LVL",
+          "desc": "WB Tank 1 Stbd Level",
+          "address": 43,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 97,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 98,
+            "H": 95,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "WB1S",
+          "tank_name": "WB Tank 1 (Stbd)",
+          "role": "level"
+        },
+        {
+          "tag": "WB2P.LVL",
+          "desc": "WB Tank 2 Port Level",
+          "address": 44,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 60,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 98,
+            "H": 95,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "WB2P",
+          "tank_name": "WB Tank 2 (Port)",
+          "role": "level"
+        },
+        {
+          "tag": "WB2S.LVL",
+          "desc": "WB Tank 2 Stbd Level",
+          "address": 45,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 58,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": 98,
+            "H": 95,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "WB2S",
+          "tank_name": "WB Tank 2 (Stbd)",
+          "role": "level"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-FUEL",
+      "name": "Fuel Oil Storage Tanks \u00e2\u20ac\u201c Level",
+      "type": "AI",
+      "group": "fuel",
+      "points": [
+        {
+          "tag": "FO.STOR1.LVL",
+          "desc": "Fuel Oil Storage Tank 1 Level",
+          "address": 62,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 68,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 95,
+            "H": 90,
+            "L": 15,
+            "LL": 8
+          },
+          "tank_id": "FOS1",
+          "tank_name": "Fuel Oil Storage Tank 1",
+          "role": "level"
+        },
+        {
+          "tag": "FO.STOR2.LVL",
+          "desc": "Fuel Oil Storage Tank 2 Level",
+          "address": 63,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 54,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 95,
+            "H": 90,
+            "L": 15,
+            "LL": 8
+          },
+          "tank_id": "FOS2",
+          "tank_name": "Fuel Oil Storage Tank 2",
+          "role": "level"
+        },
+        {
+          "tag": "DO.STOR.LVL",
+          "desc": "Diesel Oil Storage Tank Level",
+          "address": 64,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 72,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 95,
+            "H": 90,
+            "L": 15,
+            "LL": 8
+          },
+          "tank_id": "DOS1",
+          "tank_name": "Diesel Oil Storage Tank",
+          "role": "level"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-FRESHWATER",
+      "name": "Fresh Water Tanks \u00e2\u20ac\u201c Level",
+      "type": "AI",
+      "group": "freshwater",
+      "points": [
+        {
+          "tag": "FW1.LVL",
+          "desc": "Potable Fresh Water Tank 1 Level",
+          "address": 65,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 76,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 20,
+            "LL": 10
+          },
+          "tank_id": "FW1",
+          "tank_name": "Fresh Water Tank 1",
+          "role": "level"
+        },
+        {
+          "tag": "FW2.LVL",
+          "desc": "Distilled/Fresh Water Tank 2 Level",
+          "address": 66,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 64,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 20,
+            "LL": 10
+          },
+          "tank_id": "FW2",
+          "tank_name": "Fresh Water Tank 2",
+          "role": "level"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-AUX1",
+      "name": "Aux Generator AUX1 - Analog Parameters",
+      "type": "AI",
+      "group": "auxgen",
+      "points": [
+        {
+          "tag": "AUX1.KW",
+          "desc": "AUX1 Generator Output",
+          "address": 80,
+          "unit": "kW",
+          "scale": 1,
+          "sim_center": 300,
+          "sim_noise": 25,
+          "alarm": {
+            "HH": 700,
+            "H": 650,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.RPM",
+          "desc": "AUX1 Speed",
+          "address": 81,
+          "unit": "RPM",
+          "scale": 1,
+          "sim_center": 1800,
+          "sim_noise": 15,
+          "alarm": {
+            "HH": 1980,
+            "H": 1900,
+            "L": 1650,
+            "LL": 1600
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.LO.P",
+          "desc": "AUX1 Lube Oil Pressure",
+          "address": 82,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 3.8,
+          "sim_noise": 0.15,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 2.8,
+            "LL": 2.2
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.LO.T",
+          "desc": "AUX1 Lube Oil Temp",
+          "address": 83,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 58,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 82,
+            "H": 76,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.CW.T",
+          "desc": "AUX1 Jacket CW Temp",
+          "address": 84,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 74,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 92,
+            "H": 86,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.FO.T",
+          "desc": "AUX1 Fuel Oil Temp",
+          "address": 85,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 42,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 70,
+            "H": 60,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.EXH.T1",
+          "desc": "AUX1 Exhaust Temp Cyl 1",
+          "address": 86,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 330,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.EXH.T2",
+          "desc": "AUX1 Exhaust Temp Cyl 2",
+          "address": 87,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 328,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.EXH.T3",
+          "desc": "AUX1 Exhaust Temp Cyl 3",
+          "address": 88,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 332,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.EXH.T4",
+          "desc": "AUX1 Exhaust Temp Cyl 4",
+          "address": 89,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 329,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.EXH.T5",
+          "desc": "AUX1 Exhaust Temp Cyl 5",
+          "address": 90,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 331,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.EXH.T6",
+          "desc": "AUX1 Exhaust Temp Cyl 6",
+          "address": 91,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 327,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX1"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-AUX2",
+      "name": "Aux Generator AUX2 - Analog Parameters",
+      "type": "AI",
+      "group": "auxgen",
+      "points": [
+        {
+          "tag": "AUX2.KW",
+          "desc": "AUX2 Generator Output",
+          "address": 100,
+          "unit": "kW",
+          "scale": 1,
+          "sim_center": 350,
+          "sim_noise": 25,
+          "alarm": {
+            "HH": 700,
+            "H": 650,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.RPM",
+          "desc": "AUX2 Speed",
+          "address": 101,
+          "unit": "RPM",
+          "scale": 1,
+          "sim_center": 1800,
+          "sim_noise": 15,
+          "alarm": {
+            "HH": 1980,
+            "H": 1900,
+            "L": 1650,
+            "LL": 1600
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.LO.P",
+          "desc": "AUX2 Lube Oil Pressure",
+          "address": 102,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 3.8,
+          "sim_noise": 0.15,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 2.8,
+            "LL": 2.2
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.LO.T",
+          "desc": "AUX2 Lube Oil Temp",
+          "address": 103,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 58,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 82,
+            "H": 76,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.CW.T",
+          "desc": "AUX2 Jacket CW Temp",
+          "address": 104,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 74,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 92,
+            "H": 86,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.FO.T",
+          "desc": "AUX2 Fuel Oil Temp",
+          "address": 105,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 42,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 70,
+            "H": 60,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.EXH.T1",
+          "desc": "AUX2 Exhaust Temp Cyl 1",
+          "address": 106,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 330,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.EXH.T2",
+          "desc": "AUX2 Exhaust Temp Cyl 2",
+          "address": 107,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 328,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.EXH.T3",
+          "desc": "AUX2 Exhaust Temp Cyl 3",
+          "address": 108,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 332,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.EXH.T4",
+          "desc": "AUX2 Exhaust Temp Cyl 4",
+          "address": 109,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 329,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.EXH.T5",
+          "desc": "AUX2 Exhaust Temp Cyl 5",
+          "address": 110,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 331,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.EXH.T6",
+          "desc": "AUX2 Exhaust Temp Cyl 6",
+          "address": 111,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 327,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX2"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-AUX3",
+      "name": "Aux Generator AUX3 - Analog Parameters",
+      "type": "AI",
+      "group": "auxgen",
+      "points": [
+        {
+          "tag": "AUX3.KW",
+          "desc": "AUX3 Generator Output",
+          "address": 120,
+          "unit": "kW",
+          "scale": 1,
+          "sim_center": 400,
+          "sim_noise": 25,
+          "alarm": {
+            "HH": 700,
+            "H": 650,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.RPM",
+          "desc": "AUX3 Speed",
+          "address": 121,
+          "unit": "RPM",
+          "scale": 1,
+          "sim_center": 1800,
+          "sim_noise": 15,
+          "alarm": {
+            "HH": 1980,
+            "H": 1900,
+            "L": 1650,
+            "LL": 1600
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.LO.P",
+          "desc": "AUX3 Lube Oil Pressure",
+          "address": 122,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 3.8,
+          "sim_noise": 0.15,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 2.8,
+            "LL": 2.2
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.LO.T",
+          "desc": "AUX3 Lube Oil Temp",
+          "address": 123,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 58,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 82,
+            "H": 76,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.CW.T",
+          "desc": "AUX3 Jacket CW Temp",
+          "address": 124,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 74,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 92,
+            "H": 86,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.FO.T",
+          "desc": "AUX3 Fuel Oil Temp",
+          "address": 125,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 42,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 70,
+            "H": 60,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.EXH.T1",
+          "desc": "AUX3 Exhaust Temp Cyl 1",
+          "address": 126,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 330,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.EXH.T2",
+          "desc": "AUX3 Exhaust Temp Cyl 2",
+          "address": 127,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 328,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.EXH.T3",
+          "desc": "AUX3 Exhaust Temp Cyl 3",
+          "address": 128,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 332,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.EXH.T4",
+          "desc": "AUX3 Exhaust Temp Cyl 4",
+          "address": 129,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 329,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.EXH.T5",
+          "desc": "AUX3 Exhaust Temp Cyl 5",
+          "address": 130,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 331,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.EXH.T6",
+          "desc": "AUX3 Exhaust Temp Cyl 6",
+          "address": 131,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 327,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 420,
+            "H": 390,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX3"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-AUX1",
+      "name": "Aux Generator AUX1 - Status Inputs",
+      "type": "DI",
+      "group": "auxgen",
+      "points": [
+        {
+          "tag": "AUX1.STOPPED",
+          "desc": "AUX1 Status STOPPED",
+          "address": 30,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.RUN",
+          "desc": "AUX1 Status RUN",
+          "address": 31,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.REMOTE",
+          "desc": "AUX1 Mode REMOTE",
+          "address": 32,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.LOCAL",
+          "desc": "AUX1 Mode LOCAL",
+          "address": 33,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX1"
+        },
+        {
+          "tag": "AUX1.FAULT",
+          "desc": "AUX1 Fault",
+          "address": 34,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "AUX1"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-AUX2",
+      "name": "Aux Generator AUX2 - Status Inputs",
+      "type": "DI",
+      "group": "auxgen",
+      "points": [
+        {
+          "tag": "AUX2.STOPPED",
+          "desc": "AUX2 Status STOPPED",
+          "address": 40,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.RUN",
+          "desc": "AUX2 Status RUN",
+          "address": 41,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.REMOTE",
+          "desc": "AUX2 Mode REMOTE",
+          "address": 42,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.LOCAL",
+          "desc": "AUX2 Mode LOCAL",
+          "address": 43,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX2"
+        },
+        {
+          "tag": "AUX2.FAULT",
+          "desc": "AUX2 Fault",
+          "address": 44,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "AUX2"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-AUX3",
+      "name": "Aux Generator AUX3 - Status Inputs",
+      "type": "DI",
+      "group": "auxgen",
+      "points": [
+        {
+          "tag": "AUX3.STOPPED",
+          "desc": "AUX3 Status STOPPED",
+          "address": 50,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.RUN",
+          "desc": "AUX3 Status RUN",
+          "address": 51,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.REMOTE",
+          "desc": "AUX3 Mode REMOTE",
+          "address": 52,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.LOCAL",
+          "desc": "AUX3 Mode LOCAL",
+          "address": 53,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX3"
+        },
+        {
+          "tag": "AUX3.FAULT",
+          "desc": "AUX3 Fault",
+          "address": 54,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "AUX3"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-COMP",
+      "name": "Compressors - Analog Parameters",
+      "type": "AI",
+      "group": "compressors",
+      "points": [
+        {
+          "tag": "COMP1.STRLMT",
+          "desc": "Compressor 1 Start Limit",
+          "address": 140,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 7.5,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 6.0,
+            "LL": 5.0
+          },
+          "machine_id": "COMP1"
+        },
+        {
+          "tag": "COMP1.STPLMT",
+          "desc": "Compressor 1 Stop Limit",
+          "address": 141,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 8.5,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": 10.0,
+            "H": 9.5,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "COMP1"
+        },
+        {
+          "tag": "COMP2.STRLMT",
+          "desc": "Compressor 2 Start Limit",
+          "address": 142,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 7.5,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 6.0,
+            "LL": 5.0
+          },
+          "machine_id": "COMP2"
+        },
+        {
+          "tag": "COMP2.STPLMT",
+          "desc": "Compressor 2 Stop Limit",
+          "address": 143,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 8.5,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": 10.0,
+            "H": 9.5,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "COMP2"
+        },
+        {
+          "tag": "TUC.STRLMT",
+          "desc": "Turbo Compressor Start Limit",
+          "address": 144,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 4.0,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 3.0,
+            "LL": 2.5
+          },
+          "machine_id": "TUC"
+        },
+        {
+          "tag": "TUC.STPLMT",
+          "desc": "Turbo Compressor Stop Limit",
+          "address": 145,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 5.0,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 7.0,
+            "H": 6.0,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "TUC"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-COMP",
+      "name": "Compressors - Status Inputs",
+      "type": "DI",
+      "group": "compressors",
+      "points": [
+        {
+          "tag": "COMP1.RUN",
+          "desc": "Compressor 1 Running",
+          "address": 60,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "COMP1"
+        },
+        {
+          "tag": "COMP1.FAULT",
+          "desc": "Compressor 1 Fault",
+          "address": 61,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "COMP1"
+        },
+        {
+          "tag": "COMP2.RUN",
+          "desc": "Compressor 2 Running",
+          "address": 62,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "COMP2"
+        },
+        {
+          "tag": "COMP2.FAULT",
+          "desc": "Compressor 2 Fault",
+          "address": 63,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "COMP2"
+        },
+        {
+          "tag": "TUC.RUN",
+          "desc": "Turbo Compressor Running",
+          "address": 64,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TUC"
+        },
+        {
+          "tag": "TUC.FAULT",
+          "desc": "Turbo Compressor Fault",
+          "address": 65,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "TUC"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-AIRREC",
+      "name": "Air Receivers - Pressure Levels",
+      "type": "AI",
+      "group": "airsystem",
+      "points": [
+        {
+          "tag": "ME.START.AIR1.P",
+          "desc": "M/E Start Air Receiver 1 Pressure",
+          "address": 150,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 30,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 20,
+            "LL": 15
+          },
+          "machine_id": "AIRREC"
+        },
+        {
+          "tag": "ME.START.AIR2.P",
+          "desc": "M/E Start Air Receiver 2 Pressure",
+          "address": 151,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 28,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 20,
+            "LL": 15
+          },
+          "machine_id": "AIRREC"
+        },
+        {
+          "tag": "AE.START.AIR.P",
+          "desc": "A/E Start Air Receiver Pressure",
+          "address": 152,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 25,
+          "sim_noise": 1,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 15,
+            "LL": 10
+          },
+          "machine_id": "AIRREC"
+        },
+        {
+          "tag": "INST.AIR.P",
+          "desc": "Instrument Air Receiver Pressure",
+          "address": 153,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 7,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 5,
+            "LL": 4
+          },
+          "machine_id": "AIRREC"
+        },
+        {
+          "tag": "ME.START.AIR1.LVL",
+          "desc": "M/E Start Air Receiver 1 Level",
+          "address": 154,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 85,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 40,
+            "LL": 20
+          },
+          "machine_id": "AIRREC"
+        },
+        {
+          "tag": "ME.START.AIR2.LVL",
+          "desc": "M/E Start Air Receiver 2 Level",
+          "address": 155,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 82,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 40,
+            "LL": 20
+          },
+          "machine_id": "AIRREC"
+        },
+        {
+          "tag": "AE.START.AIR.LVL",
+          "desc": "A/E Start Air Receiver Level",
+          "address": 156,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 78,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 20,
+            "LL": 10
+          },
+          "machine_id": "AIRREC"
+        },
+        {
+          "tag": "INST.AIR.LVL",
+          "desc": "Instrument Air Receiver Level",
+          "address": 157,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 88,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 8,
+            "LL": 5
+          },
+          "machine_id": "AIRREC"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-ERTANKS",
+      "name": "Engine Room Tanks - Level & Temp",
+      "type": "AI",
+      "group": "ertanks",
+      "points": [
+        {
+          "tag": "ER01.LVL",
+          "desc": "ER Tank 01 Level",
+          "address": 160,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 300.0,
+          "sim_noise": 10.0,
+          "alarm": {
+            "HH": 475.0,
+            "H": 450.0,
+            "L": 50.0,
+            "LL": 25.0
+          },
+          "tank_id": "ER01",
+          "tank_name": "ER Tank 01",
+          "role": "level",
+          "capacity_m3": 500.0
+        },
+        {
+          "tag": "ER01.TEMP",
+          "desc": "ER Tank 01 Temp",
+          "address": 161,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER01",
+          "tank_name": "ER Tank 01",
+          "role": "temp"
+        },
+        {
+          "tag": "ER02.LVL",
+          "desc": "ER Tank 02 Level",
+          "address": 162,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 60.0,
+          "sim_noise": 2.0,
+          "alarm": {
+            "HH": 95.0,
+            "H": 90.0,
+            "L": 10.0,
+            "LL": 5.0
+          },
+          "tank_id": "ER02",
+          "tank_name": "ER Tank 02",
+          "role": "level",
+          "capacity_m3": 100.0
+        },
+        {
+          "tag": "ER02.TEMP",
+          "desc": "ER Tank 02 Temp",
+          "address": 163,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER02",
+          "tank_name": "ER Tank 02",
+          "role": "temp"
+        },
+        {
+          "tag": "ER03.LVL",
+          "desc": "ER Tank 03 Level",
+          "address": 164,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 360.0,
+          "sim_noise": 12.0,
+          "alarm": {
+            "HH": 570.0,
+            "H": 540.0,
+            "L": 60.0,
+            "LL": 30.0
+          },
+          "tank_id": "ER03",
+          "tank_name": "ER Tank 03",
+          "role": "level",
+          "capacity_m3": 600.0
+        },
+        {
+          "tag": "ER03.TEMP",
+          "desc": "ER Tank 03 Temp",
+          "address": 165,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER03",
+          "tank_name": "ER Tank 03",
+          "role": "temp"
+        },
+        {
+          "tag": "ER04.LVL",
+          "desc": "ER Tank 04 Level",
+          "address": 166,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 300.0,
+          "sim_noise": 10.0,
+          "alarm": {
+            "HH": 475.0,
+            "H": 450.0,
+            "L": 50.0,
+            "LL": 25.0
+          },
+          "tank_id": "ER04",
+          "tank_name": "ER Tank 04",
+          "role": "level",
+          "capacity_m3": 500.0
+        },
+        {
+          "tag": "ER04.TEMP",
+          "desc": "ER Tank 04 Temp",
+          "address": 167,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER04",
+          "tank_name": "ER Tank 04",
+          "role": "temp"
+        },
+        {
+          "tag": "ER05.LVL",
+          "desc": "ER Tank 05 Level",
+          "address": 168,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 60.0,
+          "sim_noise": 2.0,
+          "alarm": {
+            "HH": 95.0,
+            "H": 90.0,
+            "L": 10.0,
+            "LL": 5.0
+          },
+          "tank_id": "ER05",
+          "tank_name": "ER Tank 05",
+          "role": "level",
+          "capacity_m3": 100.0
+        },
+        {
+          "tag": "ER05.TEMP",
+          "desc": "ER Tank 05 Temp",
+          "address": 169,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER05",
+          "tank_name": "ER Tank 05",
+          "role": "temp"
+        },
+        {
+          "tag": "ER06.LVL",
+          "desc": "ER Tank 06 Level",
+          "address": 170,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 360.0,
+          "sim_noise": 12.0,
+          "alarm": {
+            "HH": 570.0,
+            "H": 540.0,
+            "L": 60.0,
+            "LL": 30.0
+          },
+          "tank_id": "ER06",
+          "tank_name": "ER Tank 06",
+          "role": "level",
+          "capacity_m3": 600.0
+        },
+        {
+          "tag": "ER06.TEMP",
+          "desc": "ER Tank 06 Temp",
+          "address": 171,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER06",
+          "tank_name": "ER Tank 06",
+          "role": "temp"
+        },
+        {
+          "tag": "ER07.LVL",
+          "desc": "ER Tank 07 Level",
+          "address": 172,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 300.0,
+          "sim_noise": 10.0,
+          "alarm": {
+            "HH": 475.0,
+            "H": 450.0,
+            "L": 50.0,
+            "LL": 25.0
+          },
+          "tank_id": "ER07",
+          "tank_name": "ER Tank 07",
+          "role": "level",
+          "capacity_m3": 500.0
+        },
+        {
+          "tag": "ER07.TEMP",
+          "desc": "ER Tank 07 Temp",
+          "address": 173,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER07",
+          "tank_name": "ER Tank 07",
+          "role": "temp"
+        },
+        {
+          "tag": "ER08.LVL",
+          "desc": "ER Tank 08 Level",
+          "address": 174,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 60.0,
+          "sim_noise": 2.0,
+          "alarm": {
+            "HH": 95.0,
+            "H": 90.0,
+            "L": 10.0,
+            "LL": 5.0
+          },
+          "tank_id": "ER08",
+          "tank_name": "ER Tank 08",
+          "role": "level",
+          "capacity_m3": 100.0
+        },
+        {
+          "tag": "ER08.TEMP",
+          "desc": "ER Tank 08 Temp",
+          "address": 175,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER08",
+          "tank_name": "ER Tank 08",
+          "role": "temp"
+        },
+        {
+          "tag": "ER09.LVL",
+          "desc": "ER Tank 09 Level",
+          "address": 176,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 360.0,
+          "sim_noise": 12.0,
+          "alarm": {
+            "HH": 570.0,
+            "H": 540.0,
+            "L": 60.0,
+            "LL": 30.0
+          },
+          "tank_id": "ER09",
+          "tank_name": "ER Tank 09",
+          "role": "level",
+          "capacity_m3": 600.0
+        },
+        {
+          "tag": "ER09.TEMP",
+          "desc": "ER Tank 09 Temp",
+          "address": 177,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER09",
+          "tank_name": "ER Tank 09",
+          "role": "temp"
+        },
+        {
+          "tag": "ER10.LVL",
+          "desc": "ER Tank 10 Level",
+          "address": 178,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 300.0,
+          "sim_noise": 10.0,
+          "alarm": {
+            "HH": 475.0,
+            "H": 450.0,
+            "L": 50.0,
+            "LL": 25.0
+          },
+          "tank_id": "ER10",
+          "tank_name": "ER Tank 10",
+          "role": "level",
+          "capacity_m3": 500.0
+        },
+        {
+          "tag": "ER10.TEMP",
+          "desc": "ER Tank 10 Temp",
+          "address": 179,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER10",
+          "tank_name": "ER Tank 10",
+          "role": "temp"
+        },
+        {
+          "tag": "ER11.LVL",
+          "desc": "ER Tank 11 Level",
+          "address": 180,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 60.0,
+          "sim_noise": 2.0,
+          "alarm": {
+            "HH": 95.0,
+            "H": 90.0,
+            "L": 10.0,
+            "LL": 5.0
+          },
+          "tank_id": "ER11",
+          "tank_name": "ER Tank 11",
+          "role": "level",
+          "capacity_m3": 100.0
+        },
+        {
+          "tag": "ER11.TEMP",
+          "desc": "ER Tank 11 Temp",
+          "address": 181,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER11",
+          "tank_name": "ER Tank 11",
+          "role": "temp"
+        },
+        {
+          "tag": "ER12.LVL",
+          "desc": "ER Tank 12 Level",
+          "address": 182,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 360.0,
+          "sim_noise": 12.0,
+          "alarm": {
+            "HH": 570.0,
+            "H": 540.0,
+            "L": 60.0,
+            "LL": 30.0
+          },
+          "tank_id": "ER12",
+          "tank_name": "ER Tank 12",
+          "role": "level",
+          "capacity_m3": 600.0
+        },
+        {
+          "tag": "ER12.TEMP",
+          "desc": "ER Tank 12 Temp",
+          "address": 183,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER12",
+          "tank_name": "ER Tank 12",
+          "role": "temp"
+        },
+        {
+          "tag": "ER13.LVL",
+          "desc": "ER Tank 13 Level",
+          "address": 184,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 300.0,
+          "sim_noise": 10.0,
+          "alarm": {
+            "HH": 475.0,
+            "H": 450.0,
+            "L": 50.0,
+            "LL": 25.0
+          },
+          "tank_id": "ER13",
+          "tank_name": "ER Tank 13",
+          "role": "level",
+          "capacity_m3": 500.0
+        },
+        {
+          "tag": "ER13.TEMP",
+          "desc": "ER Tank 13 Temp",
+          "address": 185,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER13",
+          "tank_name": "ER Tank 13",
+          "role": "temp"
+        },
+        {
+          "tag": "ER14.LVL",
+          "desc": "ER Tank 14 Level",
+          "address": 186,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 60.0,
+          "sim_noise": 2.0,
+          "alarm": {
+            "HH": 95.0,
+            "H": 90.0,
+            "L": 10.0,
+            "LL": 5.0
+          },
+          "tank_id": "ER14",
+          "tank_name": "ER Tank 14",
+          "role": "level",
+          "capacity_m3": 100.0
+        },
+        {
+          "tag": "ER14.TEMP",
+          "desc": "ER Tank 14 Temp",
+          "address": 187,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER14",
+          "tank_name": "ER Tank 14",
+          "role": "temp"
+        },
+        {
+          "tag": "ER15.LVL",
+          "desc": "ER Tank 15 Level",
+          "address": 188,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 360.0,
+          "sim_noise": 12.0,
+          "alarm": {
+            "HH": 570.0,
+            "H": 540.0,
+            "L": 60.0,
+            "LL": 30.0
+          },
+          "tank_id": "ER15",
+          "tank_name": "ER Tank 15",
+          "role": "level",
+          "capacity_m3": 600.0
+        },
+        {
+          "tag": "ER15.TEMP",
+          "desc": "ER Tank 15 Temp",
+          "address": 189,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER15",
+          "tank_name": "ER Tank 15",
+          "role": "temp"
+        },
+        {
+          "tag": "ER16.LVL",
+          "desc": "ER Tank 16 Level",
+          "address": 190,
+          "unit": "m3",
+          "scale": 0.1,
+          "sim_center": 300.0,
+          "sim_noise": 10.0,
+          "alarm": {
+            "HH": 475.0,
+            "H": 450.0,
+            "L": 50.0,
+            "LL": 25.0
+          },
+          "tank_id": "ER16",
+          "tank_name": "ER Tank 16",
+          "role": "level",
+          "capacity_m3": 500.0
+        },
+        {
+          "tag": "ER16.TEMP",
+          "desc": "ER Tank 16 Temp",
+          "address": 191,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 28,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 55,
+            "H": 48,
+            "L": null,
+            "LL": null
+          },
+          "tank_id": "ER16",
+          "tank_name": "ER Tank 16",
+          "role": "temp"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-CIRCPUMP",
+      "name": "Circulation Pumps - Status Inputs",
+      "type": "DI",
+      "group": "pumps",
+      "points": [
+        {
+          "tag": "FW.HT.PUMP1.RUN",
+          "desc": "FW HT Circ Pump 1 Running",
+          "address": 70,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "FWHT1"
+        },
+        {
+          "tag": "FW.HT.PUMP2.RUN",
+          "desc": "FW HT Circ Pump 2 Running",
+          "address": 71,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "FWHT2"
+        },
+        {
+          "tag": "FW.LT.PUMP1.RUN",
+          "desc": "FW LT Circ Pump 1 Running",
+          "address": 72,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "FWLT1"
+        },
+        {
+          "tag": "FW.LT.PUMP2.RUN",
+          "desc": "FW LT Circ Pump 2 Running",
+          "address": 73,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "FWLT2"
+        },
+        {
+          "tag": "SW.PUMP1.RUN",
+          "desc": "Sea Water Pump 1 Running",
+          "address": 74,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SWP1"
+        },
+        {
+          "tag": "SW.PUMP2.RUN",
+          "desc": "Sea Water Pump 2 Running",
+          "address": 75,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SWP2"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-AUXBLR",
+      "name": "Auxiliary Boilers - Analog Parameters",
+      "type": "AI",
+      "group": "auxboiler",
+      "points": [
+        {
+          "tag": "AUX_BLR1.PRESS",
+          "desc": "Aux Boiler 1 Steam Pressure",
+          "address": 200,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 7.5,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": 10.0,
+            "H": 9.0,
+            "L": 4.0,
+            "LL": 3.0
+          },
+          "machine_id": "AUX_BLR1"
+        },
+        {
+          "tag": "AUX_BLR1.LEVEL",
+          "desc": "Aux Boiler 1 Water Level",
+          "address": 201,
+          "unit": "mm",
+          "scale": 1,
+          "sim_center": 380,
+          "sim_noise": 15,
+          "alarm": {
+            "HH": 480,
+            "H": 450,
+            "L": 250,
+            "LL": 200
+          },
+          "machine_id": "AUX_BLR1"
+        },
+        {
+          "tag": "AUX_BLR2.PRESS",
+          "desc": "Aux Boiler 2 Steam Pressure",
+          "address": 202,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 7.2,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": 10.0,
+            "H": 9.0,
+            "L": 4.0,
+            "LL": 3.0
+          },
+          "machine_id": "AUX_BLR2"
+        },
+        {
+          "tag": "AUX_BLR2.LEVEL",
+          "desc": "Aux Boiler 2 Water Level",
+          "address": 203,
+          "unit": "mm",
+          "scale": 1,
+          "sim_center": 375,
+          "sim_noise": 15,
+          "alarm": {
+            "HH": 480,
+            "H": 450,
+            "L": 250,
+            "LL": 200
+          },
+          "machine_id": "AUX_BLR2"
+        },
+        {
+          "tag": "AUX_BLR1.FEED.T",
+          "desc": "Aux Boiler 1 Feed Water Temp",
+          "address": 204,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 85,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": 120,
+            "H": 105,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX_BLR1"
+        },
+        {
+          "tag": "AUX_BLR2.FEED.T",
+          "desc": "Aux Boiler 2 Feed Water Temp",
+          "address": 205,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 83,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": 120,
+            "H": 105,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "AUX_BLR2"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-AUXBLR",
+      "name": "Auxiliary Boilers - Status Inputs",
+      "type": "DI",
+      "group": "auxboiler",
+      "points": [
+        {
+          "tag": "AUX_BLR1.BURNER",
+          "desc": "Aux Boiler 1 Burner On",
+          "address": 80,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX_BLR1"
+        },
+        {
+          "tag": "AUX_BLR1.FLAME.OK",
+          "desc": "Aux Boiler 1 Flame OK",
+          "address": 81,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX_BLR1"
+        },
+        {
+          "tag": "AUX_BLR1.LOW.WTR",
+          "desc": "Aux Boiler 1 Low Water Alarm",
+          "address": 82,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "AUX_BLR1"
+        },
+        {
+          "tag": "AUX_BLR2.BURNER",
+          "desc": "Aux Boiler 2 Burner On",
+          "address": 83,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX_BLR2"
+        },
+        {
+          "tag": "AUX_BLR2.FLAME.OK",
+          "desc": "Aux Boiler 2 Flame OK",
+          "address": 84,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "AUX_BLR2"
+        },
+        {
+          "tag": "AUX_BLR2.LOW.WTR",
+          "desc": "Aux Boiler 2 Low Water Alarm",
+          "address": 85,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "AUX_BLR2"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-TRANSFER",
+      "name": "Transfer Pumps - Status Inputs",
+      "type": "DI",
+      "group": "pumps",
+      "points": [
+        {
+          "tag": "TRANSFER.PUMP1.RUN",
+          "desc": "Transfer Pump 1 Running",
+          "address": 90,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP1"
+        },
+        {
+          "tag": "TRANSFER.PUMP2.RUN",
+          "desc": "Transfer Pump 2 Running",
+          "address": 91,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP2"
+        },
+        {
+          "tag": "TRANSFER.PUMP3.RUN",
+          "desc": "Transfer Pump 3 Running",
+          "address": 92,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP3"
+        },
+        {
+          "tag": "TRANSFER.PUMP4.RUN",
+          "desc": "Transfer Pump 4 Running",
+          "address": 93,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP4"
+        },
+        {
+          "tag": "TRANSFER.PUMP5.RUN",
+          "desc": "Transfer Pump 5 Running",
+          "address": 94,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP5"
+        },
+        {
+          "tag": "TRANSFER.PUMP6.RUN",
+          "desc": "Transfer Pump 6 Running",
+          "address": 95,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP6"
+        },
+        {
+          "tag": "TRANSFER.PUMP7.RUN",
+          "desc": "Transfer Pump 7 Running",
+          "address": 96,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP7"
+        },
+        {
+          "tag": "TRANSFER.PUMP8.RUN",
+          "desc": "Transfer Pump 8 Running",
+          "address": 97,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "TP8"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-SEPARATOR",
+      "name": "Separators - Analog Parameters",
+      "type": "AI",
+      "group": "separators",
+      "points": [
+        {
+          "tag": "SEP1.BACK.P",
+          "desc": "Separator 1 Back Pressure",
+          "address": 210,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 2.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 4.5,
+            "H": 4.0,
+            "L": 1.0,
+            "LL": 0.5
+          },
+          "machine_id": "SEP1"
+        },
+        {
+          "tag": "SEP1.TEMP",
+          "desc": "Separator 1 Operating Temp",
+          "address": 211,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 95,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 110,
+            "H": 105,
+            "L": 75,
+            "LL": 70
+          },
+          "machine_id": "SEP1"
+        },
+        {
+          "tag": "SEP1.FEED.FLOW",
+          "desc": "Separator 1 Feed Flow",
+          "address": 212,
+          "unit": "m3/h",
+          "scale": 0.1,
+          "sim_center": 8.0,
+          "sim_noise": 0.5,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 3.0,
+            "LL": 1.5
+          },
+          "machine_id": "SEP1"
+        },
+        {
+          "tag": "SEP2.BACK.P",
+          "desc": "Separator 2 Back Pressure",
+          "address": 213,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 2.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 4.5,
+            "H": 4.0,
+            "L": 1.0,
+            "LL": 0.5
+          },
+          "machine_id": "SEP2"
+        },
+        {
+          "tag": "SEP2.TEMP",
+          "desc": "Separator 2 Operating Temp",
+          "address": 214,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 95,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 110,
+            "H": 105,
+            "L": 75,
+            "LL": 70
+          },
+          "machine_id": "SEP2"
+        },
+        {
+          "tag": "SEP2.FEED.FLOW",
+          "desc": "Separator 2 Feed Flow",
+          "address": 215,
+          "unit": "m3/h",
+          "scale": 0.1,
+          "sim_center": 8.0,
+          "sim_noise": 0.5,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 3.0,
+            "LL": 1.5
+          },
+          "machine_id": "SEP2"
+        },
+        {
+          "tag": "SEP3.BACK.P",
+          "desc": "Separator 3 Back Pressure",
+          "address": 216,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 2.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 4.5,
+            "H": 4.0,
+            "L": 1.0,
+            "LL": 0.5
+          },
+          "machine_id": "SEP3"
+        },
+        {
+          "tag": "SEP3.TEMP",
+          "desc": "Separator 3 Operating Temp",
+          "address": 217,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 95,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 110,
+            "H": 105,
+            "L": 75,
+            "LL": 70
+          },
+          "machine_id": "SEP3"
+        },
+        {
+          "tag": "SEP3.FEED.FLOW",
+          "desc": "Separator 3 Feed Flow",
+          "address": 218,
+          "unit": "m3/h",
+          "scale": 0.1,
+          "sim_center": 8.0,
+          "sim_noise": 0.5,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 3.0,
+            "LL": 1.5
+          },
+          "machine_id": "SEP3"
+        },
+        {
+          "tag": "SEP4.BACK.P",
+          "desc": "Separator 4 Back Pressure",
+          "address": 219,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 2.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 4.5,
+            "H": 4.0,
+            "L": 1.0,
+            "LL": 0.5
+          },
+          "machine_id": "SEP4"
+        },
+        {
+          "tag": "SEP4.TEMP",
+          "desc": "Separator 4 Operating Temp",
+          "address": 220,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 95,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 110,
+            "H": 105,
+            "L": 75,
+            "LL": 70
+          },
+          "machine_id": "SEP4"
+        },
+        {
+          "tag": "SEP4.FEED.FLOW",
+          "desc": "Separator 4 Feed Flow",
+          "address": 221,
+          "unit": "m3/h",
+          "scale": 0.1,
+          "sim_center": 8.0,
+          "sim_noise": 0.5,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 3.0,
+            "LL": 1.5
+          },
+          "machine_id": "SEP4"
+        },
+        {
+          "tag": "SEP5.BACK.P",
+          "desc": "Separator 5 Back Pressure",
+          "address": 222,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 2.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 4.5,
+            "H": 4.0,
+            "L": 1.0,
+            "LL": 0.5
+          },
+          "machine_id": "SEP5"
+        },
+        {
+          "tag": "SEP5.TEMP",
+          "desc": "Separator 5 Operating Temp",
+          "address": 223,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 95,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 110,
+            "H": 105,
+            "L": 75,
+            "LL": 70
+          },
+          "machine_id": "SEP5"
+        },
+        {
+          "tag": "SEP5.FEED.FLOW",
+          "desc": "Separator 5 Feed Flow",
+          "address": 224,
+          "unit": "m3/h",
+          "scale": 0.1,
+          "sim_center": 8.0,
+          "sim_noise": 0.5,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 3.0,
+            "LL": 1.5
+          },
+          "machine_id": "SEP5"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-SEPARATOR",
+      "name": "Separators - Status Inputs",
+      "type": "DI",
+      "group": "separators",
+      "points": [
+        {
+          "tag": "SEP1.RUN",
+          "desc": "Separator 1 Running",
+          "address": 100,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP1"
+        },
+        {
+          "tag": "SEP1.DISHARGE",
+          "desc": "Separator 1 Discharging",
+          "address": 101,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP1"
+        },
+        {
+          "tag": "SEP2.RUN",
+          "desc": "Separator 2 Running",
+          "address": 102,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP2"
+        },
+        {
+          "tag": "SEP2.DISHARGE",
+          "desc": "Separator 2 Discharging",
+          "address": 103,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP2"
+        },
+        {
+          "tag": "SEP3.RUN",
+          "desc": "Separator 3 Running",
+          "address": 104,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP3"
+        },
+        {
+          "tag": "SEP3.DISHARGE",
+          "desc": "Separator 3 Discharging",
+          "address": 105,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP3"
+        },
+        {
+          "tag": "SEP4.RUN",
+          "desc": "Separator 4 Running",
+          "address": 106,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP4"
+        },
+        {
+          "tag": "SEP4.DISHARGE",
+          "desc": "Separator 4 Discharging",
+          "address": 107,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP4"
+        },
+        {
+          "tag": "SEP5.RUN",
+          "desc": "Separator 5 Running",
+          "address": 108,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP5"
+        },
+        {
+          "tag": "SEP5.DISHARGE",
+          "desc": "Separator 5 Discharging",
+          "address": 109,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "SEP5"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-MEDETAIL",
+      "name": "Main Engine 6S50MC - Detailed Cylinder Parameters",
+      "type": "AI",
+      "group": "engine",
+      "points": [
+        {
+          "tag": "ME.TC1.RPM",
+          "desc": "T/C 1 RPM",
+          "address": 230,
+          "unit": "RPM",
+          "scale": 10,
+          "sim_center": 1420,
+          "sim_noise": 25,
+          "alarm": {
+            "HH": 1900,
+            "H": 1800,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "turbo"
+        },
+        {
+          "tag": "ME.TC2.RPM",
+          "desc": "T/C 2 RPM",
+          "address": 231,
+          "unit": "RPM",
+          "scale": 10,
+          "sim_center": 1430,
+          "sim_noise": 25,
+          "alarm": {
+            "HH": 1900,
+            "H": 1800,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "turbo"
+        },
+        {
+          "tag": "ME.SCAV.T1",
+          "desc": "Scavenge Receiver Temp 1",
+          "address": 232,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 48,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 65,
+            "H": 58,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "turbo"
+        },
+        {
+          "tag": "ME.SCAV.T2",
+          "desc": "Scavenge Receiver Temp 2",
+          "address": 233,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 47,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 65,
+            "H": 58,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "turbo"
+        },
+        {
+          "tag": "ME.PMAX.CYL1",
+          "desc": "Cyl 1 Maximum Pressure",
+          "address": 234,
+          "unit": "bar",
+          "scale": 0.1,
+          "sim_center": 145,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 170,
+            "H": 160,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl1"
+        },
+        {
+          "tag": "ME.PMAX.CYL2",
+          "desc": "Cyl 2 Maximum Pressure",
+          "address": 235,
+          "unit": "bar",
+          "scale": 0.1,
+          "sim_center": 143,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 170,
+            "H": 160,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl2"
+        },
+        {
+          "tag": "ME.PMAX.CYL3",
+          "desc": "Cyl 3 Maximum Pressure",
+          "address": 236,
+          "unit": "bar",
+          "scale": 0.1,
+          "sim_center": 146,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 170,
+            "H": 160,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl3"
+        },
+        {
+          "tag": "ME.PMAX.CYL4",
+          "desc": "Cyl 4 Maximum Pressure",
+          "address": 237,
+          "unit": "bar",
+          "scale": 0.1,
+          "sim_center": 144,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 170,
+            "H": 160,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl4"
+        },
+        {
+          "tag": "ME.PMAX.CYL5",
+          "desc": "Cyl 5 Maximum Pressure",
+          "address": 238,
+          "unit": "bar",
+          "scale": 0.1,
+          "sim_center": 142,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 170,
+            "H": 160,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl5"
+        },
+        {
+          "tag": "ME.PMAX.CYL6",
+          "desc": "Cyl 6 Maximum Pressure",
+          "address": 239,
+          "unit": "bar",
+          "scale": 0.1,
+          "sim_center": 147,
+          "sim_noise": 5,
+          "alarm": {
+            "HH": 170,
+            "H": 160,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cyl6"
+        },
+        {
+          "tag": "ME.PCOOLER.T",
+          "desc": "Piston Cooler Outlet Temp",
+          "address": 240,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 62,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 80,
+            "H": 72,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cooling"
+        },
+        {
+          "tag": "ME.PISTON.COOL.T",
+          "desc": "Piston Cooling Oil Temp",
+          "address": 241,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 58,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 75,
+            "H": 68,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cooling"
+        },
+        {
+          "tag": "ME.WATER.OUT.T",
+          "desc": "Jacket Water Outlet Temp",
+          "address": 242,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 80,
+          "sim_noise": 1.5,
+          "alarm": {
+            "HH": 95,
+            "H": 88,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "cooling"
+        },
+        {
+          "tag": "ME.STERN.TUBE.T",
+          "desc": "Stern Tube Bearing Temp",
+          "address": 243,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 52,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 75,
+            "H": 68,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "stern"
+        },
+        {
+          "tag": "ME.THRUST.BEAR.T",
+          "desc": "Thrust Bearing Temp",
+          "address": 244,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 56,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 78,
+            "H": 70,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "shaft"
+        },
+        {
+          "tag": "ME.INTER.BEAR1.T",
+          "desc": "Intermediate Bearing 1 Temp",
+          "address": 245,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 54,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 76,
+            "H": 68,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "shaft"
+        },
+        {
+          "tag": "ME.INTER.BEAR2.T",
+          "desc": "Intermediate Bearing 2 Temp",
+          "address": 246,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 53,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 76,
+            "H": 68,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "shaft"
+        }
+      ]
+    },
+    {
+      "module_id": "AI-PMS",
+      "name": "Power Management System - Analog Parameters",
+      "type": "AI",
+      "group": "pms",
+      "points": [
+        {
+          "tag": "PMS.GEN1.SHARE",
+          "desc": "Gen1 Load Share %",
+          "address": 250,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 33,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "PMS"
+        },
+        {
+          "tag": "PMS.GEN2.SHARE",
+          "desc": "Gen2 Load Share %",
+          "address": 251,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 34,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "PMS"
+        },
+        {
+          "tag": "PMS.GEN3.SHARE",
+          "desc": "Gen3 Load Share %",
+          "address": 252,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 33,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "PMS"
+        },
+        {
+          "tag": "PMS.BUS.VOLTS",
+          "desc": "Main Bus Voltage 440V",
+          "address": 253,
+          "unit": "V",
+          "scale": 0.1,
+          "sim_center": 445,
+          "sim_noise": 8,
+          "alarm": {
+            "HH": 484,
+            "H": 462,
+            "L": 396,
+            "LL": 374
+          },
+          "machine_id": "PMS"
+        },
+        {
+          "tag": "PMS.BUS.FREQ",
+          "desc": "Main Bus Frequency",
+          "address": 254,
+          "unit": "Hz",
+          "scale": 0.01,
+          "sim_center": 60.1,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 63,
+            "H": 61.8,
+            "L": 58.2,
+            "LL": 57
+          },
+          "machine_id": "PMS"
+        },
+        {
+          "tag": "PMS.TOTAL.LOAD",
+          "desc": "Total Plant Load kW",
+          "address": 255,
+          "unit": "kW",
+          "scale": 1,
+          "sim_center": 1150,
+          "sim_noise": 60,
+          "alarm": {
+            "HH": 2400,
+            "H": 2200,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "PMS"
+        },
+        {
+          "tag": "PMS.TOTAL.LOAD.PCT",
+          "desc": "Total Plant Load %",
+          "address": 256,
+          "unit": "%",
+          "scale": 0.1,
+          "sim_center": 48,
+          "sim_noise": 2,
+          "alarm": {
+            "HH": 92,
+            "H": 85,
+            "L": null,
+            "LL": null
+          },
+          "machine_id": "PMS"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-PROP",
+      "name": "Propulsion Control - Status Inputs",
+      "type": "DI",
+      "group": "propulsion",
+      "points": [
+        {
+          "tag": "PROP.ME.START",
+          "desc": "M/E Start Command Acknowledged",
+          "address": 115,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "PROP"
+        },
+        {
+          "tag": "PROP.ME.STOP",
+          "desc": "M/E Stop Command Acknowledged",
+          "address": 116,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "PROP"
+        },
+        {
+          "tag": "PROP.ME.REMOTE",
+          "desc": "M/E Remote Mode Active",
+          "address": 117,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "PROP"
+        },
+        {
+          "tag": "PROP.ME.CANCEL",
+          "desc": "M/E Command Cancel Active",
+          "address": 118,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "PROP"
+        },
+        {
+          "tag": "PROP.AHEAD",
+          "desc": "Propulsion Ahead Order",
+          "address": 119,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "PROP"
+        },
+        {
+          "tag": "PROP.ASTERN",
+          "desc": "Propulsion Astern Order",
+          "address": 120,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "machine_id": "PROP"
+        },
+        {
+          "tag": "PROP.SLOW.DOWN",
+          "desc": "M/E Slowdown Active",
+          "address": 121,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "machine_id": "PROP"
+        },
+        {
+          "tag": "PROP.SHUTDOWN",
+          "desc": "M/E Shutdown Active",
+          "address": 122,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "machine_id": "PROP"
+        }
+      ]
+    },
+    {
+      "module_id": "DO-ECR",
+      "name": "ECR Control Outputs",
+      "type": "DO",
+      "group": "ecr",
+      "points": [
+        {
+          "tag": "ECR.FWHTPMP.START",
+          "desc": "ECR FW HT Pump Start",
+          "address": 10
+        },
+        {
+          "tag": "ECR.FWLTPMP.START",
+          "desc": "ECR FW LT Pump Start",
+          "address": 11
+        },
+        {
+          "tag": "ECR.SWPMP.START",
+          "desc": "ECR SW Pump Start",
+          "address": 12
+        },
+        {
+          "tag": "ECR.LOPUMP.START",
+          "desc": "ECR LO Pump Start",
+          "address": 13
+        },
+        {
+          "tag": "ECR.FAN.START",
+          "desc": "ECR Vent Fan Start",
+          "address": 14
+        }
+      ]
+    },
+    {
+      "module_id": "AI-MEADD",
+      "name": "Main Engine - Additional Analog",
+      "type": "AI",
+      "group": "engine",
+      "points": [
+        {
+          "tag": "ME.LO.FLOW",
+          "desc": "M/E LO Inlet Flow",
+          "address": 260,
+          "unit": "L/min",
+          "scale": 0.1,
+          "sim_center": 280,
+          "sim_noise": 15,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 180,
+            "LL": 120
+          },
+          "engine_zone": "sump"
+        },
+        {
+          "tag": "ME.FO.INLET.P",
+          "desc": "M/E FO Inlet Pressure",
+          "address": 261,
+          "unit": "bar",
+          "scale": 0.01,
+          "sim_center": 7.2,
+          "sim_noise": 0.3,
+          "alarm": {
+            "HH": null,
+            "H": null,
+            "L": 4.0,
+            "LL": 3.0
+          },
+          "engine_zone": "fuel"
+        },
+        {
+          "tag": "ME.FO.INLET.T",
+          "desc": "M/E FO Inlet Temp",
+          "address": 262,
+          "unit": "C",
+          "scale": 0.1,
+          "sim_center": 135,
+          "sim_noise": 3,
+          "alarm": {
+            "HH": 155,
+            "H": 148,
+            "L": 115,
+            "LL": 105
+          },
+          "engine_zone": "fuel"
+        },
+        {
+          "tag": "ME.CRANKCASE.P",
+          "desc": "Crankcase Pressure",
+          "address": 263,
+          "unit": "mbar",
+          "scale": 0.01,
+          "sim_center": 0.5,
+          "sim_noise": 0.2,
+          "alarm": {
+            "HH": 5.0,
+            "H": 3.0,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "crankcase"
+        },
+        {
+          "tag": "ME.TORQUE",
+          "desc": "M/E Shaft Torque",
+          "address": 264,
+          "unit": "kNm",
+          "scale": 1,
+          "sim_center": 520,
+          "sim_noise": 30,
+          "alarm": {
+            "HH": 820,
+            "H": 750,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "flywheel"
+        },
+        {
+          "tag": "ME.POWER.KW",
+          "desc": "M/E Shaft Power kW",
+          "address": 265,
+          "unit": "kW",
+          "scale": 1,
+          "sim_center": 9600,
+          "sim_noise": 400,
+          "alarm": {
+            "HH": 13800,
+            "H": 12800,
+            "L": null,
+            "LL": null
+          },
+          "engine_zone": "flywheel"
+        }
+      ]
+    },
+    {
+      "module_id": "DI-MESTATUS",
+      "name": "Main Engine - Additional Status",
+      "type": "DI",
+      "group": "engine",
+      "points": [
+        {
+          "tag": "ME.LO.PUMP.RUN",
+          "desc": "M/E LO Pump Running",
+          "address": 125,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "engine_zone": "sump"
+        },
+        {
+          "tag": "ME.CW.PUMP.RUN",
+          "desc": "M/E CW Pump Running",
+          "address": 126,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "engine_zone": "cooling"
+        },
+        {
+          "tag": "ME.FO.HEATER.ON",
+          "desc": "M/E FO Heater On",
+          "address": 127,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "engine_zone": "fuel"
+        },
+        {
+          "tag": "ME.TURNING.GEAR",
+          "desc": "Turning Gear Engaged",
+          "address": 128,
+          "alarm_state": 1,
+          "priority": "WARNING",
+          "engine_zone": "flywheel"
+        },
+        {
+          "tag": "ME.AIR.TRIGGER",
+          "desc": "Air Start Triggered",
+          "address": 129,
+          "alarm_state": 0,
+          "priority": "STATUS",
+          "engine_zone": "flywheel"
+        },
+        {
+          "tag": "ME.OIL.MIST.DET",
+          "desc": "Oil Mist Detector Alarm",
+          "address": 130,
+          "alarm_state": 1,
+          "priority": "CRITICAL",
+          "engine_zone": "crankcase"
+        }
+      ]
+    }
+  ]
+}

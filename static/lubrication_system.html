@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lubrication System – AVATEC KChief</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.diagram-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.diagram-svg { width: 100%; flex: 1; min-height: 0; }
+.lo-line { stroke: #f5b301; stroke-width: 3; fill: none; stroke-linecap: round; }
+.lo-line-dashed { stroke: #f5b301; stroke-width: 2.5; fill: none; stroke-dasharray: 8 4; stroke-linecap: round; }
+.equip-box { fill: #17253a; stroke: #24354e; stroke-width: 2; rx: 4; }
+.equip-box.on { fill: #1a2d48; stroke: #3fa7ff; }
+.equip-box.alarm { fill: #3a1414; stroke: #e74c3c; }
+.equip-label { fill: #d7e2f0; font-size: 10px; font-weight: 700; }
+.equip-sub { fill: #7e93b0; font-size: 8.5px; font-family: Consolas, monospace; }
+.tag-val { fill: #2ecc71; font-size: 11px; font-weight: 700; font-family: Consolas, monospace; }
+.tag-val-h { fill: #f5b301; }
+.tag-val-hh { fill: #e74c3c; }
+.flow-arrow { fill: #f5b301; }
+.legend-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; background: var(--panel-2); border-radius: 3px; font-size: 10px; color: var(--text-dim); margin-right: 6px; }
+.legend-swatch { width: 16px; height: 3px; border-radius: 1px; }
+.mode-stack { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.mode-row { display: flex; align-items: center; gap: 6px; padding: 3px 8px; background: var(--panel-2); border-radius: 3px; font-size: 10.5px; }
+.mode-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.mode-dot.red { background: var(--red); }
+.mode-dot.amber { background: var(--amber); }
+.mode-dot.grey { background: var(--text-dim); }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC AMS-2000</span>
+      <span class="brand-sub2">Lubricating Oil System – Diagram 060</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Lubrication Oil System – DIA-060</h1>
+      <span class="sub">LO Circ Pumps · Aux LO · LO Separator · Stern Tube · Gravity Tanks · Cyl LO Storage</span>
+    </div>
+
+    <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+      <span class="legend-chip"><span class="legend-swatch" style="background:#f5b301"></span>LO Line – Supply</span>
+      <span class="legend-chip"><span class="legend-swatch" style="background:#f5b301; border-top:2px dashed #f5b301; background:transparent;"></span>LO Line – Return</span>
+      <span class="legend-chip"><span class="legend-swatch" style="background:#2ecc71"></span>Running</span>
+      <span class="legend-chip"><span class="legend-swatch" style="background:#7e93b0"></span>Stopped</span>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg class="diagram-svg" viewBox="0 0 1180 720" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="arrowY" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#f5b301"/>
+          </marker>
+          <filter id="glow-blue"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- ===== ROW 1: GRAVITY TANKS (top) ===== -->
+        <!-- Gravity Tank 1: Cyl LO -->
+        <rect class="equip-box on" x="60" y="30" width="160" height="90"/>
+        <text class="equip-label" x="140" y="55" text-anchor="middle">GRAVITY TANK 1</text>
+        <text class="equip-sub" x="140" y="70" text-anchor="middle">CYLINDER LO STORAGE</text>
+        <text class="tag-val" x="140" y="94" text-anchor="middle">85% · 62°C</text>
+        <text class="equip-sub" x="140" y="110" text-anchor="middle">LT-0601 · TT-0602</text>
+
+        <!-- Gravity Tank 2: AE Storage -->
+        <rect class="equip-box on" x="260" y="30" width="160" height="90"/>
+        <text class="equip-label" x="340" y="55" text-anchor="middle">GRAVITY TANK 2</text>
+        <text class="equip-sub" x="340" y="70" text-anchor="middle">AE LO STORAGE</text>
+        <text class="tag-val" x="340" y="94" text-anchor="middle">72% · 58°C</text>
+        <text class="equip-sub" x="340" y="110" text-anchor="middle">LT-0603 · TT-0604</text>
+
+        <!-- ===== ROW 2: MAIN ENGINE LO CIRCPUMPS ===== -->
+        <!-- LO Circ Pump 1 Local -->
+        <rect class="equip-box on" x="60" y="170" width="150" height="80" filter="url(#glow-blue)"/>
+        <text class="equip-label" x="135" y="195" text-anchor="middle">LO CIRC PUMP 1</text>
+        <text class="equip-sub" x="135" y="210" text-anchor="middle">LOCAL MODE</text>
+        <text class="tag-val" x="135" y="230" text-anchor="middle">4.00 bar</text>
+        <text class="equip-sub" x="135" y="245" text-anchor="middle">PT-0610 · 2900 rpm</text>
+
+        <!-- LO Circ Pump 2 Local -->
+        <rect class="equip-box" x="240" y="170" width="150" height="80"/>
+        <text class="equip-label" x="315" y="195" text-anchor="middle">LO CIRC PUMP 2</text>
+        <text class="equip-sub" x="315" y="210" text-anchor="middle">LOCAL · STANDBY</text>
+        <text class="tag-val" style="fill:#7e93b0" x="315" y="230" text-anchor="middle">0.00 bar</text>
+        <text class="equip-sub" x="315" y="245" text-anchor="middle">PT-0611 · STOPPED</text>
+
+        <!-- ===== AUX ENGINE LUBRICATION ===== -->
+        <g>
+          <!-- AE LO Pump -->
+          <rect class="equip-box on" x="60" y="290" width="150" height="75"/>
+          <text class="equip-label" x="135" y="315" text-anchor="middle">AUX LO PUMP 1</text>
+          <text class="equip-sub" x="135" y="330" text-anchor="middle">ME / AUX SHARED</text>
+          <text class="tag-val" x="135" y="350" text-anchor="middle">3.8 bar</text>
+          <text class="equip-sub" x="135" y="363" text-anchor="middle">PT-0620</text>
+
+          <rect class="equip-box" x="240" y="290" width="150" height="75"/>
+          <text class="equip-label" x="315" y="315" text-anchor="middle">AUX LO PUMP 2</text>
+          <text class="equip-sub" x="315" y="330" text-anchor="middle">ME / AUX · STBY</text>
+          <text class="tag-val" style="fill:#7e93b0" x="315" y="350" text-anchor="middle">-- bar</text>
+          <text class="equip-sub" x="315" y="363" text-anchor="middle">PT-0621</text>
+        </g>
+
+        <!-- ===== COLUMN 2 RIGHT: AE 1/2/3 LO INJECTORS ===== -->
+        <!-- Column: Auxiliary Engines LO feed -->
+        <g>
+          <!-- AE1 -->
+          <rect class="equip-box on" x="450" y="30" width="170" height="80"/>
+          <text class="equip-label" x="535" y="55" text-anchor="middle">AE 1 · LO FEED</text>
+          <text class="equip-sub" x="535" y="70" text-anchor="middle">DIESEL GEN 1</text>
+          <text class="tag-val" x="535" y="92" text-anchor="middle">150°C · 10 bar</text>
+          <text class="equip-sub" x="535" y="107" text-anchor="middle">TT-0630 · PT-0630</text>
+
+          <!-- AE2 -->
+          <rect class="equip-box on" x="450" y="130" width="170" height="80"/>
+          <text class="equip-label" x="535" y="155" text-anchor="middle">AE 2 · LO FEED</text>
+          <text class="equip-sub" x="535" y="170" text-anchor="middle">DIESEL GEN 2</text>
+          <text class="tag-val" x="535" y="192" text-anchor="middle">148°C · 9.8 bar</text>
+          <text class="equip-sub" x="535" y="207" text-anchor="middle">TT-0631 · PT-0631</text>
+
+          <!-- AE3 -->
+          <rect class="equip-box on" x="450" y="230" width="170" height="80"/>
+          <text class="equip-label" x="535" y="255" text-anchor="middle">AE 3 · LO FEED</text>
+          <text class="equip-sub" x="535" y="270" text-anchor="middle">DIESEL GEN 3</text>
+          <text class="tag-val tag-val-h" x="535" y="292" text-anchor="middle">157°C · 10.2 bar</text>
+          <text class="equip-sub" x="535" y="307" text-anchor="middle">TT-0632 · PT-0632 · ALM-H</text>
+        </g>
+
+        <!-- ===== ROW 3: LO SEPARATORS (center-right) ===== -->
+        <rect class="equip-box on" x="660" y="30" width="160" height="90"/>
+        <text class="equip-label" x="740" y="55" text-anchor="middle">LO SEPARATOR 1</text>
+        <text class="equip-sub" x="740" y="70" text-anchor="middle">ALFA LAVAL MOPX</text>
+        <text class="tag-val" x="740" y="92" text-anchor="middle">200 l/h</text>
+        <text class="equip-sub" x="740" y="108" text-anchor="middle">FT-0640 · 98°C</text>
+
+        <rect class="equip-box" x="850" y="30" width="160" height="90"/>
+        <text class="equip-label" x="930" y="55" text-anchor="middle">LO SEPARATOR 2</text>
+        <text class="equip-sub" x="930" y="70" text-anchor="middle">STANDBY MODE</text>
+        <text class="tag-val" style="fill:#7e93b0" x="930" y="92" text-anchor="middle">0 l/h</text>
+        <text class="equip-sub" x="930" y="108" text-anchor="middle">FT-0641 · STOPPED</text>
+
+        <!-- ===== STERN TUBE LUBRICATION ===== -->
+        <g>
+          <rect class="equip-box on" x="660" y="150" width="200" height="90"/>
+          <text class="equip-label" x="760" y="175" text-anchor="middle">STERN TUBE SEAL</text>
+          <text class="equip-sub" x="760" y="190" text-anchor="middle">FORWARD · AFT SEAL</text>
+          <text class="tag-val" x="760" y="212" text-anchor="middle">FW 60°C / LO 70°C</text>
+          <text class="equip-sub" x="760" y="228" text-anchor="middle">TT-0650 · TT-0651 · PT-0650 2.1bar</text>
+        </g>
+
+        <!-- Stern Tube LO Circulation -->
+        <rect class="equip-box on" x="880" y="150" width="140" height="90"/>
+        <text class="equip-label" x="950" y="175" text-anchor="middle">STERN LO PUMP</text>
+        <text class="equip-sub" x="950" y="190" text-anchor="middle">STERN TUBE LOOP</text>
+        <text class="tag-val" x="950" y="212" text-anchor="middle">2.10 bar</text>
+        <text class="equip-sub" x="950" y="228" text-anchor="middle">PT-0652</text>
+
+        <!-- ===== MAIN ENGINE SUMP / LO COLLECTOR ===== -->
+        <rect class="equip-box on" x="60" y="400" width="240" height="110"/>
+        <text class="equip-label" x="180" y="428" text-anchor="middle">ME LO SUMP TANK</text>
+        <text class="equip-sub" x="180" y="444" text-anchor="middle">MAIN ENGINE OIL PAN</text>
+        <text class="tag-val" x="180" y="468" text-anchor="middle">LEVEL 78% · T 52°C</text>
+        <text class="tag-val" x="180" y="488" text-anchor="middle">VISCOSITY 14.2 cSt</text>
+        <text class="equip-sub" x="180" y="505" text-anchor="middle">LT-0660 · TT-0660 · VT-0660</text>
+
+        <!-- LO COOLER -->
+        <rect class="equip-box on" x="330" y="400" width="160" height="110"/>
+        <text class="equip-label" x="410" y="428" text-anchor="middle">LO COOLER</text>
+        <text class="equip-sub" x="410" y="444" text-anchor="middle">SHELL & TUBE · SW</text>
+        <text class="tag-val" x="410" y="468" text-anchor="middle">IN 65°C / OUT 48°C</text>
+        <text class="tag-val" x="410" y="488" text-anchor="middle">ΔP 0.35 bar</text>
+        <text class="equip-sub" x="410" y="505" text-anchor="middle">TT-0670/71 · PDT-0670</text>
+
+        <!-- LO FILTER DUPLEX -->
+        <rect class="equip-box on" x="520" y="400" width="160" height="110"/>
+        <text class="equip-label" x="600" y="428" text-anchor="middle">LO FILTER 1+2</text>
+        <text class="equip-sub" x="600" y="444" text-anchor="middle">DUPLEX · AUTO SWAP</text>
+        <text class="tag-val" x="600" y="468" text-anchor="middle">ΔP 0.22 bar</text>
+        <text class="tag-val tag-val-h" x="600" y="488" text-anchor="middle">DP HIGH</text>
+        <text class="equip-sub" x="600" y="505" text-anchor="middle">PDT-0680 · ALM-H</text>
+
+        <!-- MAIN ENGINE INLET (right) -->
+        <rect class="equip-box on" x="710" y="400" width="180" height="110" filter="url(#glow-blue)"/>
+        <text class="equip-label" x="800" y="428" text-anchor="middle">MAIN ENGINE</text>
+        <text class="equip-sub" x="800" y="444" text-anchor="middle">LO INLET MANIFOLD</text>
+        <text class="tag-val" x="800" y="468" text-anchor="middle">4.00 bar · 48°C</text>
+        <text class="tag-val" x="800" y="488" text-anchor="middle">FLOW 420 l/min</text>
+        <text class="equip-sub" x="800" y="505" text-anchor="middle">PT-0690 · FT-0690</text>
+
+        <!-- ===== SUMP TANK (AE) ===== -->
+        <rect class="equip-box on" x="920" y="280" width="180" height="100"/>
+        <text class="equip-label" x="1010" y="306" text-anchor="middle">AE LO SUMP</text>
+        <text class="equip-sub" x="1010" y="322" text-anchor="middle">AUX ENGINES HEADER</text>
+        <text class="tag-val" x="1010" y="344" text-anchor="middle">LVL 81% · 60°C</text>
+        <text class="equip-sub" x="1010" y="360" text-anchor="middle">LT-0700 · TT-0700</text>
+
+        <!-- CYLINDER LUBRICATOR -->
+        <rect class="equip-box on" x="920" y="410" width="180" height="100"/>
+        <text class="equip-label" x="1010" y="436" text-anchor="middle">CYL LUBRICATOR</text>
+        <text class="equip-sub" x="1010" y="452" text-anchor="middle">ALPHA LUBER · 6FEED</text>
+        <text class="tag-val" x="1010" y="474" text-anchor="middle">0.8 g/kWh · 42 cSt</text>
+        <text class="equip-sub" x="1010" y="490" text-anchor="middle">QT-0710 · BN 70</text>
+
+        <!-- ============== YELLOW LO PIPING ============== -->
+        <!-- Gravity Tank 1 to LO Circ Pumps -->
+        <path class="lo-line" d="M 140 120 L 140 145 L 135 145 L 135 170" marker-end="url(#arrowY)"/>
+        <path class="lo-line" d="M 140 120 L 140 145 L 315 145 L 315 170" marker-end="url(#arrowY)"/>
+
+        <!-- Gravity Tank 2 to AE LO Pumps -->
+        <path class="lo-line" d="M 340 120 L 340 150 L 135 150 L 135 290" marker-end="url(#arrowY)"/>
+        <path class="lo-line" d="M 340 120 L 340 150 L 315 150 L 315 290" marker-end="url(#arrowY)"/>
+
+        <!-- LO Circ Pumps to LO Cooler -->
+        <path class="lo-line" d="M 135 250 L 135 335 L 410 335 L 410 400" marker-end="url(#arrowY)"/>
+        <path class="lo-line-dashed" d="M 315 250 L 315 335" />
+
+        <!-- AE LO Pumps to AE Header -->
+        <path class="lo-line" d="M 135 365 L 135 380 L 970 380 L 970 400 L 1010 400" marker-end="url(#arrowY)"/>
+        <path class="lo-line" d="M 1010 380 L 1010 280" marker-end="url(#arrowY)"/>
+
+        <!-- LO Cooler to Filter to Main Engine -->
+        <path class="lo-line" d="M 490 455 L 520 455" marker-end="url(#arrowY)"/>
+        <path class="lo-line" d="M 680 455 L 710 455" marker-end="url(#arrowY)"/>
+
+        <!-- AE1/2/3 supply from AE LO header -->
+        <path class="lo-line" d="M 970 380 L 620 380 L 620 70 L 450 70" marker-end="url(#arrowY)"/>
+        <path class="lo-line" d="M 620 170 L 450 170" marker-end="url(#arrowY)"/>
+        <path class="lo-line" d="M 620 270 L 450 270" marker-end="url(#arrowY)"/>
+
+        <!-- AE1/2/3 return to AE sump -->
+        <path class="lo-line-dashed" d="M 620 70 L 620 30 L 970 30 L 970 280" marker-end="url(#arrowY)"/>
+
+        <!-- LO Separator 1 from ME sump -->
+        <path class="lo-line" d="M 180 400 L 180 370 L 740 370 L 740 120" marker-end="url(#arrowY)"/>
+        <!-- Separator return to sump -->
+        <path class="lo-line-dashed" d="M 740 120 L 740 150 L 820 150 L 820 370 L 180 370 L 180 400" marker-end="url(#arrowY)"/>
+
+        <!-- Main Engine return to sump -->
+        <path class="lo-line-dashed" d="M 800 510 L 800 540 L 180 540 L 180 510" marker-end="url(#arrowY)"/>
+
+        <!-- Stern tube feed from LO supply -->
+        <path class="lo-line" d="M 680 455 L 680 340 L 760 340 L 760 240" marker-end="url(#arrowY)"/>
+        <path class="lo-line" d="M 760 240 L 880 240 L 880 150" marker-end="url(#arrowY)"/>
+        <!-- Stern tube return -->
+        <path class="lo-line-dashed" d="M 950 240 L 950 380" marker-end="url(#arrowY)"/>
+
+        <!-- Cyl LO Gravity Tank 1 to Cyl Lubricator -->
+        <path class="lo-line" d="M 140 120 L 140 140 L 1010 140 L 1010 280" marker-end="url(#arrowY)"/>
+
+        <!-- Separator 2 standby line -->
+        <path class="lo-line-dashed" d="M 740 370 L 930 370 L 930 120" />
+      </svg>
+    </div>
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div style="margin-bottom: 10px;">
+      <h2>Sub TLG Modes</h2>
+      <div class="mode-stack">
+        <div class="mode-row"><span class="mode-dot"></span><span><b>STANDBY</b> – LO Circ 2, Sep 2, Aux 2</span></div>
+        <div class="mode-row"><span class="mode-dot grey"></span><span><b>STOP</b> – No ESD active</span></div>
+        <div class="mode-row"><span class="mode-dot grey"></span><span><b>S/D / SHUTDOWN</b> – None</span></div>
+        <div class="mode-row"><span class="mode-dot grey"></span><span><b>START FAIL</b> – None</span></div>
+        <div class="mode-row"><span class="mode-dot amber"></span><span><b>ME SLOWDOWN</b> – LO Filter DP</span></div>
+      </div>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>AMS.init();</script>
+</body>
+</html>

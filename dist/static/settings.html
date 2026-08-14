@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings &amp; Diagnostics – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Alarm inhibit table */
+  .inhibit-table { width:100%; border-collapse:collapse; font-size:11px; }
+  .inhibit-table th {
+    text-align:left; color:var(--text-dim); font-weight:600;
+    padding:4px 6px; font-size:9px; text-transform:uppercase;
+    border-bottom:1px solid var(--border);
+  }
+  .inhibit-table td { padding:4px 6px; border-top:1px solid var(--border); vertical-align:middle; }
+  .inhibit-table tr:hover td { background:rgba(255,255,255,.02); }
+  .inhibit-toggle {
+    position:relative; display:inline-block; width:36px; height:18px; cursor:pointer;
+  }
+  .inhibit-toggle input { opacity:0; width:0; height:0; position:absolute; }
+  .inhibit-slider {
+    position:absolute; inset:0; border-radius:9px;
+    background:var(--panel-2); border:1px solid var(--border);
+    transition:background .2s;
+  }
+  .inhibit-slider::before {
+    content:''; position:absolute; width:12px; height:12px; border-radius:50%;
+    left:2px; top:2px; background:var(--text-dim); transition:transform .2s, background .2s;
+  }
+  .inhibit-toggle input:checked + .inhibit-slider { background:rgba(245,179,1,.2); border-color:var(--amber); }
+  .inhibit-toggle input:checked + .inhibit-slider::before { transform:translateX(18px); background:var(--amber); }
+  .inhibit-label { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+  .inhibit-label.on  { color:var(--amber); }
+  .inhibit-label.off { color:var(--text-dim); }
+
+  /* Calibration offset section – shows adjusted live value */
+  .calib-adj { font-weight:700; color:var(--blue); font-family:'Consolas',monospace; min-width:60px; display:inline-block; }
+  .calib-adj.warn { color:var(--amber); }
+  .calib-adj.crit { color:var(--red); }
+
+  /* Tab bar for settings sections */
+  .stab { display:flex; gap:4px; margin-bottom:10px; flex:0 0 auto; }
+  .stab-btn {
+    padding:5px 16px; border-radius:4px 4px 0 0; font-size:11px; font-weight:700;
+    letter-spacing:.4px; text-transform:uppercase; border:1px solid var(--border);
+    border-bottom:none; background:var(--panel-2); color:var(--text-dim); cursor:pointer;
+  }
+  .stab-btn.active { background:var(--panel); color:var(--blue); border-bottom:2px solid var(--blue); }
+  .stab-panel { display:none; }
+  .stab-panel.active { display:block; }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Settings &amp; Diagnostics</h1>
+      <span class="sub">Sensor offsets, alarm inhibit, channel testing &amp; network status</span>
+    </div>
+
+    <!-- Section tabs -->
+    <div class="stab">
+      <button class="stab-btn active" data-stab="network">Network</button>
+      <button class="stab-btn" data-stab="buzzer">Buzzer</button>
+      <button class="stab-btn" data-stab="inhibit">Alarm Inhibit</button>
+      <button class="stab-btn" data-stab="offsets">Sensor Offsets</button>
+      <button class="stab-btn" data-stab="channels">Channel Test</button>
+    </div>
+
+    <!-- Network -->
+    <div class="stab-panel active" id="stab-network">
+      <div class="settings-card">
+        <h3>Network &amp; Link Status</h3>
+        <div id="netDiag"></div>
+      </div>
+    </div>
+
+    <!-- Buzzer -->
+    <div class="stab-panel" id="stab-buzzer">
+      <div class="settings-card">
+        <h3>Buzzer / Alarm Silence</h3>
+        <p style="font-size:12px; color:var(--text-dim); margin-top:0;">Mute the audible horn while keeping alarms active on-screen until acknowledged.</p>
+        <button id="muteBtn" class="mute-btn">SILENCE BUZZER</button>
+        <button id="unmuteBtn" class="mute-btn">UN-SILENCE</button>
+        <div id="muteState" style="margin-top:10px; font-size:12px; color:var(--text-dim);"></div>
+      </div>
+    </div>
+
+    <!-- Alarm Inhibit -->
+    <div class="stab-panel" id="stab-inhibit">
+      <div class="settings-card" style="overflow-y:auto; max-height:calc(100vh - 260px);">
+        <h3>Alarm Inhibit <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:10px;">&mdash; session only &mdash; inhibited alarms are suppressed from all views</span></h3>
+        <p style="font-size:11px; color:var(--text-dim); margin:0 0 8px;">
+          Toggle inhibit to silence a specific parameter alarm without affecting others. Inhibited alarms are hidden from the alarm sidebar and banner.
+        </p>
+        <table class="inhibit-table">
+          <thead>
+            <tr>
+              <th>Tag</th>
+              <th>Description</th>
+              <th>Group</th>
+              <th>Type</th>
+              <th>Inhibit</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody id="inhibitBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sensor Offsets -->
+    <div class="stab-panel" id="stab-offsets">
+      <div class="settings-card" style="overflow-y:auto; max-height:calc(100vh - 260px);">
+        <h3>Sensor Calibration Offsets</h3>
+        <p style="font-size:11px; color:var(--text-dim); margin:0 0 8px;">
+          Offsets are applied centrally on the server and persisted &mdash; the <em>Adjusted Value</em> column matches exactly what every other page (and every other connected workstation) shows.
+        </p>
+        <table class="calib-table">
+          <thead>
+            <tr>
+              <th>Tag</th>
+              <th>Description</th>
+              <th>Raw Value</th>
+              <th>Offset</th>
+              <th>Adjusted Value</th>
+            </tr>
+          </thead>
+          <tbody id="calibBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Channel Test -->
+    <div class="stab-panel" id="stab-channels">
+      <div class="settings-card">
+        <h3>Channel Testing</h3>
+        <div id="chanTest"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+// ── Section tab switching ──
+document.querySelectorAll(".stab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".stab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".stab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("stab-" + btn.dataset.stab).classList.add("active");
+  });
+});
+
+// ── Diagnostics ──
+async function loadDiagnostics() {
+  try {
+    const res = await fetch("/api/diagnostics");
+    const d = await res.json();
+
+    document.getElementById("netDiag").innerHTML = `
+      <div class="diag-row"><span>Modbus Link</span><b style="color:${d.link.connected ? 'var(--green)' : 'var(--red)'}">${d.link.connected ? "UP" : "DOWN"}</b></div>
+      <div class="diag-row"><span>Host</span><b>${d.link.host}</b></div>
+      <div class="diag-row"><span>Port</span><b>${d.link.port}</b></div>
+      <div class="diag-row"><span>Unit / Slave ID</span><b>${d.link.unit_id}</b></div>
+      <div class="diag-row"><span>Poll Interval</span><b>${d.link.poll_interval_s}s</b></div>
+      <div class="diag-row"><span>Server Uptime</span><b>${d.server.uptime_s}s</b></div>
+      <div class="diag-row"><span>Python / OS</span><b>${d.server.python} / ${d.server.platform}</b></div>
+      <div class="diag-row"><span>Configured Modules</span><b>${d.modules.length}</b></div>
+    `;
+
+    const chanEl = document.getElementById("chanTest");
+    chanEl.innerHTML = "";
+    for (const mod of d.modules) {
+      const row = document.createElement("div");
+      row.className = "chan-test-row";
+      row.innerHTML = `<span>${AMS.icon("settings")} <b>${mod.name}</b> &middot; ${mod.module_id} (${mod.point_count} pts)</span>
+        <span style="display:flex; align-items:center; gap:8px;">
+          <span class="test-result" data-result-for="${mod.module_id}">not tested</span>
+          <button class="test-btn" data-test-module="${mod.module_id}">TEST CHANNEL</button>
+        </span>`;
+      chanEl.appendChild(row);
+    }
+    chanEl.querySelectorAll("[data-test-module]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const mod = d.modules.find(m => m.module_id === btn.dataset.testModule);
+        const resultEl = chanEl.querySelector(`[data-result-for="${mod.module_id}"]`);
+        resultEl.textContent = "testing...";
+        const latest = AMS.getLatest();
+        const modState = latest ? latest.io.modules.find(m => m.module_id === mod.module_id) : null;
+        const firstTag = modState ? (modState.points.find(p => p.tag) || {}).tag : null;
+        if (!firstTag) { resultEl.textContent = "no channel to test"; return; }
+        const r = await fetch("/api/diagnostics/test_channel", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tag: firstTag }),
+        });
+        const j = await r.json();
+        resultEl.textContent = j.ok ? `OK – ${firstTag} = ${j.last_value}` : "FAILED";
+      });
+    });
+  } catch(e) { /* API not available in demo */ }
+}
+
+// ── Alarm Inhibit table ──
+function renderInhibit(msg) {
+  const body = document.getElementById("inhibitBody");
+  const allPoints = [];
+  for (const mod of msg.io.modules) {
+    for (const p of mod.points) {
+      if (p.tag) allPoints.push({ ...p, _group: mod.group, _modName: mod.name });
+    }
+  }
+
+  // Only re-render if row count changed
+  if (body.children.length !== allPoints.length) {
+    body.innerHTML = allPoints.map(p => {
+      const inhibited = AMS.isInhibited(p.tag);
+      return `<tr data-tag="${p.tag}">
+        <td class="point-tag">${p.tag}</td>
+        <td>${p.desc || ""}</td>
+        <td style="color:var(--text-dim); font-size:10px;">${p._group}</td>
+        <td style="color:var(--text-dim); font-size:10px;">${p.type}</td>
+        <td>
+          <label class="inhibit-toggle">
+            <input type="checkbox" data-inhibit-tag="${p.tag}" ${inhibited ? 'checked' : ''}>
+            <span class="inhibit-slider"></span>
+          </label>
+        </td>
+        <td><span class="inhibit-label ${inhibited ? 'on' : 'off'}" id="istate-${p.tag}">${inhibited ? 'INHIBITED' : 'Active'}</span></td>
+      </tr>`;
+    }).join("");
+
+    body.querySelectorAll("[data-inhibit-tag]").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const tag = chk.dataset.inhibitTag;
+        AMS.setInhibit(tag, chk.checked);
+        const lbl = document.getElementById(`istate-${tag}`);
+        if (lbl) {
+          lbl.textContent = chk.checked ? "INHIBITED" : "Active";
+          lbl.className = "inhibit-label " + (chk.checked ? "on" : "off");
+        }
+      });
+    });
+  }
+}
+
+// ── Calibration Offsets table ──
+function renderCalibration(msg) {
+  const body = document.getElementById("calibBody");
+  const aiPoints = [];
+  for (const mod of msg.io.modules) {
+    for (const p of mod.points) {
+      if (p.type === "AI" && p.tag) aiPoints.push(p);
+    }
+  }
+
+  if (body.children.length !== aiPoints.length) {
+    body.innerHTML = aiPoints.map(p => {
+      const rawVal = p.value_uncal !== undefined ? p.value_uncal : p.value;
+      const offset = AMS.getOffset(p.tag);
+      return `<tr data-tag="${p.tag}">
+        <td class="point-tag">${p.tag}</td>
+        <td>${p.desc || ""}</td>
+        <td class="live-raw">${rawVal !== undefined ? rawVal : "--"} ${p.unit || ""}</td>
+        <td><input type="number" step="0.01" value="${offset.toFixed(2)}" data-offset-for="${p.tag}" style="width:68px; background:var(--panel-2); border:1px solid var(--border); color:var(--text); border-radius:3px; padding:2px 5px; font-size:11px;"></td>
+        <td><span class="calib-adj" id="cadj-${p.tag}">${AMS.fmtValue(p)}</span></td>
+      </tr>`;
+    }).join("");
+
+    body.querySelectorAll("[data-offset-for]").forEach(inp => {
+      let debounce;
+      inp.addEventListener("input", () => {
+        const tag = inp.dataset.offsetFor;
+        clearTimeout(debounce);
+        // Send to the server (single source of truth); the next state
+        // broadcast will refresh the Adjusted Value column on every page,
+        // this page included.
+        debounce = setTimeout(() => AMS.setOffset(tag, inp.value), 250);
+      });
+    });
+  } else {
+    // Update live values and adjusted values. Skip the offset <input>
+    // itself while the operator is actively editing it (document.activeElement)
+    // so an in-flight broadcast doesn't fight the keystroke being typed.
+    for (const p of aiPoints) {
+      const row = body.querySelector(`tr[data-tag="${p.tag}"]`);
+      if (!row) continue;
+      const rawEl = row.querySelector(".live-raw");
+      const adjEl = document.getElementById(`cadj-${p.tag}`);
+      const offsetInp = row.querySelector("[data-offset-for]");
+      const rawVal = p.value_uncal !== undefined ? p.value_uncal : p.value;
+      if (rawEl) rawEl.textContent = `${rawVal !== undefined ? rawVal : "--"} ${p.unit || ""}`;
+      if (adjEl) adjEl.textContent = AMS.fmtValue(p);
+      if (offsetInp && document.activeElement !== offsetInp) {
+        offsetInp.value = AMS.getOffset(p.tag).toFixed(2);
+      }
+    }
+  }
+}
+
+function renderMuteState(msg) {
+  document.getElementById("muteState").textContent = msg.silenced ? "Buzzer is currently SILENCED." : "Buzzer is currently active (not silenced).";
+  document.getElementById("muteBtn").className = "mute-btn" + (msg.silenced ? " active" : "");
+}
+
+document.getElementById("muteBtn").addEventListener("click", AMS.silence);
+document.getElementById("unmuteBtn").addEventListener("click", AMS.unsilence);
+
+AMS.init();
+AMS.onState((msg) => {
+  renderCalibration(msg);
+  renderMuteState(msg);
+  renderInhibit(msg);
+});
+loadDiagnostics();
+setInterval(loadDiagnostics, 10000);
+
+</script>
+</body>
+</html>

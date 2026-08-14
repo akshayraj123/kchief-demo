@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety & Environment – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Safety &amp; Environment</h1>
+      <span class="sub">Bilge high-water levels, fire detection zones &amp; watertight door status</span>
+    </div>
+
+    <div class="deckplan-wrap">
+      <div style="position:relative">
+        <svg class="deckplan-svg" viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 40 H900 Q960 40 960 100 V140 Q960 200 900 200 H40 Q20 200 20 120 Q20 40 40 40 Z"
+                fill="#132036" stroke="#2a3d55" stroke-width="2"/>
+          <text x="500" y="222" text-anchor="middle" font-size="11" fill="#7e93b0" font-family="Consolas, monospace">SAFETY &amp; ENVIRONMENT DECK PLAN (SCHEMATIC)</text>
+          <text x="80" y="30" font-size="11" fill="#7e93b0">FWD</text>
+          <text x="900" y="30" font-size="11" fill="#7e93b0" text-anchor="end">AFT</text>
+        </svg>
+        <div id="pinLayer" style="position:absolute; inset:0;"></div>
+      </div>
+      <div class="deckplan-legend">
+        <span><i class="sw" style="background:#2ecc71"></i>Normal</span>
+        <span><i class="sw" style="background:#e74c3c"></i>Alarm</span>
+      </div>
+    </div>
+
+    <div id="safetyBody"></div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+const PINS = [
+  { tag: "WTD.COLLISION", left: "7%", top: "46%" },
+  { tag: "FIRE.Z1", left: "24%", top: "36%" },
+  { tag: "ER.BILGE.HI", left: "24%", top: "60%" },
+  { tag: "WTD.ENGROOM", left: "34%", top: "78%" },
+  { tag: "PUMPROOM.BILGE.HI", left: "45%", top: "46%" },
+  { tag: "FIRE.Z3", left: "62%", top: "34%" },
+  { tag: "FIRE.Z2", left: "78%", top: "34%" },
+  { tag: "STEERGEAR.BILGE.HI", left: "90%", top: "58%" },
+  { tag: "WTD.STEERGEAR", left: "90%", top: "78%" },
+];
+
+const CATEGORIES = [
+  { title: "Bilge High-Water Level Monitoring", icon: "bilge", tags: ["ER.BILGE.HI", "PUMPROOM.BILGE.HI", "STEERGEAR.BILGE.HI"] },
+  { title: "Fire Detection Zones", icon: "fire", tags: ["FIRE.Z1", "FIRE.Z2", "FIRE.Z3"] },
+  { title: "Watertight Door Status", icon: "door", tags: ["WTD.COLLISION", "WTD.ENGROOM", "WTD.STEERGEAR"] },
+  { title: "Safety Control Outputs", icon: "settings", tags: ["WTD.CLOSE.ALL", "GA.ACCOM"] },
+];
+
+function render(msg) {
+  const layer = document.getElementById("pinLayer");
+  layer.innerHTML = "";
+  for (const pin of PINS) {
+    const p = msg.pointsByTag[pin.tag];
+    if (!p) continue;
+    const cls = AMS.alarmClassFor(pin.tag, msg.alarmsByTag);
+    const el = document.createElement("div");
+    el.className = `zone-pin ${cls}`;
+    el.style.left = pin.left;
+    el.style.top = pin.top;
+    el.title = `${p.desc}: ${AMS.fmtValue(p)}`;
+    el.innerHTML = `<div class="dot"></div>`;
+    layer.appendChild(el);
+  }
+
+  const root = document.getElementById("safetyBody");
+  root.innerHTML = "";
+  for (const cat of CATEGORIES) {
+    const section = document.createElement("div");
+    section.className = "machine-section";
+    section.innerHTML = `<h2 class="section-h">${AMS.icon(cat.icon)} ${cat.title}</h2>`;
+    const grid = document.createElement("div");
+    grid.className = "module-grid";
+    const card = document.createElement("div");
+    card.className = "module-card";
+    for (const tag of cat.tags) {
+      const p = msg.pointsByTag[tag];
+      if (!p) continue;
+      const cls = AMS.alarmClassFor(tag, msg.alarmsByTag);
+      const valueHtml = p.type === "DO"
+        ? `<button class="ack-btn" data-do-tag="${tag}" data-do-value="${p.value ? 0 : 1}">${AMS.fmtValue(p)}</button>`
+        : `<div class="point-value ${cls}">${AMS.fmtValue(p)}</div>`;
+      const row = document.createElement("div");
+      row.className = "point-row";
+      row.innerHTML = `<div><div class="point-tag">${tag}</div><div class="point-desc">${p.desc || ""}</div></div>${valueHtml}`;
+      card.appendChild(row);
+    }
+    grid.appendChild(card);
+    section.appendChild(grid);
+    root.appendChild(section);
+  }
+  root.querySelectorAll("[data-do-tag]").forEach(btn => {
+    btn.addEventListener("click", () => AMS.writeDO(btn.dataset.doTag, btn.dataset.doValue === "1"));
+  });
+}
+
+AMS.init();
+AMS.onState(render);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Overview – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>System Overview</h1>
+      <span class="sub">Graphic schematic &mdash; engine room, power distribution, piping/uptakes &amp; tank groups</span>
+    </div>
+
+    <div class="deckplan-wrap">
+      <svg class="deckplan-svg" viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 40 H900 Q960 40 960 100 V140 Q960 200 900 200 H40 Q20 200 20 120 Q20 40 40 40 Z"
+              fill="#132036" stroke="#2a3d55" stroke-width="2"/>
+        <rect id="ov-engine" x="60" y="66" width="220" height="108" rx="8"/>
+        <rect id="ov-power" x="300" y="66" width="180" height="108" rx="8"/>
+        <rect id="ov-piping" x="500" y="66" width="180" height="108" rx="8"/>
+        <rect id="ov-tanks" x="700" y="66" width="220" height="108" rx="8"/>
+        <text x="170" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#d7e2f0">ENGINE ROOM</text>
+        <text x="390" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#d7e2f0">POWER / SWBD</text>
+        <text x="590" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#d7e2f0">BOILER /</text>
+        <text x="590" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#d7e2f0">IGG UPTAKES</text>
+        <text x="810" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#d7e2f0">TANK GROUPS</text>
+        <text x="500" y="222" text-anchor="middle" font-size="11" fill="#7e93b0" font-family="Consolas, monospace">SYSTEM OVERVIEW MIMIC — COLOUR = WORST ACTIVE ALARM SEVERITY</text>
+      </svg>
+      <div class="deckplan-legend">
+        <span><i class="sw" style="background:#2ecc71"></i>Normal</span>
+        <span><i class="sw" style="background:#f5b301"></i>Medium (H/L)</span>
+        <span><i class="sw" style="background:#e74c3c"></i>High (HH/LL/Digital)</span>
+      </div>
+    </div>
+
+    <div class="mimic-grid" id="mimicGrid"></div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+const SECTIONS = [
+  { key: "engine", zone: "ov-engine", title: "Engine Room", icon: "engine", groups: ["engine"],
+    tags: ["ME.RPM", "ME.LO.PRESS", "ME.CW.TEMP", "ME.EMSTOP", "ER.BILGE.HI", "FIRE.Z1"] },
+  { key: "power", zone: "ov-power", title: "Power Distribution", icon: "generator", groups: ["power"],
+    tags: ["GEN1.RUN", "GEN1.LOAD", "GEN2.RUN", "GEN2.LOAD", "SWBD.BLACKOUT"] },
+  { key: "piping", zone: "ov-piping", title: "Boiler / IGG (Piping &amp; Uptakes)", icon: "boiler", groups: ["boiler", "igg"],
+    tags: ["BLR.STEAM.PRESS", "BLR.WTR.LVL", "IGG.O2", "IGG.PRESS", "IGG.DECKSEAL.LVL"] },
+  { key: "tanks", zone: "ov-tanks", title: "Tank Groups", icon: "tank", groups: ["cargo", "ballast", "fuel", "freshwater"],
+    tags: ["CT1.LVL", "CT3.LVL", "WB1S.LVL", "FO.STOR1.LVL", "FW1.LVL"] },
+];
+
+const SEV_ORDER = { "digital-alarm": 3, "alarm-hh": 3, "alarm-ll": 3, "alarm-h": 2, "alarm-l": 2, "normal": 0 };
+const SEV_FILL = { 0: "#17321f", 2: "#3a2c05", 3: "#3a1414" };
+const SEV_STROKE = { 0: "#2ecc71", 2: "#f5b301", 3: "#e74c3c" };
+
+function worstSeverity(points, alarmsByTag) {
+  let worst = 0;
+  for (const p of points) {
+    const c = AMS.alarmClassFor(p.tag, alarmsByTag);
+    worst = Math.max(worst, SEV_ORDER[c] || 0);
+  }
+  return worst;
+}
+
+function render(msg) {
+  const grid = document.getElementById("mimicGrid");
+  grid.innerHTML = "";
+
+  for (const sec of SECTIONS) {
+    const groupPoints = msg.io.modules.filter(m => sec.groups.includes(m.group)).flatMap(m => m.points).filter(p => p.tag);
+    const worst = worstSeverity(groupPoints, msg.alarmsByTag);
+    const rect = document.getElementById(sec.zone);
+    if (rect) {
+      rect.setAttribute("fill", SEV_FILL[worst] || SEV_FILL[0]);
+      rect.setAttribute("stroke", SEV_STROKE[worst] || SEV_STROKE[0]);
+      rect.setAttribute("stroke-width", worst === 3 ? "3" : "2");
+    }
+
+    const card = document.createElement("div");
+    card.className = "mimic-card";
+    const rows = sec.tags.map(tag => {
+      const p = msg.pointsByTag[tag];
+      if (!p) return "";
+      const cls = AMS.alarmClassFor(tag, msg.alarmsByTag);
+      return `<div class="mimic-status-row ${cls}"><span><span class="msr-dot"></span>${p.desc || tag}</span><span class="msr-val">${AMS.fmtValue(p)}</span></div>`;
+    }).join("");
+    card.innerHTML = `<h3>${AMS.icon(sec.icon)} ${sec.title}</h3><div class="mimic-status-list">${rows}</div>`;
+    grid.appendChild(card);
+  }
+}
+
+AMS.init();
+AMS.onState(render);
+
+</script>
+</body>
+</html>

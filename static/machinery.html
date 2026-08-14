@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machinery – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Machinery tab switcher */
+  .mach-tabs { display:flex; gap:4px; margin-bottom:8px; flex:0 0 auto; }
+  .mach-tab {
+    padding:5px 18px; border-radius:4px 4px 0 0; font-size:11px; font-weight:700;
+    letter-spacing:.5px; text-transform:uppercase; border:1px solid var(--border);
+    border-bottom:none; background:var(--panel-2); color:var(--text-dim); cursor:pointer;
+    transition:background .15s;
+  }
+  .mach-tab.active { background:var(--panel); color:var(--blue); border-bottom:2px solid var(--blue); }
+  .mach-tab:hover:not(.active) { color:var(--text); background:var(--panel); }
+
+  /* Compact no-scroll machinery layout */
+  #machineryBody {
+    flex:1 1 auto; min-height:0; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .mach-panel { display:none; flex:1 1 auto; min-height:0; overflow:hidden; }
+  .mach-panel.active { display:flex; flex-direction:column; }
+
+  /* Compact grid – more columns, tighter rows */
+  .mach-compact-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(210px, 1fr));
+    gap:6px;
+    flex:1 1 auto;
+    min-height:0;
+    align-content:start;
+    overflow:hidden;
+  }
+  .mach-compact-grid .module-card { font-size:11px; }
+  .mach-compact-grid .point-row { padding:3px 8px; }
+  .mach-compact-grid .point-tag { font-size:9px; }
+  .mach-compact-grid .point-desc { font-size:11px; }
+  .mach-compact-grid .point-value { font-size:11px; min-width:54px; }
+  .mach-compact-grid .gauge-bar { margin-top:1px; }
+  .mach-compact-grid .gauge-track { height:4px; }
+  .mach-compact-grid .gauge-needle { height:8px; top:-2px; }
+
+  .mach-section-label {
+    font-size:10px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.8px; color:var(--text-dim); margin:4px 0 3px;
+    display:flex; align-items:center; gap:6px; flex:0 0 auto;
+  }
+  .mach-section-label::after {
+    content:''; flex:1; height:1px; background:var(--border);
+  }
+</style>
+</head>
+<body class="compact main-sub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Machinery</h1>
+      <span class="sub">Main &amp; auxiliary engines, generators, boiler, IGG &mdash; live analog &amp; digital I/O</span>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="mach-tabs">
+      <button class="mach-tab active" data-tab="mach1">Machinery 1</button>
+      <button class="mach-tab" data-tab="mach2">Machinery 2</button>
+    </div>
+
+    <div id="machineryBody">
+      <!-- Machinery 1: Main Engine + Power -->
+      <div class="mach-panel active" id="mach1">
+        <div class="mach-section-label" id="lbl-engine"></div>
+        <div class="mach-compact-grid" id="grid-engine"></div>
+        <div class="mach-section-label" id="lbl-power" style="margin-top:6px;"></div>
+        <div class="mach-compact-grid" id="grid-power"></div>
+      </div>
+
+      <!-- Machinery 2: Boiler + IGG -->
+      <div class="mach-panel" id="mach2">
+        <div class="mach-section-label" id="lbl-boiler"></div>
+        <div class="mach-compact-grid" id="grid-boiler"></div>
+        <div class="mach-section-label" id="lbl-igg" style="margin-top:6px;"></div>
+        <div class="mach-compact-grid" id="grid-igg"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+const GROUPS = [
+  { key: "engine", title: "Main Engine",                   icon: "engine",    panel: "mach1" },
+  { key: "power",  title: "Auxiliary Generators &amp; Power", icon: "generator", panel: "mach1" },
+  { key: "boiler", title: "Auxiliary Boiler",              icon: "boiler",    panel: "mach2" },
+  { key: "igg",    title: "Inert Gas Generator (IGG)",     icon: "igg",       panel: "mach2" },
+];
+
+// Tab switching
+document.querySelectorAll(".mach-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mach-tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".mach-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+function buildCard(mod, g, alarmsByTag) {
+  const card = document.createElement("div");
+  card.className = "module-card";
+  const head = document.createElement("div");
+  head.className = "module-card-head";
+  head.innerHTML = `<span class="mch-left">${AMS.icon(g.icon)}<span>${mod.name}</span></span><span class="mtype">${mod.type} &middot; ${mod.module_id}</span>`;
+  card.appendChild(head);
+
+  for (const point of mod.points) {
+    if (!point.tag) continue;
+    const row = document.createElement("div");
+    row.className = "point-row";
+    const cls = AMS.alarmClassFor(point.tag, alarmsByTag);
+    let valueHtml;
+    if (point.type === "DO") {
+      valueHtml = `<button class="ack-btn" data-do-tag="${point.tag}" data-do-value="${point.value ? 0 : 1}">${AMS.fmtValue(point)}</button>`;
+    } else {
+      valueHtml = `<div class="point-value ${cls}">${AMS.fmtValue(point)}</div>`;
+    }
+    const gauge = point.type === "AI" ? AMS.gaugeBar({ ...point, _cls: cls }) : "";
+    row.innerHTML = `
+      <div style="flex:1">
+        <div class="point-tag">${point.tag}</div>
+        <div class="point-desc">${point.desc || ""}</div>
+        ${gauge}
+      </div>
+      ${valueHtml}`;
+    card.appendChild(row);
+  }
+  return card;
+}
+
+function render(msg) {
+  for (const g of GROUPS) {
+    const mods = msg.io.modules.filter(m => m.group === g.key);
+    const lblEl = document.getElementById(`lbl-${g.key}`);
+    const gridEl = document.getElementById(`grid-${g.key}`);
+    if (!gridEl) continue;
+
+    if (lblEl) lblEl.innerHTML = `${AMS.icon(g.icon)} ${g.title}`;
+    gridEl.innerHTML = "";
+
+    for (const mod of mods) {
+      gridEl.appendChild(buildCard(mod, g, msg.alarmsByTag));
+    }
+  }
+
+  document.querySelectorAll("[data-do-tag]").forEach(btn => {
+    btn.addEventListener("click", () => AMS.writeDO(btn.dataset.doTag, btn.dataset.doValue === "1"));
+  });
+}
+
+AMS.init();
+AMS.onState(render);
+
+</script>
+</body>
+</html>

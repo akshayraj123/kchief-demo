@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Alarms – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="compact main-hub-page" style="overflow: hidden !important">
+
+<header id="topbar">
+  <div class="brand">
+    <img src="img/avatec-logo.png" alt="AVATEC" class="brand-logo">
+    <div class="brand-text">
+      <span class="brand-name">AVATEC ALARM MONITORING SYSTEM</span>
+      <span class="brand-sub2">Marine Alarm &amp; Monitoring System</span>
+    </div>
+  </div>
+  <div class="status-cluster">
+    <div id="connIndicator" class="pill pill-grey">MODBUS LINK: --</div>
+    <div id="overallStatus" class="pill pill-green">NORMAL</div>
+    <div id="clock" class="clock">--:--:--</div>
+  </div>
+</header>
+
+<nav id="mainNav"><a href="navigation_hub.html" class="nav-link">HOME</a><a href="index.html" class="nav-link active">Active Alarms</a><a href="history.html" class="nav-link">Alarm History</a></nav>
+
+<div id="alarmBanner" class="hidden">
+  <span id="alarmBannerText"></span>
+  <div class="banner-actions">
+    <button id="silenceBtn">SILENCE (F11)</button>
+    <button id="ackAllBtn">ACK ALL (F12)</button>
+  </div>
+</div>
+
+<main class="page-grid">
+  <section id="mainContent">
+    <div class="page-title">
+      <h1>Active Alarms</h1>
+      <span class="sub">Real-time visual &amp; acoustic alarm listing &mdash; categorized by severity</span>
+      <div style="margin-top:6px; font-size:12px; color:#888;">All other pages available from HOME navigation hub.</div>
+    </div>
+    <div class="sev-summary">
+      <div class="sev-card high"><div class="num" id="sevHighNum">0</div><div class="lbl">High</div></div>
+      <div class="sev-card medium"><div class="num" id="sevMedNum">0</div><div class="lbl">Medium</div></div>
+      <div class="sev-card low"><div class="num" id="sevLowNum">0</div><div class="lbl">Low</div></div>
+    </div>
+    <div id="alarmBoard" class="big-alarm-board"></div>
+
+  </section>
+
+  <aside id="alarmPanel">
+    <div class="panel-head">
+      <h2>Active Alarms</h2>
+      <span id="alarmCount" class="count-badge">0</span>
+    </div>
+    <div id="alarmList" class="alarm-list"></div>
+  </aside>
+</main>
+
+<script src="common.js"></script>
+<script>
+
+const SYS_LABEL = {
+  engine: "Machinery", power: "Power", boiler: "Boiler", igg: "IGG",
+  safety: "Safety", navigation: "Navigation", cargo: "Cargo Tanks",
+  ballast: "Ballast", fuel: "Fuel", freshwater: "Fresh Water",
+};
+
+function tagGroupMap(io) {
+  const map = {};
+  for (const mod of io.modules) for (const p of mod.points) if (p.tag) map[p.tag] = mod.group;
+  return map;
+}
+
+function render(msg) {
+  const counts = { HIGH: 0, MEDIUM: 0, LOW: 0 };
+  const tgm = tagGroupMap(msg.io);
+
+  for (const a of msg.alarms) {
+    const lbl = AMS.sevLabel(a.priority);
+    counts[lbl] = (counts[lbl] || 0) + 1;
+  }
+
+  document.getElementById("sevHighNum").textContent = counts.HIGH;
+  document.getElementById("sevMedNum").textContent = counts.MEDIUM;
+  document.getElementById("sevLowNum").textContent = counts.LOW;
+
+  const board = document.getElementById("alarmBoard");
+  if (msg.alarms.length === 0) {
+    board.innerHTML = `<div class="empty-note">No active alarms — all systems normal</div>`;
+  } else {
+    board.innerHTML = msg.alarms.map(a => {
+      const sevCls = a.priority === "CRITICAL" ? "high" : a.priority === "WARNING" ? "medium" : "low";
+      const time = new Date(a.active_ts).toLocaleTimeString("en-GB");
+      return `
+      <div class="big-alarm-row ${sevCls}">
+        <span class="sev-chip ${AMS.sevClass(a.priority)}">${AMS.sevLabel(a.priority)}</span>
+        <div class="bar-desc"><b>${a.description}</b><span>${a.tag} &mdash; ${SYS_LABEL[tgm[a.tag]] || ""}</span></div>
+        <div>${a.alarm_type} &middot; <b>${a.value}</b></div>
+        <div>${time}</div>
+        <div class="row3">
+          <span class="state-tag state-${a.state}">${AMS.stateLabel(a.state)}</span>
+          ${a.state !== "ACTIVE_ACK" ? `<button class="ack-btn" data-tag="${a.tag}">ACK</button>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+    board.querySelectorAll("[data-tag]").forEach(btn => btn.addEventListener("click", () => AMS.ackTag(btn.dataset.tag)));
+  }
+}
+
+AMS.init();
+AMS.onState(render);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1505 @@
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpt6l_chz6\\EBWebView\\component_crx_cache\\ef1b98c9-7fea-4040-a5ea-20c621adee01.tmp'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp5oj1dhxc\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmps9bl0g7i\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp5ccbxjo5\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpn4i2s61z\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpnsmhax38\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmptft0w42r\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpljth3m1r\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpe9ndjlgh\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpcs_j0hm5\\EBWebView\\lockfile'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpzn0q5pme\\EBWebView\\Default\\Network\\Device Bound Sessions'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmphwx_rokl\\EBWebView\\Default\\EdgeSessions\\SessionRestoreLog'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpcqyu4lpn\\EBWebView\\Default\\Network\\Device Bound Sessions'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp__fekr19\\EBWebView\\Default\\shared_proto_db\\metadata\\000003.log'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpwpca9ah2\\EBWebView\\Default\\declarative_performance_observer.db'
+[AMS launcher] Shutting down our local simulator + server...
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp2ne7tgzx\\EBWebView\\Default\\Network\\fe390a5f-0b65-4906-8d1d-e44a0cee02fc.tmp'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmphm3z_pbd\\EBWebView\\Default\\Network\\101e0353-5989-41c3-b72c-c3fdc461c853.tmp'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpczire9u2\\EBWebView\\lockfile'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp5lwliwun\\EBWebView\\lockfile'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp858pstyj\\EBWebView\\lockfile'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp4nx7__hm\\EBWebView\\lockfile'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpqsxqmlx0\\EBWebView\\Default\\Network\\9d83ff30-3317-497c-9d02-64200763a33f.tmp'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp69mguml5\\EBWebView\\Default\\declarative_performance_observer.db'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Error occurred in script
+Traceback (most recent call last):
+  File "webview\platforms\edgechromium.py", line 152, in evaluate_js
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'WebView2'.
+   at System.Windows.Forms.Control.MarshaledInvoke(Control caller, Delegate method, Object[] args, Boolean synchronous)
+   at System.Windows.Forms.Control.Invoke(Delegate method, Object[] args)
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpgqsbdnrt\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpo3vxphqr\\EBWebView\\Default\\Extension Rules\\000003.log'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmp0uf0pogs\\EBWebView\\Default\\Extension Rules\\d509691c-a3dc-42c7-aa6d-7828ee391886.tmp'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpzob65add\\EBWebView\\Default\\Network\\7b85e004-99d4-4493-926b-745905edd8ce.tmp'
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpbivg4rq7\\EBWebView\\Default\\Network\\1fedc166-4d70-492b-9f7d-97812381895f.tmp'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] Failed to delete user data folder: 'NoneType' object has no attribute 'BrowserProcessId'
+[pywebview] WebView2 initialization failed with exception:
+  (0x80004004): Operation aborted (Exception from HRESULT: 0x80004004 (E_ABORT))
+   at System.Runtime.InteropServices.Marshal.ThrowExceptionForHRInternal(Int32 errorCode, IntPtr errorInfo)
+   at Microsoft.Web.WebView2.Core.CoreWebView2Environment.<CreateCoreWebView2ControllerAsync>d__21.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Microsoft.Web.WebView2.WinForms.WebView2.<InitCoreWebView2Async>d__25.MoveNext()
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 159, in <module>
+  File "desktop_app.py", line 140, in main
+  File "desktop_app.py", line 140, in main
+  File "webview\__init__.py", line 248, in start
+  File "webview\__init__.py", line 248, in start
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 134, in initialize
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+  File "webview\guilib.py", line 85, in try_import
+  File "webview\guilib.py", line 74, in import_winforms
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\winforms.py", line 141, in <module>
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "webview\platforms\edgechromium.py", line 51, in <module>
+  File "webview\util.py", line 517, in interop_dll_path
+FileNotFoundError: Cannot find win-arm64
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [14036]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49993 - "GET /api/state HTTP/1.1" 200 OK
+[AMS launcher] Opening app window...
+INFO:     127.0.0.1:61545 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55843 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64860 - "GET /common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63550 - "GET /img/avatec-logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56320 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64860 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [1668]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62392 - "GET /api/state HTTP/1.1" 200 OK
+[AMS launcher] Opening app window...
+INFO:     127.0.0.1:50363 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65157 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63850 - "GET /common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50364 - "GET /img/avatec-logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57540 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50364 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64213 - "GET /machinery.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63947 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63802 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50427 - "GET /engine.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58814 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50427 - "GET /overview.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65205 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50427 - "GET /safety.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58525 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50427 - "GET /tanks-cargo.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53016 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59447 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59447 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59447 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59447 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59447 - "GET /tanks-ballast.html HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+INFO:     127.0.0.1:63951 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59447 - "GET /tanks-fuel.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59113 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52818 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56485 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56485 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56485 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56485 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56485 - "GET /history.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62249 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56485 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57547 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53877 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53877 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53877 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53877 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53877 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51686 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51609 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51609 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52780 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52780 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52780 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52780 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52780 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63414 - "GET /navigation.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61600 - "WebSocket /ws" [accepted]
+INFO:     connection open
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [13172]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62547 - "GET /api/state HTTP/1.1" 200 OK
+[AMS launcher] Opening app window...
+INFO:     127.0.0.1:50524 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64743 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63024 - "GET /img/avatec-logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62967 - "GET /common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56847 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62967 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58279 - "GET /history.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64157 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58279 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64252 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64252 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64252 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64252 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64252 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64252 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64252 - "GET /navigation.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54676 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54712 - "GET /engine.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55167 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54712 - "GET /machinery.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64768 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49297 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63752 - "GET /overview.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55813 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63752 - "GET /safety.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50852 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63752 - "GET /tanks-cargo.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63793 - "WebSocket /ws" [accepted]
+INFO:     connection open
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [25528]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65153 - "GET /api/state HTTP/1.1" 200 OK
+[AMS launcher] Opening app window...
+INFO:     127.0.0.1:57918 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60817 - "GET /img/avatec-logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55345 - "GET /common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56075 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60817 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52519 - "GET /settings.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56897 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52519 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52519 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52791 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52519 - "GET /machinery.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57789 - "WebSocket /ws" [accepted]
+INFO:     connection open
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [18484]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57801 - "GET /api/state HTTP/1.1" 200 OK
+[AMS launcher] Opening app window...
+INFO:     127.0.0.1:63366 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64414 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56699 - "GET /img/avatec-logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57068 - "GET /common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63922 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56699 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56019 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56019 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56019 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56019 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56019 - "GET /machinery.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59436 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65152 - "GET /engine.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61538 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65152 - "GET /settings.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65497 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65152 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65152 - "GET /history.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51180 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65152 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65152 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65152 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65152 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50825 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65272 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50825 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56663 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51064 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53757 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52539 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56860 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58454 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54315 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49670 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51259 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53502 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56008 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52227 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59131 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51569 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "POST /api/alarms/silence HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58328 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55905 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58445 - "GET /tanks-ballast.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50590 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58445 - "GET /tanks-cargo.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58933 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58445 - "GET /safety.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53032 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59805 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58445 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55104 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58445 - "GET /api/diagnostics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58445 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61739 - "WebSocket /ws" [accepted]
+INFO:     connection open
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [3156]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54418 - "GET /api/state HTTP/1.1" 200 OK
+[AMS launcher] Opening app window...
+INFO:     127.0.0.1:64343 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64343 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60086 - "GET /img/avatec-logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52805 - "GET /common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52352 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50977 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62109 - "GET /machinery.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51955 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /index.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59520 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64551 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /engine.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60549 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /overview.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63173 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /safety.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62928 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /tanks-cargo.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53922 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /tanks-ballast.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52863 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /settings.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51980 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62109 - "GET /api/diagnostics HTTP/1.1" 200 OK
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [10284]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [11368]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+INFO:     Started server process [28752]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [27952]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [16208]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[pywebview] Failed to delete user data folder: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\x1carbon\\AppData\\Local\\Temp\\tmpeqakaqu0\\EBWebView\\lockfile'
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [11756]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [5548]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [28620]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] AMS is already running on 127.0.0.1:8000 (service or another
+[AMS launcher] instance) - opening a viewer window onto it, not starting a
+[AMS launcher] second copy.
+[AMS launcher] Waiting for server to come up...
+[AMS launcher] Opening app window...
+[AMS launcher] Closing viewer only - AMS service keeps running in the background.
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [44304]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [42232]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [38320]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [30004]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\starlette\routing.py", line 648, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 265, in __aenter__
+    await self._router._startup()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\venv\Lib\site-packages\fastapi\routing.py", line 6375, in _startup
+    await handler()
+  File "C:\Users\x1carbon\Desktop\delete\kchief-demo\dist\app\main.py", line 166, in startup
+    io_state.offsets = db.get_all_offsets()
+                       ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'database' has no attribute 'get_all_offsets'
+
+ERROR:    Application startup failed. Exiting.
+[AMS launcher] Server did not respond in time - opening the window anyway,
+[AMS launcher] but if it's blank, wait a moment and it should self-recover
+[AMS launcher] (the page auto-reconnects over WebSocket once the server is up).
+[AMS launcher] Opening app window...
+[AMS launcher] Shutting down our local simulator + server...
+[AMS launcher] Nothing running on this port yet - starting our own copy
+[AMS launcher] (simulator + server) for local use.
+[AMS launcher] Starting Modbus simulator...
+[AMS launcher] Starting web server...
+[AMS launcher] Waiting for server to come up...
+INFO:     Started server process [29412]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+[startup] Modbus simulator running on 127.0.0.1:5020 unit=1
+INFO:     127.0.0.1:64620 - "GET /api/state HTTP/1.1" 200 OK
+[AMS launcher] Opening app window...
+INFO:     127.0.0.1:51164 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51164 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51040 - "GET /img/avatec-logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57565 - "GET /common.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57565 - "GET /login.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57565 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+C:\Users\x1carbon\Desktop\ams checks claude\new4\kchief-demo\dist\venv\Lib\site-packages\jwt\api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 18 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+INFO:     127.0.0.1:49983 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "GET /navigation_hub.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50463 - "WebSocket /ws" [accepted]
+INFO:     connection open
+C:\Users\x1carbon\Desktop\ams checks claude\new4\kchief-demo\dist\venv\Lib\site-packages\jwt\api_jwt.py:368: InsecureKeyLengthWarning: The HMAC key is 18 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  decoded = self.decode_complete(
+INFO:     127.0.0.1:49983 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60101 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60101 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60101 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "GET /history.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52516 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49983 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49983 - "GET /api/history?limit=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61656 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53070 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54642 - "POST /api/alarms/ack_all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54642 - "GET /main_engine_detailed.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57843 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52530 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61422 - "GET /power_management_system.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61889 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61422 - "GET /fuel_oil_system.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50903 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50650 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61422 - "GET /central_control_system.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64786 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60355 - "GET /tanks-ballast.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54631 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64942 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60355 - "GET /igg_system.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56161 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57955 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59770 - "GET /boiler_mimic.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58070 - "WebSocket /ws" [accepted]
+INFO:     connection open
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+[AMS launcher] Shutting down our local simulator + server...

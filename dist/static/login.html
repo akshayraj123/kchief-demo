@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login – AVATEC AMS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="compact login-body">
+
+<div class="login-wrap">
+  <div class="login-panel">
+    <div class="lp-head">
+      <div class="lp-brand">
+        <img src="img/avatec-logo.png" alt="AVATEC" class="lp-logo">
+        <div class="lp-brand-text">
+          <h2>AVATEC AMS</h2>
+          <span class="lp-sub">Marine Alarm &amp; Monitoring System</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-body">
+      <form id="loginForm" class="lp-form" autocomplete="off">
+        <div class="lp-field">
+          <label for="roleSelect">ROLE</label>
+          <select id="roleSelect" name="role" required>
+            <option value="" disabled selected>Select role...</option>
+            <option value="master">Master / Captain</option>
+            <option value="chief_officer">Chief Officer</option>
+            <option value="chief_engineer">Chief Engineer</option>
+            <option value="second_engineer">Second Engineer</option>
+            <option value="oow">Officer of the Watch</option>
+            <option value="rating">Crew / Rating</option>
+          </select>
+        </div>
+
+        <div class="lp-field">
+          <label for="username">USERNAME</label>
+          <input type="text" id="username" name="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="lp-field">
+          <label for="password">PASSWORD</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <div id="lpError" class="lp-error hidden"></div>
+
+        <button type="submit" class="lp-submit" id="submitBtn">
+          <span class="btn-label">SIGN IN</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </form>
+    </div>
+
+    <div class="lp-foot">
+      <span>AVATEC Alarm Monitoring System v1.0</span>
+      <span class="lp-foot-sep">|</span>
+      <span>Default: <code>admin / admin123</code></span>
+    </div>
+  </div>
+</div>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  const form = document.getElementById("loginForm");
+  const errorEl = document.getElementById("lpError");
+  const submitBtn = document.getElementById("submitBtn");
+  const btnLabel = submitBtn.querySelector(".btn-label");
+  const btnLoader = submitBtn.querySelector(".btn-loader");
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove("hidden");
+  }
+
+  function hideError() {
+    errorEl.classList.add("hidden");
+  }
+
+  function setLoading(loading) {
+    submitBtn.disabled = loading;
+    if (loading) {
+      btnLabel.classList.add("hidden");
+      btnLoader.classList.remove("hidden");
+    } else {
+      btnLabel.classList.remove("hidden");
+      btnLoader.classList.add("hidden");
+    }
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    hideError();
+
+    const role = document.getElementById("roleSelect").value;
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!role) {
+      showError("Please select a role.");
+      return;
+    }
+    if (!username || !password) {
+      showError("Username and password are required.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role, username, password }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || `Authentication failed (HTTP ${res.status})`);
+      }
+
+      const token = data.token || data.access_token;
+      if (!token) {
+        throw new Error("No token received from server.");
+      }
+
+      localStorage.setItem("ams_token", token);
+      localStorage.setItem("ams_role", role);
+      localStorage.setItem("ams_username", username);
+      localStorage.setItem("ams_login_ts", Date.now().toString());
+
+      setTimeout(() => {
+        window.location.href = "navigation_hub.html";
+      }, 300);
+    } catch (err) {
+      showError(err.message || "Login failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  document.getElementById("roleSelect").focus();
+})();
+</script>
+</body>
+</html>
