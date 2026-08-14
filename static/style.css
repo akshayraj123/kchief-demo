@@ -213,6 +213,7 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr 300px;
+  grid-template-rows: minmax(0, 1fr);
   gap: 12px;
   padding: 10px 14px;
   overflow: hidden;
@@ -1166,8 +1167,8 @@ body:not(.main-hub-page) #mainNav a { display: none !important; }
 body:not(.main-hub-page) #mainNav a[href*="navigation_hub"] { display: inline-block !important; }
 body.main-hub-page #mainNav a { display: inline-block !important; }
 
-/* force 1-view mimics: Aux 1/2/3, Common, Boiler, IGG, Engine, Propulsion */
-.ae-layout, #engineBody, #iggBody, #boilerBody, #propulsionBody, #pmsBody {
+/* force 1-view mimics: Engine, IGG, Boiler, Propulsion, PMS (dead-selector legacy IDs kept harmlessly) */
+#engineBody, #iggBody, #boilerBody, #propulsionBody, #pmsBody {
   display: flex !important;
   flex-direction: column !important;
   min-height: 0 !important;
